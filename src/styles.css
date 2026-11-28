@@ -211,6 +211,11 @@
   --editorial-heading-size: 1.875rem;
   --editorial-heading-leading: 1.18;
   --editorial-body-size: 1rem;
+  --editorial-heading-weight: 500;
+  --editorial-label-size: 0.75rem;
+  --editorial-label-tracking: 0.12em;
+  --editorial-action-size: 0.75rem;
+  --editorial-action-tracking: 0.12em;
 
   /* Editorial shadows — softer, warmer than the legacy teal-tinted set. */
   --shadow-soft: 0 8px 24px rgba(20, 21, 24, 0.08);
@@ -9179,9 +9184,14 @@ html[data-floating-quiet] [data-testid="floating-actions"] {
   margin-block: var(--editorial-label-gap) 0;
   font-size: var(--editorial-heading-size);
   line-height: var(--editorial-heading-leading);
-  font-weight: 500;
+  font-family: var(--font-editorial);
+  font-weight: var(--editorial-heading-weight);
   letter-spacing: normal;
   text-wrap: balance;
+}
+.home-energy :is(.home-major-intro, .home-editorial-intro, .home-final-intro) h2 .italic {
+  font-family: inherit;
+  font-weight: var(--editorial-heading-weight);
 }
 .home-energy .home-editorial-intro > h2:first-child {
   margin-top: 0;
@@ -9212,6 +9222,18 @@ html[data-floating-quiet] [data-testid="floating-actions"] {
   max-width: 100%;
   margin-inline: auto;
   text-align: center;
+}
+
+/* Public editorial labels use the same readable scale. The film, cards,
+   form fields, booking controls and interactive workspace remain independent. */
+main[data-editorial-page] .he-eyebrow-bar:not(:where(.hero-cinematic *, article *, form *, #book *, #reserve *)) {
+  font-family: var(--font-sans);
+  font-size: var(--editorial-label-size);
+  letter-spacing: var(--editorial-label-tracking);
+}
+main[data-editorial-page] :is(.he-eyebrow-bar, .scene-atmosphere, [data-eyebrow]) + h2:not(:where(.hero-cinematic *, article *, form *, #book *, #reserve *)) .italic {
+  font-family: inherit;
+  font-weight: var(--editorial-heading-weight);
 }
 
 /* Public chapter openings use one label/title/copy contract. Restrict
@@ -9343,11 +9365,11 @@ h1, h2, h3, .editorial-title-safe, .font-serif, .font-display {
 /* Mobile refinement plan — scoped to the homepage; no booking, SEO,
    hero-media or shared-site component behavior is changed. */
 @media (max-width: 767px) {
-  .home-energy .premium-cta {
+  .home-energy .premium-cta:not(.hero-cinematic *) {
     min-height: 48px;
     font-family: var(--font-sans, Inter, sans-serif);
-    font-size: 12px;
-    letter-spacing: 0.18em;
+    font-size: var(--editorial-action-size);
+    letter-spacing: var(--editorial-action-tracking);
   }
 
   .home-energy .home-related-links {
@@ -9495,9 +9517,12 @@ h1, h2, h3, .editorial-title-safe, .font-serif, .font-display {
     letter-spacing: .18em;
     line-height: 1.333333;
   }
-  .home-energy #journal h3 {
+  .home-energy #journal h3,
+  .home-energy #multi-day .home-pillars h3 {
+    font-family: var(--font-editorial);
     font-size: 20px;
     line-height: 1.28;
+    font-weight: var(--editorial-heading-weight);
   }
   /* Only shared public-facing headers, never the Studio workspace. */
   main[data-editorial-page] .public-page-header .page-header-support {
@@ -9507,6 +9532,45 @@ h1, h2, h3, .editorial-title-safe, .font-serif, .font-display {
   }
 }
 
+
+/* Homepage commercial actions share one type and alignment system;
+   the secondary Tailor link and functional map/booking controls are excluded. */
+.home-energy :is(#builder, #multi-day, #special-occasions, #signatures, #home-final-cta) .premium-cta {
+  font-family: var(--font-sans);
+  font-size: var(--editorial-action-size);
+  letter-spacing: var(--editorial-action-tracking);
+  line-height: 1.333333;
+  min-height: 48px;
+  gap: 12px;
+  padding-inline: 16px;
+}
+.home-energy :is(#builder, #multi-day, #special-occasions, #signatures, #home-final-cta) .premium-cta .cta-label {
+  text-align: left;
+  min-width: 0;
+}
+.home-energy #multi-day .home-pillars h3 {
+  font-weight: var(--editorial-heading-weight);
+}
+.home-energy #multi-day .home-pillars p {
+  font-size: 1rem;
+  line-height: 1.65;
+}
+.home-energy #special-occasions article .editorial-card-label {
+  font-family: var(--font-sans);
+  font-size: var(--editorial-label-size);
+  letter-spacing: var(--editorial-label-tracking);
+}
+.home-energy #special-occasions article h3 {
+  font-family: var(--font-editorial);
+  font-weight: var(--editorial-heading-weight);
+  font-size: 1.375rem;
+  line-height: 1.28;
+  letter-spacing: normal;
+}
+@media (min-width: 768px) {
+  .home-energy #multi-day .home-pillars h3 { font-size: 1.375rem; line-height: 1.28; }
+  .home-energy #special-occasions article h3 { font-size: 1.625rem; }
+}
 
 /* Editorial composition contract: separate peer chapters, then use one
    owner for each intro and action stack. The shared FAQ keeps its padding
