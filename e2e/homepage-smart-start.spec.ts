@@ -299,13 +299,26 @@ test.describe("homepage conversion paths", () => {
 
   test("shows five essential homepage FAQs and retains all remaining questions on demand", async ({ page }) => {
     await openHome(page);
+    await page.waitForFunction(() => (window as Window & { __APP_READY__?: boolean }).__APP_READY__ === true, undefined, { timeout: 30_000 });
+    const consent = page.getByRole("button", { name: "Essential only", exact: true });
+    if (!(await page.evaluate(() => localStorage.getItem("yes.cookieConsent.v1")))) {
+      await expect(consent).toBeVisible({ timeout: 20_000 });
+      await consent.click();
+    }
+    await expect.poll(() => page.evaluate(() => document.documentElement.dataset.cookieConsentOpen ?? "")).toBe("");
     const extra = page.getByTestId("home-more-faqs");
     await expect(page.locator("#home-faq-content .homepage-faq-trigger")).toHaveCount(10);
     await expect(extra.locator(".homepage-faq-trigger").first()).toBeHidden();
     await extra.locator("summary").click();
-    await expect(extra.locator(".homepage-faq-trigger").first()).toBeVisible();
-    await extra.locator(".homepage-faq-trigger").first().click();
-    await expect(extra.locator(".homepage-faq-trigger").first()).toHaveAttribute("data-state", "open");
+    await expect(extra).toHaveAttribute("open", "");
+    const question = extra.locator(".homepage-faq-trigger").first();
+    await expect(question).toBeVisible();
+    await question.click();
+    await expect(question).toHaveAttribute("data-state", "open");
+    await expect(question).toHaveAttribute("aria-expanded", "true");
+    await expect(extra.getByText(/Our Lisbon-area Signature days/)).toBeVisible();
+    await question.click();
+    await expect(question).toHaveAttribute("aria-expanded", "false");
   });
 
   test("keeps one direct Studio action and contextual links accessible on demand", async ({ page }) => {
