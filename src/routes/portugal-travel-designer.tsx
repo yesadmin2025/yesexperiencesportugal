@@ -13,7 +13,6 @@ import { CTA_LABELS } from "@/content/cta-vocabulary";
 import { whatsappUrl } from "@/config/business-nap";
 import { JourneyEnquiryForm } from "@/components/travel-designer/JourneyEnquiryForm";
 import { TravelFilePreview } from "@/components/travel-designer/TravelFilePreview";
-import imgWine from "@/assets/tours/arrabida-wine-allinclusive.jpg";
 import imgAlentejo from "@/assets/tours/evora-alentejo.jpg";
 import imgTiles from "@/assets/tours/tiles-workshop.jpg";
 
