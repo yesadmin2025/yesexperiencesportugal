@@ -34,7 +34,7 @@ for (const path of routes) {
       });
       for (const reading of readings) {
         expect(reading.gap, reading.title).toBeGreaterThanOrEqual(width >= 768 ? 18 : 15.5);
-        if (width < 768) expect(reading.marginTop, reading.title).toBe(16);
+        if (width < 768) expect(reading.marginTop, reading.title).toBe(path === "/" ? 20 : 16);
         expect(reading.gap, reading.title).toBeLessThanOrEqual(36);
         expect(reading.size, reading.title).toBe(width >= 768 ? 40 : 30);
       }
@@ -67,13 +67,13 @@ for (const path of routes) {
         await expect(page.locator("#special-occasions article h3").first()).toHaveCSS("font-size", width < 768 ? "22px" : "26px");
         await expect(page.locator("#multi-day .home-pillars h3").first()).toHaveCSS("font-size", width < 768 ? "20px" : "22px");
         if (width < 768) {
-          await expect(page.locator("#faq")).toHaveCSS("padding-top", "32px");
-          await expect(page.locator("#signatures")).toHaveCSS("padding-bottom", "48px");
-          await expect(page.locator("#builder")).toHaveCSS("padding-top", "40px");
-          await expect(page.locator("#builder")).toHaveCSS("padding-bottom", "48px");
-          await expect(page.locator("#multi-day")).toHaveCSS("padding-top", "48px");
-          await expect(page.locator("#multi-day")).toHaveCSS("padding-bottom", "48px");
-          await expect(page.locator("#reviews")).toHaveCSS("padding-top", "32px");
+          await expect(page.locator("#faq")).toHaveCSS("padding-top", "48px");
+          await expect(page.locator("#signatures")).toHaveCSS("padding-bottom", "56px");
+          await expect(page.locator("#builder")).toHaveCSS("padding-top", "64px");
+          await expect(page.locator("#builder")).toHaveCSS("padding-bottom", "64px");
+          await expect(page.locator("#multi-day")).toHaveCSS("padding-top", "64px");
+          await expect(page.locator("#multi-day")).toHaveCSS("padding-bottom", "56px");
+          await expect(page.locator("#reviews")).toHaveCSS("padding-top", "48px");
           await expect(page.locator(".home-signature-content").first()).toHaveCSS("padding-left", "16px");
           await expect(page.locator(".home-signature-promise").first()).toHaveCSS("font-size", "14px");
           await expect(page.locator("#home-faq-content")).toHaveCSS("padding-top", "0px");
