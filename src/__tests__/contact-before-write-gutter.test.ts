@@ -13,16 +13,18 @@ describe("contact page mobile gutters", () => {
     const anchor = src.indexOf("Before you write");
     expect(anchor, "before-you-write block must exist").toBeGreaterThan(-1);
 
-    const blockStart = src.lastIndexOf("<div", anchor);
+    const blockStart = src.lastIndexOf("<details", anchor);
     const block = src.slice(blockStart, src.indexOf(">", blockStart));
-    expect(block, "before-you-write container must use container-x").toContain("container-x");
+    expect(block, "before-you-write disclosure must use container-x").toMatch(/<details\s+className="[^"]*\bcontainer-x\b/);
+    expect(src.slice(blockStart, anchor)).toContain("<summary");
   });
 
   it("keeps the block one shared container instead of a raw max-width", () => {
     const src = read("src/routes/contact.tsx");
     const anchor = src.indexOf("Before you write");
-    const blockStart = src.lastIndexOf("<div", anchor);
+    const blockStart = src.lastIndexOf("<details", anchor);
     const block = src.slice(blockStart, src.indexOf(">", blockStart));
     expect(block).not.toMatch(/className="mx-auto/);
+    expect(block).toContain("container-x");
   });
 });
