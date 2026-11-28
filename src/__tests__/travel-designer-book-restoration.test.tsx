@@ -6,14 +6,20 @@ import { SAMPLE_PAGES, TravelFilePreview } from "@/components/travel-designer/Tr
 afterEach(cleanup);
 
 describe("Travel Designer original book proof", () => {
-  it("keeps the original sample immediately before the existing enquiry bridge", () => {
+  it("keeps the original sample after services and before the enquiry form", () => {
     const route = readFileSync("src/routes/portugal-travel-designer.tsx", "utf8");
     expect(route).toContain('id="sample-file"');
     expect(route).toContain("<TravelFilePreview />");
     const sample = route.indexOf("<TravelFilePreview />");
+    const services = route.indexOf("Handpicked Stays");
+    const enquiry = route.indexOf('id="journey-enquiry"');
+    const licence = route.indexOf("Licensed Portuguese tour operator ·");
+    expect(services).toBeGreaterThan(-1);
+    expect(sample).toBeGreaterThan(services);
+    expect(enquiry).toBeGreaterThan(sample);
+    expect(licence).toBeGreaterThan(-1);
     expect(sample).toBeLessThan(route.indexOf("Designed and operated locally"));
-    expect(sample).toBeGreaterThan(route.indexOf("Licensed Portuguese tour operator ·"));
-    expect(route).toContain('href="#journey-enquiry"');
+    expect(route.slice(sample, enquiry)).toContain('href="#journey-enquiry"');
     expect(route).toContain("<JourneyEnquiryForm />");
   });
 
