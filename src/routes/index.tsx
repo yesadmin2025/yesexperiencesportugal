@@ -834,7 +834,7 @@ function HomePage() {
                   driving times and live pricing, and reserve instantly. Local support on WhatsApp.
                 </p>
 
-                <div className="reveal-stagger mt-8 flex flex-wrap gap-x-5 gap-y-4">
+                <div className="reveal-stagger mt-6 flex flex-wrap gap-x-5 gap-y-4">
                   <CtaButton to="/studio" variant="primary">
                     {CTA_LABELS.studioSection}
                   </CtaButton>
@@ -898,7 +898,6 @@ function HomePage() {
                   </>
                 }
                 body="From intimate proposals and anniversaries to milestone birthdays and private celebrations, we create meaningful occasions in extraordinary Portuguese settings."
-                detail="Planned personally with our team"
                 cta={{ label: "Plan a special moment", to: "/proposal-in-portugal" }}
                 image={{ src: imgMoments, alt: "Romantic private moment by the Portuguese coast", to: "/proposal-in-portugal" }}
               />
@@ -915,7 +914,6 @@ function HomePage() {
                   </>
                 }
                 body="Bespoke incentives, executive retreats, team experiences and private group programs, designed around your objectives and coordinated by one dedicated local team."
-                detail="One local point of contact"
                 cta={{ label: "Plan a private group experience", to: "/corporate" }}
                 image={{ src: imgCorporate, alt: "Private group experience day in Portugal", to: "/corporate" }}
               />
