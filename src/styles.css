@@ -9161,7 +9161,7 @@ html[data-floating-quiet] [data-testid="floating-actions"] {
   --home-intro-after: var(--editorial-copy-gap);
 }
 .home-energy > :is(#signatures, #builder, #multi-day, #reviews, #special-occasions, #why-yes, #plan-map, #journal, [aria-labelledby="winter-days-title"]) {
-  padding-block: var(--editorial-chapter-space);
+  padding-block: 80px;
 }
 .home-energy :is(.home-major-intro, .home-editorial-intro) {
   margin-bottom: var(--home-intro-after);
@@ -9279,14 +9279,6 @@ html[data-cookie-consent-open="true"] .home-energy > .hero-cinematic {
   min-height: 0;
   margin-block: 0;
   padding-block: 12px;
-}
-.home-energy > :is(#signatures, #builder, #multi-day, #reviews, #special-occasions, #why-yes, #plan-map, #journal, [aria-labelledby="winter-days-title"]) {
-  padding-block: 64px;
-}
-@media (min-width: 768px) {
-  .home-energy > :is(#signatures, #builder, #multi-day, #reviews, #special-occasions, #why-yes, #plan-map, #journal, [aria-labelledby="winter-days-title"]) {
-    padding-block: 80px;
-  }
 }
 @media (max-width: 767px) {
   .home-energy > .hero-cinematic {
@@ -9444,13 +9436,21 @@ h1, h2, h3, .editorial-title-safe, .font-serif, .font-display {
 }
 
 
-/* Mobile composition: one 64px chapter boundary, shared commercial
+/* Mobile composition: deliberate chapter boundaries, shared commercial
    card rhythm, and natural wrapping. Desktop and the cinematic hero retain
    their existing layout. Interactive Studio and checkout are not targeted. */
 @media (max-width: 767px) {
   .home-energy > :is(#signatures, #builder, #multi-day, #reviews, #special-occasions, #why-yes, #plan-map, #journal, [aria-labelledby="winter-days-title"]) {
     padding-block: 32px;
   }
+  /* Deliberate pauses at the three distinct commercial chapters. */
+  .home-energy > #signatures { padding-bottom: 48px; }
+  .home-energy > #builder { padding-block: 40px 48px; }
+  .home-energy > #multi-day { padding-block: 48px; }
+  .home-energy > #reviews { padding-bottom: 40px; }
+  .home-energy > #plan-map { padding-bottom: 40px; }
+  .home-energy > #journal { padding-top: 40px; }
+  .home-energy { --editorial-body-size: 16px; }
 
   .home-energy .home-signature-content,
   main[data-editorial-page] .experience-card-content {
