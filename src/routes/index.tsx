@@ -805,7 +805,7 @@ function HomePage() {
               block, not the wider builder eyebrow. scroll-mt matches
               the same offset used elsewhere on the page. */}
             <div id="studio" aria-hidden="true" className="scroll-mt-24 md:scroll-mt-28" />
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center max-w-6xl mx-auto w-full min-w-0">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center max-w-6xl mx-auto w-full min-w-0">
               {/* On mobile: text rail (with the headline) renders FIRST so
                 the user reads "Create it live." before seeing the
                 device. On desktop the rail returns to the left so the
@@ -834,7 +834,7 @@ function HomePage() {
                   driving times and live pricing, and reserve instantly. Local support on WhatsApp.
                 </p>
 
-                <div className="reveal-stagger mt-6 flex flex-wrap gap-x-5 gap-y-4">
+                <div className="reveal-stagger mt-8 md:mt-6 flex flex-wrap gap-x-5 gap-y-4">
                   <CtaButton to="/studio" variant="primary">
                     {CTA_LABELS.studioSection}
                   </CtaButton>
@@ -904,7 +904,7 @@ function HomePage() {
 
               <EditorialCard
                 reverse
-                className="mt-12 md:mt-20"
+                className="mt-16 md:mt-20"
                 eyebrow="Corporate & groups"
                 accent="var(--teal)"
                 title={
@@ -926,7 +926,7 @@ function HomePage() {
             <div className="home-editorial-intro mx-auto max-w-2xl text-center mb-8">
               <SectionTitle id="why-yes-title">Why choose <SectionTitle.Em>YES Experiences Portugal?</SectionTitle.Em></SectionTitle>
             </div>
-            <ul className="grid grid-cols-1 md:grid-cols-3 gap-y-5 md:gap-9 list-none p-0">
+            <ul className="grid grid-cols-1 md:grid-cols-3 gap-y-8 md:gap-9 list-none p-0">
               {[
                 { Icon: Users, title: "Private, by design", body: "Your own group, local host and private transportation on Signature days. Keep the itinerary or tailor selected details." },
                 { Icon: Wine, title: "Portugal, firsthand", body: "Explore selected wineries, artisans, regional food and heritage with a team that knows the country personally." },
