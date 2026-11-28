@@ -9463,16 +9463,20 @@ h1, h2, h3, .editorial-title-safe, .font-serif, .font-display {
    their existing layout. Interactive Studio and checkout are not targeted. */
 @media (max-width: 767px) {
   .home-energy > :is(#signatures, #builder, #multi-day, #reviews, #special-occasions, #why-yes, #plan-map, #journal, [aria-labelledby="winter-days-title"]) {
-    padding-block: 32px;
+    padding-block: 48px;
   }
-  /* Deliberate pauses at the three distinct commercial chapters. */
-  .home-energy > #signatures { padding-bottom: 48px; }
-  .home-energy > #builder { padding-block: 40px 48px; }
-  .home-energy > #multi-day { padding-block: 48px; }
-  .home-energy > #reviews { padding-bottom: 40px; }
-  .home-energy > #plan-map { padding-bottom: 40px; }
-  .home-energy > #journal { padding-top: 40px; }
-  .home-energy { --editorial-body-size: 16px; }
+  /* A perceptible chapter break, not a few pixels on an existing seam.
+     Keep the hero/trust-strip handoff compact; separate the commercial
+     chapters at their visible content boundaries. */
+  .home-energy > #signatures { padding-block: 32px 56px; }
+  .home-energy > #builder { padding-block: 64px; }
+  .home-energy > #multi-day { padding-block: 64px 56px; }
+  .home-energy {
+    --editorial-body-size: 16px;
+    --editorial-label-gap: 20px;
+    --editorial-title-copy-gap: 20px;
+    --home-intro-after: 40px;
+  }
 
   .home-energy .home-signature-content,
   main[data-editorial-page] .experience-card-content {
@@ -9639,11 +9643,13 @@ h1, h2, h3, .editorial-title-safe, .font-serif, .font-display {
 
 @media (max-width: 767px) {
   .home-energy > #faq {
-    padding-block: 32px;
+    padding-block: 48px;
   }
   .home-energy > #home-final-cta {
-    padding-block: 32px 48px;
+    padding-block: 48px 64px;
   }
+  .home-energy .home-final-intro > p { margin-top: 20px; }
+  .home-energy .home-final-actions { margin-top: 32px; }
   .home-final-actions {
     max-width: 28rem;
     grid-template-columns: minmax(0, 1fr);
