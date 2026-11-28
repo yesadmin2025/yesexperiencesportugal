@@ -117,10 +117,10 @@ function Page() {
             </span>
           </Link>
           {related.length > 0 && (
-            <div className="mt-5 border-t border-[color:var(--gold-soft)]/40 pt-5">
-              <span className="font-sans text-[11px] uppercase tracking-[0.17em] text-[color:var(--gold-ink)]">
+            <details className="mt-5 border-t border-[color:var(--gold-soft)]/40 pt-3">
+              <summary className="cursor-pointer min-h-11 py-3 font-sans text-[14px] font-medium text-[color:var(--teal)]">
                 More local reading
-              </span>
+              </summary>
               <ul className="mt-2">
                 {related.map((article) => (
                   <li key={article.slug}>
@@ -134,7 +134,7 @@ function Page() {
                   </li>
                 ))}
               </ul>
-            </div>
+            </details>
           )}
         </article>
       ))}
