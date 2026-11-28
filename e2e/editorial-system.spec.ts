@@ -67,7 +67,9 @@ for (const path of routes) {
         const footer = page.locator("footer");
         await expect(footer.locator('a[href="/pt/experiences"]').first()).toBeVisible();
         await expect(footer.locator('a[href="/pt/corporate"]').first()).toBeVisible();
-        await expect(footer.getByText("Parcerias com profissionais de turismo", { exact: true })).toBeVisible();
+        const advisors = footer.getByRole("link", { name: "Para consultores de viagens e agências", exact: true });
+        await expect(advisors).toBeVisible();
+        await expect(advisors).toHaveAttribute("href", /^(?:\/pt)?\/trade\/?$/);
       }
       await testInfo.attach("editorial-measurements", { body: JSON.stringify({ path, width, readings }, null, 2), contentType: "application/json" });
       // Visit each public content chapter to trigger its real lazy images and reveals.
