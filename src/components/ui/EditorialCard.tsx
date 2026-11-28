@@ -156,7 +156,7 @@ export function EditorialCard({
       {image ? <ImageSide image={image} eyebrow={eyebrow} cta={cta} reverse={reverse} /> : null}
 
       <div className={`relative z-10 flex flex-col pt-1 md:pt-0 ${textColSpan} ${textColOrder}`}>
-        <span className="inline-flex items-center gap-2.5 text-[11px] uppercase tracking-[0.28em] font-semibold text-[color:var(--charcoal-soft)]">
+        <span className="editorial-card-label inline-flex items-center gap-2.5 text-[11px] uppercase tracking-[0.28em] font-semibold text-[color:var(--charcoal-soft)]">
           <span
             aria-hidden="true"
             className="inline-block h-[6px] w-[6px] rounded-full"
