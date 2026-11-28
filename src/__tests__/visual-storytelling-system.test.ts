@@ -82,13 +82,20 @@ describe("homepage story motion", () => {
     expect(block).toMatch(/Made personal by you\./);
   });
 
-  it("Travel Designer title reveals as two lines and support copy in two beats", () => {
+  it("Travel Designer title reveals as two lines with one concise supporting beat", () => {
     expect(journey).toMatch(/home-story-intro/);
     expect(journey).toMatch(/"Portugal, "/);
     expect(journey).toMatch(/written around you\./);
-    expect(journey.match(/story-beat/g)?.length ?? 0).toBe(2);
-    expect(journey).toMatch(/Private journeys across Portugal, thoughtfully designed around your interests/);
-    expect(journey).toMatch(/From handpicked stays and private aviation to remarkable local encounters/);
+    expect(journey.match(/story-beat/g)?.length ?? 0).toBe(1);
+    expect(journey).toContain("Private multi-day journeys across Portugal, thoughtfully designed around your interests and pace.");
+    expect(journey).toContain("Every detail, brought together by your dedicated local Travel Designer.");
+    expect(journey).toContain("Personally designed journeys");
+    expect(journey).toContain("Handpicked stays & private aviation");
+    expect(journey).toContain("Boutique hotels, private villas and jet charters through specialist partners, subject to availability and quoted on request.");
+    expect(journey).toContain("Your personal Travel Book");
+    expect(journey).toMatch(/const TOTAL_PAGES = 23;/);
+    expect(journey).toContain('to="/portugal-travel-designer"');
+    expect(journey).not.toContain("One journey. One designer.");
   });
 
   it("the travel file arrives after the copy and pillars stagger", () => {

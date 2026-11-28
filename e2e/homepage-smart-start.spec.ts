@@ -138,7 +138,7 @@ test.describe("homepage conversion paths", () => {
     }
   });
 
-  test("keeps peer editorial chapters on one measured typographic rhythm", async ({ page }, testInfo) => {
+  test("keeps consistent typography and intentional chapter transitions", async ({ page }, testInfo) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await openHome(page);
     const consent = page.getByRole("button", { name: "Essential only", exact: true });
@@ -160,8 +160,20 @@ test.describe("homepage conversion paths", () => {
       for (const item of measured) {
         expect(item.size, item.id).toBe(measured[0].size);
         expect(item.leading, item.id).toBe(measured[0].leading);
-        expect(item.top, item.id).toBe(measured[0].top);
-        expect(item.bottom, item.id).toBe(measured[0].bottom);
+        const mobilePadding: Record<string, [number, number]> = { signatures: [32, 48], builder: [40, 48], "multi-day": [48, 48], reviews: [32, 40], "special-occasions": [32, 32], "why-yes": [32, 32], "plan-map": [32, 40], journal: [40, 32] };
+        const expected = width < 768 ? mobilePadding[item.id] : [80, 80];
+        expect(parseFloat(item.top), item.id + " top").toBe(expected[0]);
+        expect(parseFloat(item.bottom), item.id + " bottom").toBe(expected[1]);
+      }
+      for (const [from, to, mobileGap] of [["signatures", "builder", 88], ["builder", "multi-day", 96], ["multi-day", "reviews", 80], ["reviews", "special-occasions", 72], ["plan-map", "journal", 80]] as const) {
+        const gap = await page.evaluate(([from, to]) => {
+          const a = document.querySelector("#" + from + " > .container-x")!.getBoundingClientRect();
+          const b = document.querySelector("#" + to + " > .container-x")!.getBoundingClientRect();
+          return b.top - a.bottom;
+        }, [from, to]);
+        const expected = width < 768 ? mobileGap : 160;
+        expect(gap, from + " → " + to).toBeGreaterThanOrEqual(expected - 2);
+        expect(gap, from + " → " + to).toBeLessThanOrEqual(expected + 4);
       }
       for (const id of ["signatures", "multi-day"]) {
         const gaps = await page.locator("#" + id + " .home-major-intro").evaluate((intro) => {

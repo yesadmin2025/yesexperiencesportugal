@@ -829,9 +829,9 @@ function HomePage() {
                 </SectionTitle>
 
                 <p className="reveal-stagger mt-4 text-[14.5px] md:text-[16px] text-[color:var(--charcoal-soft)] leading-[1.7] max-w-md">
-                  Design your own private day around the places, flavors and moments that inspire you. Watch a{" "}
+                  Design your own private day. Choose the places and experiences you love, see your{" "}
                   <strong className="font-medium text-[color:var(--charcoal)]">real route</strong>,
-                  driving times and live pricing take shape as you choose. Reserve instantly, with a local team available on WhatsApp.
+                  driving times and live pricing, and reserve instantly. Local support on WhatsApp.
                 </p>
 
                 <div className="reveal-stagger mt-8 flex flex-wrap gap-x-5 gap-y-4">

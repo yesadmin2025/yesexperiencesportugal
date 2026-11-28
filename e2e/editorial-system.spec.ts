@@ -47,14 +47,21 @@ for (const path of routes) {
         await expect(page.locator("#faq")).toHaveCount(1);
         if (width < 768) {
           await expect(page.locator("#faq")).toHaveCSS("padding-top", "32px");
-          await expect(page.locator("#signatures")).toHaveCSS("padding-bottom", "32px");
-          await expect(page.locator("#builder")).toHaveCSS("padding-top", "32px");
+          await expect(page.locator("#signatures")).toHaveCSS("padding-bottom", "48px");
+          await expect(page.locator("#builder")).toHaveCSS("padding-top", "40px");
+          await expect(page.locator("#builder")).toHaveCSS("padding-bottom", "48px");
+          await expect(page.locator("#multi-day")).toHaveCSS("padding-top", "48px");
+          await expect(page.locator("#multi-day")).toHaveCSS("padding-bottom", "48px");
+          await expect(page.locator("#reviews")).toHaveCSS("padding-top", "32px");
           await expect(page.locator(".home-signature-content").first()).toHaveCSS("padding-left", "16px");
           await expect(page.locator(".home-signature-promise").first()).toHaveCSS("font-size", "14px");
           await expect(page.locator("#home-faq-content")).toHaveCSS("padding-top", "0px");
           await expect(page.locator("#faq .homepage-faq-trigger").first()).toHaveCSS("font-size", "15.5px");
           await expect(page.locator("#why-yes h3").first()).toHaveCSS("font-size", "15px");
-          await expect(page.locator("#signatures .home-major-intro > p")).toHaveCSS("font-size", "15px");
+          await expect(page.locator("#signatures .home-major-intro > p")).toHaveCSS("font-size", "16px");
+          await expect(page.locator("#builder .home-editorial-intro > p")).toHaveCSS("font-size", "16px");
+          await expect(page.locator("#multi-day .home-major-intro > p")).toHaveCSS("font-size", "16px");
+          await expect(page.locator("#multi-day .home-pillars li")).toHaveCount(3);
         }
       }
       if (path === "/experiences" && width < 768) {

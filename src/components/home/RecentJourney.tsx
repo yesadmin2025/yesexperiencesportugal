@@ -42,16 +42,16 @@ const PAGES = Array.from({ length: TOTAL_PAGES }, (_, i) => {
 
 const PILLARS = [
   {
-    label: "Journeys across Portugal",
-    body: "From a few days to a full journey, discover Portugal at your own pace.",
+    label: "Personally designed journeys",
+    body: "A dedicated Travel Designer shapes your route, local experiences and chauffeur services around you.",
   },
   {
-    label: "Stays & logistics",
-    body: "Hand-picked properties and transfers — every overnight confirmed before you leave.",
+    label: "Handpicked stays & private aviation",
+    body: "Boutique hotels, private villas and jet charters through specialist partners, subject to availability and quoted on request.",
   },
   {
     label: "Your personal Travel Book",
-    body: "Your itinerary, confirmed arrangements and local contacts in one personal travel file.",
+    body: "Your itinerary, confirmed arrangements and local contacts, together in one personal Travel Book.",
   },
 ] as const;
 
@@ -574,10 +574,7 @@ export function RecentJourney() {
           {/* One semantic sentence, revealed in two visual beats. */}
           <p className="mt-4 font-[family-name:var(--font-sans)] text-[14.5px] md:text-[16px] text-[color:var(--charcoal-soft)] leading-[1.65] max-w-md mx-auto">
             <span className="scene-body story-beat block">
-              Private journeys across Portugal, thoughtfully designed around your interests, your rhythm and the way you want to travel.
-            </span>{" "}
-            <span className="scene-body story-beat block">
-              From handpicked stays and private aviation to remarkable local encounters, your dedicated Travel Designer brings every detail together.
+              Private multi-day journeys across Portugal, thoughtfully designed around your interests and pace. Every detail, brought together by your dedicated local Travel Designer.
             </span>
           </p>
         </Scene>
@@ -589,8 +586,8 @@ export function RecentJourney() {
           <div id="travel-file-book" className="bespoke-book-stage scene-item"><BookFlip /></div>
         </Scene>
 
-        <p className="reveal mt-5 font-sans text-center text-[11px] uppercase tracking-[0.28em] text-[color:var(--charcoal-soft)] font-semibold">
-          A real example
+        <p className="mt-5 font-sans text-center text-[14px] text-[color:var(--charcoal-soft)]">
+          A real Travel Book, prepared for our guests
         </p>
 
         {/* Three pillars — editorial centred rhythm. Upright Newsreader
@@ -603,31 +600,13 @@ export function RecentJourney() {
                 <h3 className="font-[family-name:var(--font-editorial)] font-normal text-[color:var(--charcoal)] text-[18px] md:text-[19px] leading-[1.25] tracking-normal">
                   {p.label}
                 </h3>
-                <span
-                  aria-hidden="true"
-                  className="mt-2 mx-auto block h-[1px] w-6 bg-[color:var(--gold)]/60"
-                />
-                <p className="mt-3 font-[family-name:var(--font-sans)] text-[13.5px] md:text-[14px] leading-[1.6] text-[color:var(--charcoal-soft)]">
+                <p className="mt-2 font-[family-name:var(--font-sans)] text-[15px] leading-[1.65] text-[color:var(--charcoal-soft)]">
                   {p.body}
                 </p>
               </li>
             ))}
           </ul>
         </Scene>
-
-        <div className="mx-auto mt-8 max-w-3xl border-t border-[color:var(--gold)]/40 pt-6">
-          <h3 className="text-center font-serif text-xl text-[color:var(--charcoal)]">One journey. One designer.</h3>
-          <div className="mt-5 grid gap-5 sm:grid-cols-2">
-            <div className="min-w-0">
-              <h4 className="font-semibold text-[color:var(--teal)]">Private Aviation &amp; Jet Charters</h4>
-              <p className="mt-2 text-sm leading-relaxed text-[color:var(--charcoal-soft)]">Your journey begins before you land. Private jet charters arranged through specialist aviation partners and seamlessly connected to your journey on the ground. Quoted on request.</p>
-            </div>
-            <div className="min-w-0">
-              <h4 className="font-semibold text-[color:var(--teal)]">Handpicked Stays &amp; Experiences</h4>
-              <p className="mt-2 text-sm leading-relaxed text-[color:var(--charcoal-soft)]">Boutique hotels, private villas, chauffeur services and distinctive local encounters, selected around the way you love to travel. Subject to availability.</p>
-            </div>
-          </div>
-        </div>
 
         {/* Signature CTA ramp — matches homepage canonical voice:
             Inter 11px 0.25em uppercase with a gold hairline that
