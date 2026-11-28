@@ -9420,9 +9420,9 @@ h1, h2, h3, .editorial-title-safe, .font-serif, .font-display {
      Do not apply these tokens to the cinematic hero. */
   main[data-editorial-page],
   .home-energy {
-    --editorial-label-gap: 16px;
-    --editorial-title-copy-gap: 16px;
-    --editorial-body-size: 15px;
+    --editorial-label-gap: 20px;
+    --editorial-title-copy-gap: 20px;
+    --editorial-body-size: 16px;
   }
 
   /* Product-card titles are intentionally smaller than chapter headings. */
@@ -9530,8 +9530,8 @@ h1, h2, h3, .editorial-title-safe, .font-serif, .font-display {
   }
   /* Only shared public-facing headers, never the Studio workspace. */
   main[data-editorial-page] .public-page-header .page-header-support {
-    margin-top: 16px;
-    font-size: 15px;
+    margin-top: var(--editorial-title-copy-gap);
+    font-size: var(--editorial-body-size);
     line-height: 1.65;
   }
 }
@@ -9685,5 +9685,50 @@ h1, h2, h3, .editorial-title-safe, .font-serif, .font-display {
 @media (min-width: 768px) {
   .home-energy > .home-seasonal-note[aria-labelledby="winter-days-title"] {
     padding-block: 28px;
+  }
+}
+
+/* Public editorial reading safety. Keep animated ink reveal, but let the
+   resting mask extend beyond the Fraunces glyph box (accent, italic and
+   descender overhang). Scope to editorial headings, not cinematic media,
+   workspace, dialogs or transactional controls. Normal wrapping is the
+   default; anywhere is a fallback only for an otherwise unfit word. */
+main[data-editorial-page] :is(.editorial-title-safe, .public-page-header h1, .chapter-flow h2, .experience-card-title):not(:where(.hero-cinematic *, form *, #book *, #reserve *)) {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  white-space: normal;
+}
+main[data-editorial-page] .motion-split-line:not(:where(.hero-cinematic *, form *, #book *, #reserve *)) {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  white-space: normal;
+}
+[data-motion-ready="1"] main[data-editorial-page] .motion-split.is-visible .motion-split-line:not(:where(.hero-cinematic *, form *, #book *, #reserve *)) {
+  clip-path: inset(-0.25em);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-motion-ready="1"] main[data-editorial-page] .motion-split.is-visible .motion-split-line:not(:where(.hero-cinematic *, form *, #book *, #reserve *)) {
+    clip-path: none;
+  }
+}
+main[data-editorial-page] :is(.public-page-header, .chapter-flow) .grid > :not(:where(form, form *, #book *, #reserve *)) {
+  min-inline-size: 0;
+}
+main[data-editorial-page] :is(.public-page-header, .chapter-flow, .experience-editorial-card) .premium-cta .cta-label:not(:where(form *, #book *, #reserve *)) {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+@media (max-width: 767px) {
+  /* Independent inner-page rhythm, not an override of homepage chapters. */
+  main[data-editorial-page] .chapter-flow.section-y-major:not(:where(.home-energy *, article *, form *, #book *, #reserve *)) {
+    padding-block: 72px;
+  }
+  main[data-editorial-page] .chapter-flow:not(:where(.home-energy *, article *, form *, #book *, #reserve *)) > .container-x > :is(h2, .motion-split) + :is(p, div):not(:where(form *)) {
+    margin-top: 24px;
   }
 }
