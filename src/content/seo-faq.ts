@@ -303,11 +303,11 @@ export const SIGNATURE_FAQ: FaqItem[] = [
 export const STUDIO_FAQ: FaqItem[] = [
   {
     q: "What is the YES Experience Studio?",
-    a: "A guided composer that designs a private Portugal day around your feeling, company and rhythm — then prices and reserves it instantly. It is not a quiz or a form; the map and itinerary respond as you choose.",
+    a: "A guided composer that designs a private Portugal day around your feeling, company and rhythm. The map, itinerary and live pricing respond as you choose.",
   },
   {
     q: "Can I book a private day tour from Lisbon instantly?",
-    a: "Yes. Once you've composed your day in the Studio you get a live price and can confirm with secure checkout — no email back-and-forth, no waiting.",
+    a: "Yes, for standard Studio configurations: see your live final price and confirm through secure checkout. If your choices need local review, our team confirms the arrangements before payment.",
   },
   {
     q: "Which regions can I design a day in?",
