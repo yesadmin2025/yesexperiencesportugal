@@ -177,9 +177,10 @@ function FormatCard({ format }: { format: (typeof FORMATS)[number] }) {
         {format.body}
       </p>
       {format.detail ? (
-        <p className="mt-4 pl-4 border-l-2 border-[color:var(--gold)] text-[13.5px] md:text-sm leading-relaxed text-[color:var(--charcoal-soft)]">
-          {format.detail}
-        </p>
+        <details className="mt-4 text-[14px] leading-relaxed text-[color:var(--charcoal-soft)]">
+          <summary className="cursor-pointer min-h-11 py-3 font-medium text-[color:var(--teal)]">Format details</summary>
+          <p className="border-l-2 border-[color:var(--gold)] pl-4">{format.detail}</p>
+        </details>
       ) : null}
     </div>
   );
