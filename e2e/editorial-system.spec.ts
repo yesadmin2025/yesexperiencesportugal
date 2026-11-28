@@ -45,6 +45,27 @@ for (const path of routes) {
           await expect(page.locator("#" + id + " .home-editorial-intro > .he-eyebrow-bar")).toHaveCount(0);
         }
         await expect(page.locator("#faq")).toHaveCount(1);
+        // Compare actual rendered roles, not merely the presence of CSS tokens.
+        for (const id of ["signatures", "builder", "multi-day"]) {
+          const title = page.locator("#" + id + " h2").first();
+          const emphasis = title.locator(".italic").first();
+          const label = page.locator("#" + id + " .he-eyebrow-bar").first();
+          await expect(title).toHaveCSS("font-family", /Fraunces/i);
+          await expect(title).toHaveCSS("font-weight", "500");
+          await expect(emphasis).toHaveCSS("font-weight", "500");
+          await expect(emphasis).toHaveCSS("font-style", "italic");
+          await expect(label).toHaveCSS("font-size", "12px");
+          await expect(label).toHaveCSS("letter-spacing", "1.44px");
+        }
+        for (const [id, href] of [["builder", "/studio"], ["multi-day", "/portugal-travel-designer"]]) {
+          const action = page.locator("#" + id + ' a.premium-cta--primary[href="' + href + '"]').first();
+          await expect(action).toBeVisible();
+          await expect(action).toHaveCSS("font-size", "12px");
+          await expect(action).toHaveCSS("letter-spacing", "1.44px");
+        }
+        await expect(page.locator("#special-occasions .editorial-card-label").first()).toHaveCSS("font-size", "12px");
+        await expect(page.locator("#special-occasions article h3").first()).toHaveCSS("font-size", width < 768 ? "22px" : "26px");
+        await expect(page.locator("#multi-day .home-pillars h3").first()).toHaveCSS("font-size", width < 768 ? "20px" : "22px");
         if (width < 768) {
           await expect(page.locator("#faq")).toHaveCSS("padding-top", "32px");
           await expect(page.locator("#signatures")).toHaveCSS("padding-bottom", "48px");
