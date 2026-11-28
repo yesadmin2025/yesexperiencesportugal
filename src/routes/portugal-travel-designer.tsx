@@ -136,8 +136,7 @@ function PortugalTravelDesignerPage() {
           list of famous places.
         </p>
         <p>
-          Looking for a Portugal travel planner? Our local Travel Designer shapes a multi-day
-          journey around your interests, pace and the experiences you want to share.
+          Your local designer connects the regions, stays and experiences into a private multi-day journey that feels right for you.
         </p>
         <p>
           Some guests begin with one of our curated{" "}
@@ -147,14 +146,14 @@ function PortugalTravelDesignerPage() {
           >
             Signatures
           </Link>
-          . Others adapt an existing experience or use the{" "}
+          . For a single day, you can also tailor a Signature or use the{" "}
           <Link
             to="/studio"
             className="text-[color:var(--teal)] underline underline-offset-4 decoration-[color:var(--gold)]/60 hover:decoration-[color:var(--gold)]"
           >
             Studio
           </Link>{" "}
-          to design a private day and confirm it instantly.{" "}
+          to create a private day with live pricing.{" "}
           <Link
             to="/itineraries/10-day-private-portugal-tour"
             className="text-[color:var(--teal)] underline underline-offset-4 decoration-[color:var(--gold)]/60 hover:decoration-[color:var(--gold)]"
@@ -171,6 +170,33 @@ function PortugalTravelDesignerPage() {
           <div><h2 className="font-serif text-xl text-[color:var(--teal)]">Handpicked Stays <span className="italic font-normal text-[color:var(--teal)]">&amp; Experiences</span></h2><p className="mt-3 text-[15px] leading-relaxed text-[color:var(--charcoal-soft)]">Boutique hotels, private villas, chauffeur services and memorable local encounters, selected to suit your interests and preferences. All arrangements are subject to availability.</p></div>
         </div>
       </div>
+      <section id="sample-file" aria-label="Private travel file sample" className="reveal section-y chapter-flow scroll-mt-24 border-y border-[color:var(--border)] bg-[color:var(--ivory)]">
+        <div className="container-x max-w-3xl">
+          <div className="mx-auto max-w-2xl text-center">
+            <SectionTitle as="h2" size="compact" spacing="loose">
+              Delivered as a <SectionTitle.Em>private travel file.</SectionTitle.Em>
+            </SectionTitle>
+            <p className="mt-6 text-[color:var(--charcoal-soft)] leading-relaxed">
+              Every Travel Designer journey is delivered as a curated dossier, not a generic
+              itinerary — the moving parts brought together in one place so the trip feels clear
+              before it begins.
+            </p>
+          </div>
+          <div className="mt-8 md:mt-10">
+            <TravelFilePreview />
+          </div>
+          <p className="mt-8 text-center">
+            <a
+              href="#journey-enquiry"
+              onClick={() => { try { sessionStorage.setItem("yes_journey_from_sample", "1"); } catch { /* storage unavailable */ } }}
+              className="inline-flex min-h-11 items-center text-[11.5px] font-medium uppercase tracking-[0.22em] text-[color:var(--teal)] underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--gold)]"
+            >
+              Design my journey like this sample <span aria-hidden className="ml-2 text-[color:var(--gold)]">→</span>
+            </a>
+          </p>
+        </div>
+      </section>
+
       <section id="journey-enquiry" className="reveal section-y chapter-flow scroll-mt-24 bg-[color:var(--ivory)]">
         <div className="container-x max-w-2xl">
           <SectionTitle as="h2" size="default" spacing="tight">Design my journey</SectionTitle>
@@ -178,27 +204,6 @@ function PortugalTravelDesignerPage() {
           <p className="mt-8 text-sm text-[color:var(--charcoal-soft)]">Still choosing? <Link to="/local-stories/$slug" params={{ slug: "best-travel-designer-in-portugal" }} className="underline underline-offset-4">Read how to choose a travel designer in Portugal.</Link></p>
         </div>
       </section>
-
-      <Section
-        tone="sand"
-        eyebrow="Three ways to shape your Portugal"
-        image={{ src: imgWine, alt: "Private wine tasting in Arrábida with YES Experiences Portugal" }}
-        title={<>Signature, Tailor, <SectionTitle.Em>Studio.</SectionTitle.Em></>}
-      >
-        <p>
-          Signatures are complete private days around one region or tradition, ready to reserve,
-          with a guide and vehicle for your party alone.
-        </p>
-        <p>
-          Tailor keeps a Signature's structure while you change a stop, add an activity or adjust
-          the pace.
-        </p>
-        <p>
-          Studio lets you design your own private day and confirm it instantly, with the route and
-          price visible as you choose. For a multi-day journey, a local Travel Designer shapes the
-          route with you instead.
-        </p>
-      </Section>
 
       <Section
         tone="ivory"
@@ -244,33 +249,6 @@ function PortugalTravelDesignerPage() {
           Licensed Portuguese tour operator · RNAAT nº 31/2023 · Based in Sesimbra, Portugal.
         </p>
       </Section>
-
-      <section id="sample-file" aria-label="Private travel file sample" className="reveal section-y chapter-flow scroll-mt-24 border-y border-[color:var(--border)] bg-[color:var(--ivory)]">
-        <div className="container-x max-w-3xl">
-          <div className="mx-auto max-w-2xl text-center">
-            <SectionTitle as="h2" size="compact" spacing="loose">
-              Delivered as a <SectionTitle.Em>private travel file.</SectionTitle.Em>
-            </SectionTitle>
-            <p className="mt-6 text-[color:var(--charcoal-soft)] leading-relaxed">
-              Every Travel Designer journey is delivered as a curated dossier, not a generic
-              itinerary — the moving parts brought together in one place so the trip feels clear
-              before it begins.
-            </p>
-          </div>
-          <div className="mt-8 md:mt-10">
-            <TravelFilePreview />
-          </div>
-          <p className="mt-8 text-center">
-            <a
-              href="#journey-enquiry"
-              onClick={() => { try { sessionStorage.setItem("yes_journey_from_sample", "1"); } catch { /* storage unavailable */ } }}
-              className="inline-flex min-h-11 items-center text-[11.5px] font-medium uppercase tracking-[0.22em] text-[color:var(--teal)] underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--gold)]"
-            >
-              Design my journey like this sample <span aria-hidden className="ml-2 text-[color:var(--gold)]">→</span>
-            </a>
-          </p>
-        </div>
-      </section>
 
       <section className="reveal border-b border-[color:var(--border)] bg-[color:var(--ivory)] py-12 md:py-16">
         <div className="container-x max-w-2xl text-center">
