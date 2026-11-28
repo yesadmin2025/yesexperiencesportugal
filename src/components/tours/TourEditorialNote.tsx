@@ -1,5 +1,3 @@
-import { Eyebrow } from "@/components/ui/Eyebrow";
-import { SectionTitle } from "@/components/ui/SectionTitle";
 import { EditorialSources } from "@/components/journal/EditorialSources";
 import type { EditorialSource } from "@/components/journal/EditorialSources";
 import type { SignatureTour } from "@/data/signatureTours";
@@ -78,12 +76,12 @@ export function TourEditorialNote({ tour }: { tour: SignatureTour }) {
   const context = PLACE_CONTEXT[tour.id];
 
   return (
-    <section className="py-14 md:py-20 bg-[color:var(--sand)]/50 border-y border-[color:var(--border)] reveal">
+    <section className="section-y chapter-flow bg-[color:var(--sand)]/50 border-y border-[color:var(--border)]">
       <div className="container-x max-w-3xl">
-        <Eyebrow flank>From our local desk</Eyebrow>
-        <SectionTitle size="compact" spacing="tight">
-          Why we designed <SectionTitle.Em>this day</SectionTitle.Em>
-        </SectionTitle>
+        <details className="min-w-0">
+          <summary className="cursor-pointer rounded-sm py-3 font-serif text-[24px] leading-[1.3] text-[color:var(--charcoal)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--teal)] md:text-[30px]">
+            Why we designed this day
+          </summary>
 
         <div className="prose-longform mt-6 space-y-5 text-[15.5px] leading-[1.8] text-[color:var(--charcoal-soft)]">
           <p>
@@ -131,6 +129,7 @@ export function TourEditorialNote({ tour }: { tour: SignatureTour }) {
             ))}
           </div>
         )}
+        </details>
       </div>
     </section>
   );
