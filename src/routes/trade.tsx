@@ -68,6 +68,12 @@ export const Route = createFileRoute("/trade")({
       { rel: "canonical", href: CANONICAL },
       { rel: "alternate", hrefLang: "en-US", href: CANONICAL },
       { rel: "alternate", hrefLang: "x-default", href: CANONICAL },
+      // Match the Latin font resources actually requested by the shared font
+      // stylesheet. Trade's text-led opening needs these before first paint,
+      // rather than waiting for the deferred Google Fonts stylesheet.
+      { rel: "preload", as: "font", type: "font/woff2", crossOrigin: "anonymous", href: "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2" },
+      { rel: "preload", as: "font", type: "font/woff2", crossOrigin: "anonymous", href: "https://fonts.gstatic.com/s/fraunces/v38/6NU78FyLNQOQZAnv9bYEvDiIdE9Ea92uemAk_WBq8U_9v0c2Wa0KxC9TeA.woff2" },
+      { rel: "preload", as: "font", type: "font/woff2", crossOrigin: "anonymous", href: "https://fonts.gstatic.com/s/fraunces/v38/6NU58FyLNQOQZAnv9ZwNjucMHVn85Ni7emAe9lKqZTnbB-gzTK0K1ChjeveQ.woff2" },
     ],
     scripts: [
       jsonLdScript(
@@ -252,11 +258,13 @@ function TradePage() {
       {/* ── Hero ────────────────────────────────────────── */}
       <section className="pt-24 md:pt-32 pb-14 md:pb-24 bg-[color:var(--sand)]">
         <div className="container-x max-w-4xl text-center flex flex-col items-center">
-          <div className="w-full min-w-0">
+          {/* Reserve the text rows through the fallback-to-brand-font swap.
+              Minima never clip text at narrow widths or browser zoom. */}
+          <div className="w-full min-w-0 min-h-9 flex items-center justify-center">
             <Eyebrow flank>For travel advisors &amp; designers</Eyebrow>
           </div>
           <div className="w-full min-w-0 mt-5 md:mt-6">
-            <SectionTitle as="h1" size="anchor" spacing="loose" className="mt-0">
+            <SectionTitle as="h1" size="anchor" spacing="loose" className="mt-0 min-h-[4.76em] min-[380px]:min-h-[3.62em] md:min-h-[3.44em] lg:min-h-[2.36em]">
               Your clients&rsquo; Portugal,{" "}
               <SectionTitle.Em>designed and delivered locally.</SectionTitle.Em>
             </SectionTitle>
@@ -265,13 +273,12 @@ function TradePage() {
             className="gold-rule mt-5 md:mt-6 mx-auto max-w-[64px] md:max-w-[80px]"
             aria-hidden="true"
           />
-          <p className="mt-5 md:mt-6 mx-auto w-full max-w-[23rem] md:max-w-[36rem] text-[16px] md:text-[17px] leading-[1.65] text-[color:var(--charcoal-soft)]">
-            A Portugal ground partner for travel advisors, combining the places clients come to
-            see with the people, traditions and landscapes they would rarely find on their own.
-            Private experiences, tailor-made journeys, celebrations and groups, all handled through
-            one named local contact.
+          <p className="mt-5 md:mt-6 mx-auto w-full max-w-[23rem] md:max-w-[36rem] text-[16px] md:text-[17px] leading-[1.65] text-[color:var(--charcoal-soft)] min-h-[13.2em] min-[380px]:min-h-[11.55em] md:min-h-[6.6em]">
+            A Portugal ground partner for travel advisors. Private experiences, tailor-made journeys,
+            celebrations and groups, connecting clients with local people, traditions and landscapes.
+            One dedicated local contact handles every detail.
           </p>
-          <div className="mt-8 md:mt-10 flex flex-col sm:flex-row gap-3 justify-center w-full max-w-[36rem]">
+          <div className="mt-8 md:mt-10 flex flex-col sm:flex-row gap-3 justify-center w-full max-w-[36rem] [&_a]:min-h-12 [&_a]:min-w-0">
             <CtaButton
               href="#trade-inquiry"
               variant="primary"
