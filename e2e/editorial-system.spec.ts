@@ -12,7 +12,7 @@ const routes = [
 
 test.use({ reducedMotion: "reduce" });
 for (const path of routes) {
-  for (const width of [393, 1440]) {
+  for (const width of ["/", "/experiences", "/portugal-travel-designer", "/proposal-in-portugal", "/corporate", "/tours/arrabida-wine-allinclusive", "/tours/arrabida-wine-allinclusive/tailor", "/pt/experiences", "/pt/corporate"].includes(path) ? [320, 393, 430, 1440] : [393, 1440]) {
     test(path + " editorial geometry at " + width, async ({ page }, testInfo) => {
       await page.setViewportSize({ width, height: 900 });
       const response = await page.goto(path, { waitUntil: "domcontentloaded" });
@@ -34,7 +34,7 @@ for (const path of routes) {
       });
       for (const reading of readings) {
         expect(reading.gap, reading.title).toBeGreaterThanOrEqual(width >= 768 ? 18 : 15.5);
-        if (width < 768) expect(reading.marginTop, reading.title).toBe(16);
+        if (width < 768) expect(reading.marginTop, reading.title).toBe(20);
         expect(reading.gap, reading.title).toBeLessThanOrEqual(36);
         expect(reading.size, reading.title).toBe(width >= 768 ? 40 : 30);
       }
@@ -45,14 +45,35 @@ for (const path of routes) {
           await expect(page.locator("#" + id + " .home-editorial-intro > .he-eyebrow-bar")).toHaveCount(0);
         }
         await expect(page.locator("#faq")).toHaveCount(1);
+        // Compare actual rendered roles, not merely the presence of CSS tokens.
+        for (const id of ["signatures", "builder", "multi-day"]) {
+          const title = page.locator("#" + id + " h2").first();
+          const emphasis = title.locator(".italic").first();
+          const label = page.locator("#" + id + " .he-eyebrow-bar").first();
+          await expect(title).toHaveCSS("font-family", /Fraunces/i);
+          await expect(title).toHaveCSS("font-weight", "500");
+          await expect(emphasis).toHaveCSS("font-weight", "500");
+          await expect(emphasis).toHaveCSS("font-style", "italic");
+          await expect(label).toHaveCSS("font-size", "12px");
+          await expect(label).toHaveCSS("letter-spacing", "1.44px");
+        }
+        for (const [id, href] of [["builder", "/studio"], ["multi-day", "/portugal-travel-designer"]]) {
+          const action = page.locator("#" + id + ' a.premium-cta--primary[href="' + href + '"]').first();
+          await expect(action).toBeVisible();
+          await expect(action).toHaveCSS("font-size", "12px");
+          await expect(action).toHaveCSS("letter-spacing", "1.44px");
+        }
+        await expect(page.locator("#special-occasions .editorial-card-label").first()).toHaveCSS("font-size", "12px");
+        await expect(page.locator("#special-occasions article h3").first()).toHaveCSS("font-size", width < 768 ? "22px" : "26px");
+        await expect(page.locator("#multi-day .home-pillars h3").first()).toHaveCSS("font-size", width < 768 ? "20px" : "22px");
         if (width < 768) {
-          await expect(page.locator("#faq")).toHaveCSS("padding-top", "32px");
-          await expect(page.locator("#signatures")).toHaveCSS("padding-bottom", "48px");
-          await expect(page.locator("#builder")).toHaveCSS("padding-top", "40px");
-          await expect(page.locator("#builder")).toHaveCSS("padding-bottom", "48px");
-          await expect(page.locator("#multi-day")).toHaveCSS("padding-top", "48px");
-          await expect(page.locator("#multi-day")).toHaveCSS("padding-bottom", "48px");
-          await expect(page.locator("#reviews")).toHaveCSS("padding-top", "32px");
+          await expect(page.locator("#faq")).toHaveCSS("padding-top", "48px");
+          await expect(page.locator("#signatures")).toHaveCSS("padding-bottom", "56px");
+          await expect(page.locator("#builder")).toHaveCSS("padding-top", "64px");
+          await expect(page.locator("#builder")).toHaveCSS("padding-bottom", "64px");
+          await expect(page.locator("#multi-day")).toHaveCSS("padding-top", "64px");
+          await expect(page.locator("#multi-day")).toHaveCSS("padding-bottom", "56px");
+          await expect(page.locator("#reviews")).toHaveCSS("padding-top", "48px");
           await expect(page.locator(".home-signature-content").first()).toHaveCSS("padding-left", "16px");
           await expect(page.locator(".home-signature-promise").first()).toHaveCSS("font-size", "14px");
           await expect(page.locator("#home-faq-content")).toHaveCSS("padding-top", "0px");
@@ -78,7 +99,32 @@ for (const path of routes) {
         await expect(advisors).toBeVisible();
         await expect(advisors).toHaveAttribute("href", /^(?:\/pt)?\/trade\/?$/);
       }
-      await testInfo.attach("editorial-measurements", { body: JSON.stringify({ path, width, readings }, null, 2), contentType: "application/json" });
+      // Check the rendered text itself, not only box geometry or document
+      // scrollWidth (overflow-x:clip can hide the evidence).
+      const textBounds = await page.evaluate(() => {
+        const root = document.querySelector("main[data-editorial-page]");
+        if (!root) return [];
+        const selector = "h1, h2.editorial-title-safe, .chapter-flow h2, .motion-split-line, .experience-card-title";
+        return Array.from(root.querySelectorAll(selector)).flatMap(el => {
+          if (el.closest(".hero-cinematic, form, #book, #reserve, [aria-hidden=true], [role=dialog]")) return [];
+          const r = el.getBoundingClientRect();
+          if (!r.width || !r.height || getComputedStyle(el).visibility === "hidden") return [];
+          // Offscreen carousel items intentionally sit beyond the viewport.
+          for (let ancestor = el.parentElement; ancestor && ancestor !== root; ancestor = ancestor.parentElement) {
+            if (["auto", "scroll"].includes(getComputedStyle(ancestor).overflowX)) return [];
+          }
+          const range = document.createRange();
+          range.selectNodeContents(el);
+          const ink = range.getBoundingClientRect();
+          if (!ink.width || !ink.height) return [];
+          const css = getComputedStyle(el);
+          const clipped = ink.left < -1 || ink.right > document.documentElement.clientWidth + 1 ||
+            (["hidden", "clip"].includes(css.overflowX) && (ink.left < r.left - 1 || ink.right > r.right + 1));
+          return [{ title: el.textContent?.trim(), clipped, left: ink.left, right: ink.right, width: r.width }];
+        });
+      });
+      expect(textBounds.filter(item => item.clipped), path + " clipped editorial headings").toEqual([]);
+      await testInfo.attach("editorial-measurements", { body: JSON.stringify({ path, width, readings, textBounds }, null, 2), contentType: "application/json" });
       // Visit each public content chapter to trigger its real lazy images and reveals.
       if (path !== "/studio") {
         for (const section of await page.locator("main section").all()) {

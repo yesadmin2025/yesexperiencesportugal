@@ -151,32 +151,16 @@ function AboutPage() {
       </section>
 
       <StoryChapter title={'Showing friends "my Portugal"'}>
-        <p>Whenever friends from abroad came to visit, I loved showing them Portugal.</p>
-        <p>Not simply taking them to the places they were supposed to see.</p>
-        <p>I wanted to show them the places I loved. Tell them the stories behind them. Take them somewhere they might never have found by themselves. Introduce them to our food, our wine, our people and our way of life.</p>
-        <p>The more I travelled outside Portugal, the more I understood that we had things here that were genuinely unique.</p>
-        <p>And I loved sharing them.</p>
-        <p>I just never imagined that one day it would become my profession.</p>
-      </StoryChapter>
-
-      <StoryChapter title="Then tourism found me" tone="sand">
-        <p>That happened almost completely by accident.</p>
-        <p>A friend who was already a tour operator once needed some help and asked me to do a tour.</p>
-        <p>He explained the itinerary to me, gave me the basics I needed to know, and I went.</p>
-        <p>I fell in love with it almost immediately.</p>
-        <p>Suddenly, so many things I had always loved came together in one place.</p>
+        <p>Whenever friends from abroad came to visit, I loved showing them Portugal. Not simply the places they were supposed to see, but the places I loved, the stories behind them, our food, wine, people and way of life.</p>
+        <p>The more I travelled outside Portugal, the more I understood how much we had that was genuinely unique. I loved sharing it, though I never imagined it would become my profession.</p>
+        <p>Tourism found me almost by accident: a friend who was a tour operator needed help, explained the itinerary and asked me to guide a tour. I fell in love with it almost immediately.</p>
         <p className="font-medium text-[color:var(--charcoal)]">People. Travel. History. Culture. Gastronomy. Storytelling. And the opportunity to share my country with people from all over the world.</p>
         <p>I loved listening to guests. I loved understanding what interested them. I loved the conversations, the questions, the unexpected stops and the way every group could experience the same place completely differently.</p>
         <p>Something clicked.</p>
       </StoryChapter>
 
       <StoryChapter title="One car. A couple of tours a week.">
-        <p>As a single mother, I wasn't dreaming of building a large travel company.</p>
-        <p>I started on my own, with one car and a very simple goal.</p>
-        <p>If I could have a couple of tours a week, doing something I genuinely loved, it would be enough to support us.</p>
-        <p>That was the plan.</p>
-        <p>Then something unexpected happened.</p>
-        <p>People started coming.</p>
+        <p>As a single mother, I wasn't dreaming of building a large travel company. I started on my own with one car, hoping that a couple of tours a week doing something I loved would be enough to support us.</p>
         <p>One booking became another. Guests recommended their experiences to other travellers. Reviews appeared. A couple of tours a week became more tours, more guests, more places and more ideas.</p>
         <p>And almost without realising it, I was building YES EXPERIENCES PORTUGAL.</p>
       </StoryChapter>

@@ -566,12 +566,12 @@ export function RecentJourney() {
             lineClassName="mx-auto"
             lines={[
               "Portugal, ",
-              <span key="written" className="italic font-normal text-[color:var(--teal)]">
+              <span key="written" className="italic font-medium text-[color:var(--teal)]">
                 written around you.
               </span>,
             ]}
           />
-          {/* One semantic sentence, revealed in two visual beats. */}
+          {/* One concise supporting beat; the book remains the focal proof. */}
           <p className="mt-4 font-[family-name:var(--font-sans)] text-[14.5px] md:text-[16px] text-[color:var(--charcoal-soft)] leading-[1.65] max-w-md mx-auto">
             <span className="scene-body story-beat block">
               Private multi-day journeys across Portugal, thoughtfully designed around your interests and pace. Every detail, brought together by your dedicated local Travel Designer.
@@ -594,7 +594,7 @@ export function RecentJourney() {
             keeps italics reserved for emphasis inside major titles; hairline gold rule
             separates the block from the book above. */}
         <Scene className="home-pillars mt-9 md:mt-10 max-w-2xl mx-auto text-center border-t border-[color:var(--border)] pt-7 md:pt-8">
-          <ul className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-10 list-none p-0">
+          <ul className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10 list-none p-0">
             {PILLARS.map((p) => (
               <li key={p.label} className="scene-item he-card-lift px-2">
                 <h3 className="font-[family-name:var(--font-editorial)] font-normal text-[color:var(--charcoal)] text-[18px] md:text-[19px] leading-[1.25] tracking-normal">
@@ -612,13 +612,13 @@ export function RecentJourney() {
             Inter 11px 0.25em uppercase with a gold hairline that
             expands on hover into a small chevron. Primary sits at
             full charcoal; secondary softens to 70% opacity. */}
-        <div className="reveal mt-10 md:mt-12 max-w-2xl mx-auto text-center">
+        <div className="reveal mt-8 max-w-2xl mx-auto text-center">
           {/* ONE primary action only — the duplicate "Talk to a designer"
               competed with the same intent and has been removed. */}
           <CtaPair justify="center" className="gap-x-10">
             <CtaButton
               to="/portugal-travel-designer"
-              variant="hairline"
+              variant="primary"
               aria-label="Design my journey with a Travel Designer"
               className="opacity-100"
             >
