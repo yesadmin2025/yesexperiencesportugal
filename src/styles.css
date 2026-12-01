@@ -9434,12 +9434,12 @@ h1, h2, h3, .editorial-title-safe, .font-serif, .font-display {
 
   /* Functional CTA treatment on editorial pages; transactional areas,
      the hero and card-specific reservation controls retain their own sizing. */
-  main[data-editorial-page] .premium-cta--primary:not(:where(.hero-cinematic *, article *, form *, #book *, #reserve *)) {
+  :is(main[data-editorial-page], .home-energy) .premium-cta--primary:not(:where(.hero-cinematic *, article *, form *, #book *, #reserve *, [role=dialog] *)) {
     min-height: 48px;
     padding-block: 10px;
     font-family: var(--font-sans);
-    font-size: 12px;
-    letter-spacing: 0.18em;
+    font-size: var(--editorial-action-size);
+    letter-spacing: var(--editorial-action-tracking);
     line-height: 1.333333;
   }
 
@@ -9448,13 +9448,6 @@ h1, h2, h3, .editorial-title-safe, .font-serif, .font-display {
     font-size: 15.5px;
   }
 
-  /* Single-line primary actions settle at 48px. Allow taller buttons
-     when text wraps or the visitor increases their text size. */
-  .home-energy .premium-cta--primary:not(.hero-cinematic *) {
-    min-height: 48px;
-    padding-block: 10px;
-    line-height: 1.333333;
-  }
 }
 
 
@@ -9514,13 +9507,6 @@ h1, h2, h3, .editorial-title-safe, .font-serif, .font-display {
   main[data-editorial-page] .experience-card-action {
     padding-top: 16px;
   }
-  :is(.home-signature-actions, .experience-card-action) .premium-cta--primary {
-    min-height: 48px;
-    padding-block: 10px;
-    font-size: 12px;
-    letter-spacing: .18em;
-    line-height: 1.333333;
-  }
   .home-energy #journal h3,
   .home-energy #multi-day .home-pillars h3 {
     font-family: var(--font-editorial);
@@ -9537,9 +9523,10 @@ h1, h2, h3, .editorial-title-safe, .font-serif, .font-display {
 }
 
 
-/* Homepage commercial actions share one type and alignment system;
-   the secondary Tailor link and functional map/booking controls are excluded. */
-.home-energy :is(#builder, #multi-day, #special-occasions, #signatures, #home-final-cta) .premium-cta {
+/* One commercial action contract for homepage chapters and both
+   Signature card surfaces. The cinematic hero, functional controls,
+   Tailor text links and transactional checkout retain their own roles. */
+:is(.home-energy :is(#builder, #multi-day, #special-occasions, #signatures, #home-final-cta), main[data-editorial-page] .experience-card-action) .premium-cta {
   font-family: var(--font-sans);
   font-size: var(--editorial-action-size);
   letter-spacing: var(--editorial-action-tracking);
@@ -9547,10 +9534,24 @@ h1, h2, h3, .editorial-title-safe, .font-serif, .font-display {
   min-height: 48px;
   gap: 12px;
   padding-inline: 16px;
+  text-align: left;
 }
-.home-energy :is(#builder, #multi-day, #special-occasions, #signatures, #home-final-cta) .premium-cta .cta-label {
+:is(.home-energy :is(#builder, #multi-day, #special-occasions, #signatures, #home-final-cta), main[data-editorial-page] .experience-card-action) .premium-cta .cta-label {
   text-align: left;
   min-width: 0;
+}
+@media (max-width: 767px) {
+  :is(.home-energy :is(#builder, #multi-day, #special-occasions, #signatures, #home-final-cta), main[data-editorial-page] .experience-card-action) .premium-cta {
+    padding-block: 10px;
+  }
+  .home-energy .home-chapter-actions {
+    width: 100%;
+    max-width: 28rem;
+    margin-inline: auto;
+  }
+  .home-energy .home-chapter-actions > .premium-cta {
+    width: 100%;
+  }
 }
 .home-energy #multi-day .home-pillars h3 {
   font-weight: var(--editorial-heading-weight);
@@ -9620,15 +9621,6 @@ h1, h2, h3, .editorial-title-safe, .font-serif, .font-display {
   grid-column: 1 / -1;
   justify-self: center;
 }
-.home-final-actions > .premium-cta {
-  min-height: 48px;
-  padding: 10px 16px;
-  gap: 12px;
-  text-align: left;
-  line-height: 1.333333;
-  font-size: 12px;
-  letter-spacing: .12em;
-}
 .home-final-actions > .premium-cta .cta-label {
   flex: 1 1 auto;
   min-width: 0;
@@ -9656,18 +9648,6 @@ h1, h2, h3, .editorial-title-safe, .font-serif, .font-display {
   }
   .home-final-actions > a:last-child {
     grid-column: auto;
-  }
-  /* Commercial actions only: do not change hero, forms, or checkout. */
-  :is(.home-signature-actions, .experience-card-action, #special-occasions, .home-final-actions) .premium-cta {
-    padding-inline: 16px;
-    gap: 12px;
-    letter-spacing: .12em;
-    line-height: 1.333333;
-    min-height: 48px;
-  }
-  :is(.home-signature-actions, .experience-card-action, #special-occasions, .home-final-actions) .premium-cta .cta-label {
-    min-width: 0;
-    text-align: left;
   }
   #special-occasions .premium-cta {
     width: 100%;
