@@ -204,10 +204,17 @@
      56–72px). Desktop unchanged. */
   --section-gap-mobile: 64px;
   --section-gap-desktop: 96px;
-  --editorial-label-gap: var(--space-5);
-  --editorial-title-copy-gap: 20px;
+  --editorial-label-gap: 20px;
+  --editorial-title-copy-gap: var(--editorial-label-gap);
   --editorial-copy-gap: var(--space-6);
   --editorial-chapter-space: var(--section-gap-mobile);
+  --editorial-inner-chapter-space: var(--space-8);
+  --editorial-intro-after: 40px;
+  --editorial-home-chapter-space: var(--space-7);
+  --editorial-home-signature-start: var(--space-6);
+  --editorial-home-signature-end: 56px;
+  --editorial-home-feature-space: var(--section-gap-mobile);
+  --editorial-home-seasonal-space: 20px;
   --editorial-heading-size: 1.875rem;
   --editorial-heading-leading: 1.18;
   --editorial-body-size: 1rem;
@@ -234,6 +241,12 @@
   --motion-dur-split: var(--dur-text);
   --motion-dur-rule: var(--dur-slow);
   --motion-stagger: var(--stagger-sm);
+  /* Canonical ordinary editorial reveal; major story scenes and the film
+     have their own deliberate roles. No page-specific ordinary reveal. */
+  --editorial-reveal-distance: 18px;
+  --editorial-reveal-duration: 580ms;
+  --editorial-card-stagger: 110ms;
+  --editorial-card-duration: 600ms;
 
   /* Semantic — restored to brand board v1 (2026-04-25).
      The 8 canonical tokens above (--teal/--teal-2/--gold/--gold-soft/
@@ -372,6 +385,12 @@
 @media (min-width: 768px) {
   :root {
     --editorial-chapter-space: var(--section-gap-desktop);
+    --editorial-inner-chapter-space: var(--editorial-chapter-space);
+    --editorial-intro-after: var(--editorial-copy-gap);
+    --editorial-home-chapter-space: 80px;
+    --editorial-home-seasonal-space: 28px;
+    --editorial-reveal-distance: 22px;
+    --editorial-reveal-duration: 620ms;
     --editorial-heading-size: 2.5rem;
     --editorial-heading-leading: 1.12;
     --editorial-body-size: 1.0625rem;
@@ -3401,10 +3420,10 @@ svg.lucide {
    visible for no-JS renders, crawlers and pre-hydration paint. */
 html.reveal-ready .reveal {
   opacity: 0;
-  transform: translate3d(0, 22px, 0);
+  transform: translate3d(0, var(--editorial-reveal-distance), 0);
   transition:
-    opacity 620ms var(--ease-scene),
-    transform 620ms var(--ease-scene);
+    opacity var(--editorial-reveal-duration) var(--ease-scene),
+    transform var(--editorial-reveal-duration) var(--ease-scene);
   will-change: opacity, transform;
 }
 html.reveal-ready .reveal.is-visible {
@@ -3417,10 +3436,10 @@ html.reveal-ready .reveal.is-visible {
    resolves in cascade instead of all at once. */
 html.reveal-ready .reveal-stagger {
   opacity: 0;
-  transform: translate3d(0, 22px, 0);
+  transform: translate3d(0, var(--editorial-reveal-distance), 0);
   transition:
-    opacity 620ms var(--ease-scene),
-    transform 620ms var(--ease-scene),
+    opacity var(--editorial-reveal-duration) var(--ease-scene),
+    transform var(--editorial-reveal-duration) var(--ease-scene),
     filter 720ms var(--ease-scene),
     border-color 440ms var(--ease-scene);
   filter: saturate(0.88) contrast(0.96);
@@ -3433,23 +3452,14 @@ html.reveal-ready .reveal-stagger.is-visible {
   animation-delay: var(--motion-delay, 0ms);
   transition-delay: var(--motion-delay, 0ms);
 }
-html.reveal-ready .he-stagger > .reveal-stagger:nth-child(2) { --motion-delay: 110ms; }
-html.reveal-ready .he-stagger > .reveal-stagger:nth-child(3) { --motion-delay: 220ms; }
-html.reveal-ready .he-stagger > .reveal-stagger:nth-child(4) { --motion-delay: 330ms; }
-html.reveal-ready .he-stagger > .reveal-stagger:nth-child(5) { --motion-delay: 440ms; }
-html.reveal-ready .he-stagger > .reveal-stagger:nth-child(n + 6) { --motion-delay: 550ms; }
+html.reveal-ready .he-stagger > .reveal-stagger:nth-child(2) { --motion-delay: calc(1 * var(--editorial-card-stagger)); }
+html.reveal-ready .he-stagger > .reveal-stagger:nth-child(3) { --motion-delay: calc(2 * var(--editorial-card-stagger)); }
+html.reveal-ready .he-stagger > .reveal-stagger:nth-child(4) { --motion-delay: calc(3 * var(--editorial-card-stagger)); }
+html.reveal-ready .he-stagger > .reveal-stagger:nth-child(5) { --motion-delay: calc(4 * var(--editorial-card-stagger)); }
+html.reveal-ready .he-stagger > .reveal-stagger:nth-child(n + 6) { --motion-delay: calc(5 * var(--editorial-card-stagger)); }
 
 /* Canonical mobile travel for editorial reveals. */
 @media (max-width: 767.98px) {
-  html.reveal-ready .reveal,
-  html.reveal-ready .reveal-stagger {
-    transform: translate3d(0, 18px, 0);
-    transition-duration: 580ms;
-  }
-  html.reveal-ready .reveal.is-visible,
-  html.reveal-ready .reveal-stagger.is-visible {
-    transform: translate3d(0, 0, 0);
-  }
   html.motion-ready[data-motion-scope="marketing"] [data-motion],
   html.motion-ready[data-motion-scope="marketing"] [data-motion="card-reveal"] {
     transform: translate3d(0, 18px, 0);
@@ -3475,17 +3485,6 @@ html.reveal-ready .reveal-stagger.is-visible [data-reveal-image] {
   filter: blur(0);
 }
 
-html.reveal-ready .home-energy .reveal,
-html.reveal-ready .home-energy.reveal {
-  transform: translate3d(0, 22px, 0);
-  transition:
-    opacity 620ms var(--ease-scene),
-    transform 620ms var(--ease-scene);
-}
-html.reveal-ready .home-energy .reveal.is-visible,
-html.reveal-ready .home-energy.reveal.is-visible {
-  transform: translate3d(0, 0, 0);
-}
 /* Homepage section phrases reveal like editorial ink. The parent remains the
    single observer target, so headings never wait for a competing controller. */
 html.reveal-ready .home-energy .reveal > :is(h1, h2),
@@ -3500,17 +3499,6 @@ html.reveal-ready .home-energy .reveal.is-visible > :is(h1, h2),
 html.reveal-ready .home-energy .reveal.is-visible > header > :is(h1, h2) {
   clip-path: inset(0 0 0 0);
   opacity: 1;
-}
-html.reveal-ready .home-energy .reveal-stagger {
-  transform: translate3d(0, 22px, 0);
-  transition:
-    opacity 620ms var(--ease-scene),
-    transform 620ms var(--ease-scene),
-    filter 720ms var(--ease-scene);
-}
-html.reveal-ready .home-energy .reveal-stagger.is-visible {
-  transform: translate3d(0, 0, 0);
-  animation-delay: var(--motion-delay, 0ms);
 }
 @media (prefers-reduced-motion: reduce) {
   html.reveal-ready .home-energy .reveal,
@@ -8151,17 +8139,11 @@ html.reveal-ready .about-story--quiet :is(li, a) { transition-delay: 0ms; }
 [data-scene-ready="1"].five-ways-story .five-ways-card,
 [data-scene-ready="1"].experiences-story .experience-editorial-card {
   opacity: 0;
-  transform: translate3d(0, 18px, 0);
-  transition: opacity 600ms var(--motion-ease-editorial),
-    transform 600ms var(--motion-ease-editorial),
+  transform: translate3d(0, var(--editorial-reveal-distance), 0);
+  transition: opacity var(--editorial-card-duration) var(--motion-ease-editorial),
+    transform var(--editorial-card-duration) var(--motion-ease-editorial),
     border-color 200ms ease,
     box-shadow 200ms ease;
-}
-@media (min-width: 768px) {
-  [data-scene-ready="1"].five-ways-story .five-ways-card,
-  [data-scene-ready="1"].experiences-story .experience-editorial-card {
-    transform: translate3d(0, 22px, 0);
-  }
 }
 [data-scene="in"].five-ways-story .five-ways-card,
 [data-scene="in"].experiences-story .experience-editorial-card {
@@ -8170,19 +8152,19 @@ html.reveal-ready .about-story--quiet :is(li, a) { transition-delay: 0ms; }
 }
 [data-scene="in"].five-ways-story .five-ways-card:nth-child(2),
 [data-scene="in"].experiences-story .experience-editorial-card:nth-child(2) {
-  transition-delay: 110ms;
+  transition-delay: calc(1 * var(--editorial-card-stagger));
 }
 [data-scene="in"].five-ways-story .five-ways-card:nth-child(3),
 [data-scene="in"].experiences-story .experience-editorial-card:nth-child(3) {
-  transition-delay: 220ms;
+  transition-delay: calc(2 * var(--editorial-card-stagger));
 }
 [data-scene="in"].five-ways-story .five-ways-card:nth-child(4),
 [data-scene="in"].experiences-story .experience-editorial-card:nth-child(4) {
-  transition-delay: 330ms;
+  transition-delay: calc(3 * var(--editorial-card-stagger));
 }
 [data-scene="in"].five-ways-story .five-ways-card:nth-child(n + 5),
 [data-scene="in"].experiences-story .experience-editorial-card:nth-child(n + 5) {
-  transition-delay: 440ms;
+  transition-delay: calc(4 * var(--editorial-card-stagger));
 }
 @media (prefers-reduced-motion: reduce) {
   [data-scene-ready="1"].five-ways-story .five-ways-card,
@@ -8855,7 +8837,7 @@ html.reveal-ready .cinematic-editorial--single.is-playing img {
    Scene / SplitLines / reveal system; no new animation library.
    ───────────────────────────────────────────────────────────── */
 
-/* 1. LABEL → MAJOR TITLE BREATH — one 24px token on mobile AND desktop.
+/* 1. LABEL → MAJOR TITLE BREATH — one 20px token on mobile AND desktop.
       Owned by shared selectors so routes never patch this with mt-*.
       Adjacent-sibling margins collapse, so this wins over the eyebrow's
       own mb-4/mb-5 and the title's mt-3 without touching SectionTitle. */
@@ -9163,10 +9145,10 @@ html[data-floating-quiet] [data-testid="floating-actions"] {
    Cinematic hero, functional workspace and booking controls retain their
    established independent scale. */
 .home-energy {
-  --home-intro-after: var(--editorial-copy-gap);
+  --home-intro-after: var(--editorial-intro-after);
 }
-.home-energy > :is(#signatures, #builder, #multi-day, #reviews, #special-occasions, #why-yes, #plan-map, #journal, [aria-labelledby="winter-days-title"]) {
-  padding-block: 80px;
+.home-energy > :is(#signatures, #builder, #multi-day, #reviews, #special-occasions, #why-yes, #plan-map, #journal) {
+  padding-block: var(--editorial-home-chapter-space);
 }
 .home-energy :is(.home-major-intro, .home-editorial-intro) {
   margin-bottom: var(--home-intro-after);
@@ -9291,11 +9273,6 @@ main[data-editorial-page] .home-major-intro > .scene-atmosphere > .he-eyebrow-ba
 html[data-cookie-consent-open="true"] .home-energy > .hero-cinematic {
   margin-bottom: 0;
 }
-.home-energy {
-  --editorial-label-gap: 18px;
-  --editorial-title-copy-gap: 16px;
-  --home-intro-after: 32px;
-}
 .home-energy > #five-paths {
   height: auto;
   min-height: 0;
@@ -9415,16 +9392,6 @@ h1, h2, h3, .editorial-title-safe, .font-serif, .font-display {
 /* Approved mobile editorial cadence. Keep desktop, cinematic hero and
    shared booking/workspace controls unchanged. */
 @media (max-width: 767px) {
-  /* Public editorial pages share the approved mobile rhythm. Existing
-     data-editorial-page exclusions keep app and checkout surfaces independent.
-     Do not apply these tokens to the cinematic hero. */
-  main[data-editorial-page],
-  .home-energy {
-    --editorial-label-gap: 20px;
-    --editorial-title-copy-gap: 20px;
-    --editorial-body-size: 16px;
-  }
-
   /* Product-card titles are intentionally smaller than chapter headings. */
   main[data-editorial-page] .experience-editorial-card .experience-card-title {
     font-family: var(--font-editorial);
@@ -9455,21 +9422,12 @@ h1, h2, h3, .editorial-title-safe, .font-serif, .font-display {
    card rhythm, and natural wrapping. Desktop and the cinematic hero retain
    their existing layout. Interactive Studio and checkout are not targeted. */
 @media (max-width: 767px) {
-  .home-energy > :is(#signatures, #builder, #multi-day, #reviews, #special-occasions, #why-yes, #plan-map, #journal, [aria-labelledby="winter-days-title"]) {
-    padding-block: 48px;
-  }
   /* A perceptible chapter break, not a few pixels on an existing seam.
      Keep the hero/trust-strip handoff compact; separate the commercial
      chapters at their visible content boundaries. */
-  .home-energy > #signatures { padding-block: 32px 56px; }
-  .home-energy > #builder { padding-block: 64px; }
-  .home-energy > #multi-day { padding-block: 64px 56px; }
-  .home-energy {
-    --editorial-body-size: 16px;
-    --editorial-label-gap: 20px;
-    --editorial-title-copy-gap: 20px;
-    --home-intro-after: 40px;
-  }
+  .home-energy > #signatures { padding-block: var(--editorial-home-signature-start) var(--editorial-home-signature-end); }
+  .home-energy > #builder { padding-block: var(--editorial-home-feature-space); }
+  .home-energy > #multi-day { padding-block: var(--editorial-home-feature-space) var(--editorial-home-signature-end); }
 
   .home-energy .home-signature-content,
   main[data-editorial-page] .experience-card-content {
@@ -9660,12 +9618,7 @@ h1, h2, h3, .editorial-title-safe, .font-serif, .font-display {
 
 /* Compact seasonal editorial note, not another full marketing chapter. */
 .home-energy > .home-seasonal-note[aria-labelledby="winter-days-title"] {
-  padding-block: 20px;
-}
-@media (min-width: 768px) {
-  .home-energy > .home-seasonal-note[aria-labelledby="winter-days-title"] {
-    padding-block: 28px;
-  }
+  padding-block: var(--editorial-home-seasonal-space);
 }
 
 /* Public editorial reading safety. Keep animated ink reveal, but let the
@@ -9706,7 +9659,7 @@ main[data-editorial-page] :is(.public-page-header, .chapter-flow, .experience-ed
 @media (max-width: 767px) {
   /* Independent inner-page rhythm, not an override of homepage chapters. */
   main[data-editorial-page] .chapter-flow.section-y-major:not(:where(.home-energy *, article *, form *, #book *, #reserve *)) {
-    padding-block: 72px;
+    padding-block: var(--editorial-inner-chapter-space);
   }
   main[data-editorial-page] .chapter-flow:not(:where(.home-energy *, article *, form *, #book *, #reserve *)) > .container-x > :is(h2, .motion-split) + :is(p, div):not(:where(form *)) {
     margin-top: 24px;
