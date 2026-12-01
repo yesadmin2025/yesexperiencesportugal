@@ -9317,10 +9317,11 @@ html[data-cookie-consent-open="true"] .home-energy > .hero-cinematic {
   }
 }
 
-/* Lock Fraunces optical size on editorial headings so every title keeps the
-   same drawing on mobile and desktop (auto opsz made sizes look like
-   different typefaces). */
-h1, h2, h3, .editorial-title-safe, .font-serif, .font-display {
+/* Lock Fraunces optical size across editorial headings. The cinematic
+   Hero stanza is the intentional protected display exception: it retains
+   the intrinsic optical sizing of the reviewed 24–26 Nov visual baseline.
+   Do not let a global editorial typography change redraw that display. */
+:is(h1, h2, h3, .editorial-title-safe, .font-serif, .font-display):not(:where(.hero-cinematic .hero-h1, .hero-cinematic .hero-title-line)) {
   font-optical-sizing: none;
   font-variation-settings: "opsz" 48;
 }
