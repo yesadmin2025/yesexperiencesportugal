@@ -9,6 +9,7 @@ import { render, screen, fireEvent, act, cleanup } from "@testing-library/react"
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { CookieConsent } from "@/components/CookieConsent";
+import { LocaleProvider } from "@/i18n/locale-context";
 
 const FAB_SRC = readFileSync(
   join(process.cwd(), "src/components/support/WhatsAppSupportButton.tsx"),
@@ -55,6 +56,34 @@ describe("cookie banner vs floating WhatsApp button (393px)", () => {
     });
     expect(screen.queryByRole("dialog")).toBeNull();
     expect(document.documentElement.style.getPropertyValue("--cookie-banner-lift")).toBe("");
+  });
+
+  it("Portuguese visitors see translated choices and the Portuguese policy", async () => {
+    render(<LocaleProvider locale="pt"><CookieConsent /></LocaleProvider>);
+    expect(screen.getByText("Utilizamos cookies")).toBeTruthy();
+    expect(screen.getByRole("link", { name: "Política de cookies" }).getAttribute("href")).toBe("/pt/cookies");
+    expect(screen.queryByText("We use cookies")).toBeNull();
+    expect(screen.getByRole("button", { name: "Aceitar todos" })).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Personalizar" }));
+    expect(screen.getByText("Essenciais")).toBeTruthy();
+    expect(screen.getByText("Análise")).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Guardar preferências" })).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Voltar" }));
+    await act(async () => {
+      fireEvent.click(screen.getByRole("button", { name: "Só essenciais" }));
+    });
+    expect(screen.queryByRole("dialog")).toBeNull();
+    const stored = JSON.parse(window.localStorage.getItem("yes.cookieConsent.v1") ?? "{}");
+    expect(stored.analytics).toBe("denied");
+    expect(stored.ads).toBe("denied");
+  });
+
+  it("Portuguese policy reflects the existing advertising disclosure", () => {
+    const policy = readFileSync(join(process.cwd(), "src/routes/pt.cookies.tsx"), "utf8");
+    expect(policy).not.toContain("Não usamos cookies para publicidade");
+    expect(policy).toContain("Google Ads");
+    expect(policy).toContain("A recusa explícita");
+    expect(policy).toContain("Não são enviados dados de contacto das reservas");
   });
 
   it("returning visitor with stored consent: no banner, no lift", () => {
