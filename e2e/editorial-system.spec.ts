@@ -212,7 +212,18 @@ test.describe("active-motion production composition", () => {
         // A geometry-only assertion can pass even when opacity or an ink
         // mask leaves the complete introduction blank. Visit it at a real
         // viewport position, then verify every actual painted text beat.
-        const intro = page.locator("#multi-day .home-story-intro");
+        // Both introductions must have revealed during the fast scroll,
+        // before a targeted scroll can accidentally repair the missed entry.
+        for (const section of ["#signatures", "#multi-day"]) {
+          const intro = page.locator(section + " .home-story-intro");
+          await expect(intro).toHaveAttribute("data-scene", "in");
+          await expect(intro.locator("h2.motion-split")).toHaveClass(/\bis-visible\b/);
+        }
+        for (const [section, attachment] of [
+          ["#signatures", "signatures-intro-painted-393"],
+          ["#multi-day", "travel-designer-intro-painted-393"],
+        ]) {
+        const intro = page.locator(section + " .home-story-intro");
         await intro.scrollIntoViewIfNeeded();
         await expect(intro).toHaveAttribute("data-scene", "in");
         await expect(intro.locator("h2.motion-split")).toHaveClass(/\bis-visible\b/);
@@ -231,10 +242,11 @@ test.describe("active-motion production composition", () => {
             return clip === "none" || !/100%/.test(clip);
           });
         }), {timeout: 5000}).toBe(true);
-        await testInfo.attach("travel-designer-intro-painted-393", {
+        await testInfo.attach(attachment, {
           body: await intro.screenshot({ animations: "allow", scale: "css" }),
           contentType: "image/png",
         });
+        }
         const studio = page.locator('#builder a.premium-cta--primary[href="/studio"]').first();
         const designer = page.locator('#multi-day a.premium-cta--primary[href="/portugal-travel-designer"]').first();
         for (const action of [studio, designer]) {
