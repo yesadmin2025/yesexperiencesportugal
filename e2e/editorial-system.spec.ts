@@ -26,12 +26,15 @@ async function verifyHomepagePhotography(page: import("@playwright/test").Page, 
       }), { timeout: 10000, message: section + " image " + i + " must be decoded from a real source" }).toBe(true);
       await img.evaluate(node => (node as HTMLImageElement).decode());
       await expect.poll(() => img.evaluate(node => {
+        const hidden: string[] = [];
         for (let p: Element | null = node; p; p = p.parentElement) {
           const css = getComputedStyle(p);
-          if (Number(css.opacity) < 0.99 || css.visibility === "hidden" || css.display === "none") return false;
+          if (Number(css.opacity) < 0.99 || css.visibility === "hidden" || css.display === "none") {
+            hidden.push(p.tagName + " " + p.className + " opacity=" + css.opacity + " visibility=" + css.visibility + " display=" + css.display);
+          }
         }
-        return true;
-      }), { timeout: 5000 }).toBe(true);
+        return hidden;
+      }), { timeout: 5000, message: section + " image " + i + " must have no hidden ancestor" }).toEqual([]);
       if (testInfo) await testInfo.attach(section.slice(1) + "-image-" + i + "-painted", {
         body: await img.screenshot({ animations: "allow", scale: "css" }), contentType: "image/png",
       });
