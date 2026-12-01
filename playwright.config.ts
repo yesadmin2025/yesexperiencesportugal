@@ -75,7 +75,12 @@ export default defineConfig({
       scale: "css",
     },
   },
-  projects: [
+  projects: process.env.YES_EDITORIAL_WEBKIT === "1" ? [
+    {
+      name: "editorial-webkit",
+      use: { ...devices["iPhone 13"], browserName: "webkit", launchOptions: {} },
+    },
+  ] : [
     {
       name: "mobile-chromium",
       use: { ...devices["Pixel 5"] },

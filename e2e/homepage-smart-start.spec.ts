@@ -198,8 +198,8 @@ test.describe("homepage conversion paths", () => {
           expect(gaps.label, id + " label/title").toBeGreaterThanOrEqual(18);
           expect(gaps.label, id + " label/title").toBeLessThanOrEqual(22);
         }
-        expect(gaps.copy, id + " title/copy").toBeGreaterThanOrEqual(width < 768 ? 19 : 14);
-        expect(gaps.copy, id + " title/copy").toBeLessThanOrEqual(width < 768 ? 21 : 18);
+        expect(gaps.copy, id + " title/copy").toBeGreaterThanOrEqual(19);
+        expect(gaps.copy, id + " title/copy").toBeLessThanOrEqual(21);
         const offsets = await page.locator("#" + id + " .home-major-intro").evaluate((intro) => {
           const center = intro.getBoundingClientRect().left + intro.getBoundingClientRect().width / 2;
           return Array.from(intro.querySelectorAll(".motion-split-line")).map((line) => {

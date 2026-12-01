@@ -615,7 +615,7 @@ export function RecentJourney() {
         <div className="reveal mt-8 max-w-2xl mx-auto text-center">
           {/* ONE primary action only — the duplicate "Talk to a designer"
               competed with the same intent and has been removed. */}
-          <CtaPair justify="center" className="gap-x-10">
+          <CtaPair justify="center" className="home-chapter-actions">
             <CtaButton
               to="/portugal-travel-designer"
               variant="primary"

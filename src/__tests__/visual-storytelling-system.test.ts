@@ -44,10 +44,12 @@ describe("decorative gold ornament removed", () => {
 });
 
 describe("shared public label -> title breath contract", () => {
-  it("is owned by the shared 24px spacing token across section variants and scene wrappers", () => {
+  it("is owned by the shared 20px spacing token across section variants and scene wrappers", () => {
     const contract = styles.slice(styles.indexOf("VISUAL STORYTELLING SYSTEM"));
     expect(contract).toMatch(/\.editorial-chapter-open/);
-    expect(styles).toContain("--editorial-label-gap: var(--space-5)");
+    expect(styles.match(/--editorial-label-gap:\s*20px;/g)).toHaveLength(1);
+    expect(styles.match(/--editorial-label-gap\s*:/g)).toHaveLength(1);
+    expect(styles).toContain("--editorial-title-copy-gap: var(--editorial-label-gap);");
     expect(contract).toContain("margin-top: var(--editorial-label-gap)");
     for (const scope of [".section-y-major", ".section-y-sm", ".section-y-lg", ".scene-title"]) {
       expect(contract).toContain(scope);

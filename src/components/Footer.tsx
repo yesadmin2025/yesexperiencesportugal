@@ -272,6 +272,7 @@ export function Footer() {
               <a href={PHONE_HREF} className={LINK_CLASS}>{PHONE_DISPLAY}</a>
             </div>
           </address>
+          <div className="mt-1 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 md:gap-x-5">
           <ul className="flex flex-wrap items-center justify-center gap-2.5" aria-label="Social channels">
             {[
               { href: SOCIAL.instagram, label: "Instagram", Icon: InstagramIcon },
@@ -285,35 +286,8 @@ export function Footer() {
               </li>
             ))}
           </ul>
-        </div>
-
-        {/* ── ZONE C — TRUST & LEGAL ───────────────────────────────────
-            PaymentMethodsRow opens the zone with its own hairline, so the
-            wrapper stays border-free — one line, never two. */}
-        <div>
-          {/* Secure payments */}
-          <PaymentMethodsRow />
-
-          {/* Certificates — each seal gets its own space on phones; nothing
-              competes with them. */}
-          <div
-            className="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-3"
-            aria-label="Review certificate and official complaints book"
-          >
-            <TrustindexBadge />
-            <LivroReclamacoesBadge />
-          </div>
-
-          {/* Vendor verification is layout-free; the visible certificate above
-              remains the sole review badge. */}
-          <TrustindexWidget />
-
-          {/* Closing band — distribution partners, then the quiet legal
-              identity. Address and contacts live once in the brand block
-              above, so nothing repeats here. */}
-          <div className="mt-5 pt-4 border-t border-[color:var(--gold-warm)]/15">
-            <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
-              <h2 className={`${EYEBROW_CLASS} shrink-0`} style={{ fontWeight: 600 }}>
+            <div className="flex items-center justify-center gap-x-3">
+              <h2 className={`${EYEBROW_CLASS} sr-only md:not-sr-only shrink-0`} style={{ fontWeight: 600 }}>
                 {locale === "pt" ? "Também presentes em" : "Also listed on"}
               </h2>
               <ul className="flex items-center gap-2.5" aria-label="Distribution partners">
@@ -344,6 +318,34 @@ export function Footer() {
                 ))}
               </ul>
             </div>
+          </div>
+        </div>
+
+        {/* ── ZONE C — TRUST & LEGAL ───────────────────────────────────
+            PaymentMethodsRow opens the zone with its own hairline, so the
+            wrapper stays border-free — one line, never two. */}
+        <div>
+          {/* Secure payments */}
+          <PaymentMethodsRow />
+
+          {/* Certificates — each seal gets its own space on phones; nothing
+              competes with them. */}
+          <div
+            className="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-3"
+            aria-label="Review certificate and official complaints book"
+          >
+            <TrustindexBadge />
+            <LivroReclamacoesBadge />
+          </div>
+
+          {/* Vendor verification is layout-free; the visible certificate above
+              remains the sole review badge. */}
+          <TrustindexWidget />
+
+          {/* Quiet legal close. Distribution and social channels share
+              the contact band above; review proof remains unchanged. */}
+          <div className="mt-5 pt-4 border-t border-[color:var(--gold-warm)]/15">
+
 
             <nav aria-label={locale === "pt" ? "Informação legal" : "Legal information"} className="mt-3 flex flex-wrap justify-center gap-x-4">
               {LEGAL_LINKS.filter((l) => l.to !== "/press").map((l) => (

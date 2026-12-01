@@ -1,12 +1,13 @@
-import { type ReactNode, useEffect, useState } from "react";
+import type { ReactNode } from "react";
 
 /**
  * PhaseShell — cinematic frame shared by every Studio V3 phase.
  *
  * Renders a full-viewport ivory stage with a quiet warm gradient
- * underneath and a restrained ambient light wash. The whole thing fades in on
- * mount and crossfades out when `exiting` is true, so a parent orchestrator
- * can sequence phases without abrupt cuts. Respects prefers-reduced-motion.
+ * underneath and a restrained ambient light wash. The question is readable
+ * from its first paint; individual editorial elements retain their rise-in
+ * animation. A gentle exit dim bridges phases without ever blanking the
+ * entire interactive stage. Respects prefers-reduced-motion.
  *
  * Children compose the phase content. The shell handles atmosphere only.
  */
@@ -42,12 +43,8 @@ export function PhaseShell({
   anticipation = null,
   canvas = null,
 }: PhaseShellProps) {
-  const [entered, setEntered] = useState(false);
-  useEffect(() => {
-    const t = window.setTimeout(() => setEntered(true), 30);
-    return () => window.clearTimeout(t);
-  }, []);
-
+  // Never gate the entire interactive surface on a mount timer. The
+  // question and choices already have their own editorial entrance.
   const accentColor =
     accent === "teal"
       ? "color-mix(in oklab, var(--teal) 14%, transparent)"
@@ -57,8 +54,9 @@ export function PhaseShell({
 
   return (
     <div
+      data-testid="studio-v3-phase-shell"
       className={`relative min-h-[100dvh] w-full overflow-x-hidden transition-opacity duration-[var(--dur-slow)] ease-[cubic-bezier(0.22,0.61,0.36,1)] motion-reduce:transition-none ${
-        entered && !exiting ? "opacity-100" : "opacity-0"
+        exiting ? "opacity-80 motion-reduce:opacity-100" : "opacity-100"
       }`}
       style={{ background: "var(--ivory)" }}
     >

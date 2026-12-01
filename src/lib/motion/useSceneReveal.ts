@@ -1,4 +1,5 @@
 import { useEffect, type RefObject } from "react";
+import { watchViewportReveal } from "./viewportRevealFallback";
 
 /**
  * useSceneReveal — progressive-enhancement scroll reveal.
@@ -51,17 +52,24 @@ export function activateSceneReveal(
   }
 
   el.dataset.sceneReady = "1";
+  let stopFallback: () => void = () => undefined;
+  const reveal = () => {
+    el.dataset.scene = "in";
+    io.disconnect();
+    stopFallback();
+  };
   const io = new IntersectionObserver(
-    (entries, observer) => {
-      if (entries.some((entry) => entry.isIntersecting)) {
-        el.dataset.scene = "in";
-        observer.disconnect();
-      }
+    (entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) reveal();
     },
     { rootMargin, threshold },
   );
+  stopFallback = watchViewportReveal(el, reveal);
   io.observe(el);
-  return () => io.disconnect();
+  return () => {
+    io.disconnect();
+    stopFallback();
+  };
 }
 
 export function useSceneReveal<T extends HTMLElement>(
