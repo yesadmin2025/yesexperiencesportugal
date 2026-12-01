@@ -397,7 +397,7 @@
   :root {
     --editorial-chapter-space: var(--section-gap-desktop);
     --editorial-reassurance-space: var(--section-gap-mobile);
-    --editorial-gutter: 32px;
+    --editorial-gutter: var(--space-7);
     --editorial-grid-gap: var(--space-6);
     --editorial-card-padding: var(--space-5);
     --editorial-card-gap: var(--space-4);
@@ -581,9 +581,6 @@
   }
   main[data-editorial-page] :is(.hero-cinematic, form, #book, #reserve) {
     --container-gutter: initial;
-  }
-  @media (min-width: 1024px) {
-    :root { --editorial-gutter: var(--space-7); }
   }
   /* Prevent word-by-word breaks on narrow mobile columns. */
   .container-x h1,
