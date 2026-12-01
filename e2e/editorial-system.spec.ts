@@ -209,6 +209,32 @@ test.describe("active-motion production composition", () => {
         for (const reading of revealReadings.controls) {
           expect(milliseconds(reading.transformDuration), reading.property).toBeCloseTo(580, 5);
         }
+        // A geometry-only assertion can pass even when opacity or an ink
+        // mask leaves the complete introduction blank. Visit it at a real
+        // viewport position, then verify every actual painted text beat.
+        const intro = page.locator("#multi-day .home-story-intro");
+        await intro.scrollIntoViewIfNeeded();
+        await expect(intro).toHaveAttribute("data-scene", "in");
+        await expect(intro.locator("h2.motion-split")).toHaveClass(/\bis-visible\b/);
+        const painted = intro.locator(".scene-atmosphere, .motion-split-line, .scene-body");
+        expect(await painted.count()).toBeGreaterThanOrEqual(4);
+        for (const el of await painted.all()) {
+          await expect(el).toHaveCSS("opacity", "1", { timeout: 5000 });
+        }
+        await expect.poll(async () => intro.evaluate(el => {
+          return Array.from(el.querySelectorAll(".scene-atmosphere, .motion-split-line, .scene-body")).every(node => {
+            for (let p: Element | null = node; p; p = p.parentElement) {
+              const css = getComputedStyle(p);
+              if (Number(css.opacity) < 0.99 || css.visibility === "hidden") return false;
+            }
+            const clip = getComputedStyle(node).clipPath;
+            return clip === "none" || !/100%/.test(clip);
+          });
+        }), {timeout: 5000}).toBe(true);
+        await testInfo.attach("travel-designer-intro-painted-393", {
+          body: await intro.screenshot({ animations: "allow", scale: "css" }),
+          contentType: "image/png",
+        });
         const studio = page.locator('#builder a.premium-cta--primary[href="/studio"]').first();
         const designer = page.locator('#multi-day a.premium-cta--primary[href="/portugal-travel-designer"]').first();
         for (const action of [studio, designer]) {

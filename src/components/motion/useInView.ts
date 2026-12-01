@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { watchViewportReveal } from "@/lib/motion/viewportRevealFallback";
 
 /**
  * Lightweight IntersectionObserver hook. SSR-safe, one-shot by default.
@@ -25,12 +26,19 @@ export function useInView<T extends Element = HTMLElement>(
       setInView(true);
       return;
     }
+    let stopFallback: () => void = () => undefined;
+    const reveal = () => {
+      setInView(true);
+      if (once) {
+        io.disconnect();
+        stopFallback();
+      }
+    };
     const io = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {
           if (e.isIntersecting) {
-            setInView(true);
-            if (once) io.disconnect();
+            reveal();
           } else if (!once) {
             setInView(false);
           }
@@ -38,6 +46,7 @@ export function useInView<T extends Element = HTMLElement>(
       },
       { rootMargin, threshold },
     );
+    if (once) stopFallback = watchViewportReveal(el, reveal);
     io.observe(el);
 
     // Failsafe: only for elements that are already within the viewport box
@@ -46,14 +55,14 @@ export function useInView<T extends Element = HTMLElement>(
       const rect = el.getBoundingClientRect();
       const vh = window.innerHeight || document.documentElement.clientHeight;
       if (rect.top < vh && rect.bottom > 0) {
-        setInView(true);
-        if (once) io.disconnect();
+        reveal();
       }
     }, FAILSAFE_MS);
 
     return () => {
       clearTimeout(failsafe);
       io.disconnect();
+      stopFallback();
     };
   }, [rootMargin, threshold, once]);
 
