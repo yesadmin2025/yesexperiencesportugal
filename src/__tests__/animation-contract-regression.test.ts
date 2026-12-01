@@ -4,9 +4,9 @@
  * Beyond "visibility lands within 2.5s", this suite proves the
  * animation primitives still exist and behave the way the UI relies on:
  *
- *   1. `.reveal` starts at opacity:0 with a visible 22px vertical entrance.
+ *   1. `.reveal` starts at opacity:0 with a visible 18px mobile / 22px desktop vertical entrance.
  *   2. `.reveal.is-visible` settles at translateY(0) without bounce.
- *   3. `.reveal-stagger` combines 22px travel with restrained tonal settling.
+ *   3. `.reveal-stagger` combines responsive 18px / 22px travel with restrained tonal settling.
  *   4. `.section-enter` remains opacity-only (no parent/child transform conflict).
  *   5. `.section-enter.is-visible` is opacity:1.
  *   6. Reduced-motion media query forces `.reveal` and `.reveal-stagger`
@@ -56,7 +56,8 @@ describe("reveal animation contract — CSS rules", () => {
     const body = ruleBlock("html.reveal-ready .reveal {");
     expect(body, "gated .reveal rule must exist").not.toBe("");
     expect(body).toMatch(/opacity:\s*0/);
-    expect(body).toMatch(/transform:\s*translate3d\(0,\s*22px,\s*0\)/);
+    expect(body).toMatch(/transform:\s*translate3d\(0,\s*var\(--editorial-reveal-distance\),\s*0\)/);
+    expect(body).toMatch(/transform var\(--editorial-reveal-duration\)/);
     expect(body).toMatch(/transition:[\s\S]*opacity/);
     expect(body).toMatch(/transition:[\s\S]*transform/);
   });
@@ -72,7 +73,8 @@ describe("reveal animation contract — CSS rules", () => {
     const body = ruleBlock("html.reveal-ready .reveal-stagger {");
     expect(body, ".reveal-stagger rule must exist").not.toBe("");
     expect(body).toMatch(/opacity:\s*0/);
-    expect(body).toMatch(/transform:\s*translate3d\(0,\s*22px,\s*0\)/);
+    expect(body).toMatch(/transform:\s*translate3d\(0,\s*var\(--editorial-reveal-distance\),\s*0\)/);
+    expect(body).toMatch(/transform var\(--editorial-reveal-duration\)/);
     expect(body).toMatch(/filter:\s*saturate\(0\.88\) contrast\(0\.96\)/);
     expect(body).toMatch(/transition:[\s\S]*opacity/);
     expect(body).toMatch(/transition:[\s\S]*transform/);
@@ -144,6 +146,14 @@ describe("reveal animation contract — CSS rules", () => {
 });
 
 describe("motion ownership stays consolidated", () => {
+  it("defines the exact approved responsive reveal tokens once per breakpoint", () => {
+    expect(CSS.match(/--editorial-reveal-distance:\s*18px;/g)).toHaveLength(1);
+    expect(CSS.match(/--editorial-reveal-duration:\s*580ms;/g)).toHaveLength(1);
+    expect(CSS.match(/--editorial-reveal-distance:\s*22px;/g)).toHaveLength(1);
+    expect(CSS.match(/--editorial-reveal-duration:\s*620ms;/g)).toHaveLength(1);
+    expect(CSS).toMatch(/@media \(min-width: 768px\)\s*\{\s*:root\s*\{[^}]*--editorial-reveal-distance:\s*22px;[^}]*--editorial-reveal-duration:\s*620ms;/);
+  });
+
   it("keeps one canonical reveal rule instead of stacking emergency overrides", () => {
     expect(CSS.match(/html\.reveal-ready \.reveal \{/g)?.length ?? 0).toBe(1);
     expect(

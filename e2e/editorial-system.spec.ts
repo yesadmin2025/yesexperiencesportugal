@@ -203,10 +203,11 @@ test.describe("active-motion production composition", () => {
           };
         });
         expect(revealReadings.distance).toBe("18px");
-        expect(revealReadings.duration).toBe("580ms");
+        const milliseconds = (value: string | null) => value === null ? NaN : parseFloat(value) * (value.endsWith("ms") ? 1 : 1000);
+        expect(milliseconds(revealReadings.duration)).toBeCloseTo(580, 5);
         expect(revealReadings.controls.length).toBeGreaterThan(0);
         for (const reading of revealReadings.controls) {
-          expect(reading.transformDuration, reading.property).toBe("0.58s");
+          expect(milliseconds(reading.transformDuration), reading.property).toBeCloseTo(580, 5);
         }
         const studio = page.locator('#builder a.premium-cta--primary[href="/studio"]').first();
         const designer = page.locator('#multi-day a.premium-cta--primary[href="/portugal-travel-designer"]').first();
@@ -254,7 +255,7 @@ test.describe("active-motion production composition", () => {
       await page.evaluate(() => window.scrollTo(0, 0));
       await page.waitForTimeout(1100);
       await testInfo.attach("active-motion-" + path.replace(/[^a-z0-9]+/gi, "-") + "-393", {
-        body: await page.screenshot({ fullPage: true, animations: "allow" }),
+        body: await page.screenshot({ fullPage: true, animations: "allow", scale: "css" }),
         contentType: "image/png",
       });
     });
