@@ -212,11 +212,13 @@
   --editorial-intro-after: 40px;
   --editorial-home-chapter-space: var(--space-7);
   --editorial-home-signature-start: var(--space-6);
-  --editorial-home-signature-end: 56px;
-  --editorial-home-feature-space: var(--section-gap-mobile);
   --editorial-home-seasonal-space: 20px;
   --editorial-heading-size: 1.875rem;
   --editorial-heading-leading: 1.18;
+  --editorial-anchor-size: 2rem;
+  --editorial-anchor-leading: 1.14;
+  --editorial-compact-size: 1.5rem;
+  --editorial-compact-leading: 1.2;
   --editorial-body-size: 1rem;
   --editorial-heading-weight: 500;
   --editorial-label-size: 0.75rem;
@@ -393,6 +395,10 @@
     --editorial-reveal-duration: 620ms;
     --editorial-heading-size: 2.5rem;
     --editorial-heading-leading: 1.12;
+    --editorial-anchor-size: 3.75rem;
+    --editorial-anchor-leading: 1.08;
+    --editorial-compact-size: 1.875rem;
+    --editorial-compact-leading: 1.12;
     --editorial-body-size: 1.0625rem;
     --section-y: 6rem;
     --section-y-lg: 7rem;
@@ -8913,24 +8919,19 @@ html.reveal-ready .cinematic-editorial--single.is-playing img {
 /* 2. STORY INTRO — eyebrow, then title line by line, then body beats.
       Values are intentionally perceptible on a handset. */
 .home-story-intro .motion-split-line {
-  transition-duration: 780ms;
-  transition-delay: calc(130ms + var(--split-index, 0) * 140ms);
+  transition-duration: var(--editorial-reveal-duration);
+  transition-delay: calc(var(--editorial-card-stagger) + var(--split-index, 0) * var(--editorial-card-stagger));
 }
 [data-motion-ready="1"] .home-story-intro .motion-split-line {
-  transform: translate3d(0, 26px, 0);
+  transform: translate3d(0, var(--editorial-reveal-distance), 0);
   transition-property: clip-path, opacity, transform;
 }
 [data-motion-ready="1"] .home-story-intro .motion-split.is-visible .motion-split-line {
   transform: translate3d(0, 0, 0);
 }
-@media (min-width: 768px) {
-  [data-motion-ready="1"] .home-story-intro .motion-split-line {
-    transform: translate3d(0, 32px, 0);
-  }
-}
 [data-scene-ready="1"].home-story-intro :is(.scene-atmosphere, .scene-body) {
-  transform: translate3d(0, 18px, 0);
-  transition-duration: 600ms;
+  transform: translate3d(0, var(--editorial-reveal-distance), 0);
+  transition-duration: var(--editorial-reveal-duration);
 }
 /* The visible state must outrank the ready-state intro transform.
    Otherwise the eyebrow and copy stay 18px lower at rest, making the
@@ -9132,16 +9133,6 @@ html[data-floating-quiet] [data-testid="floating-actions"] {
 }
 /* All commercial Signature highlights remain visible on mobile. */
 .home-signature-highlights li { opacity: 1; transition: none; }
-/* Signature reveal timing is separate from editorial layout. */
-@media (prefers-reduced-motion: no-preference) {
-  .signature-chapter-intro .motion-split-line { transition-duration: 540ms; transition-delay: calc(60ms + var(--split-index, 0) * 80ms); }
-  [data-motion-ready="1"] .signature-chapter-intro .motion-split-line { transform: translate3d(0, 12px, 0); }
-  [data-motion-ready="1"] .signature-chapter-intro .motion-split.is-visible .motion-split-line { transform: translate3d(0, 0, 0); }
-  [data-scene-ready="1"].signature-chapter-intro .scene-body { transition-duration: 420ms; }
-  [data-scene="in"].signature-chapter-intro .scene-body { transition-delay: 120ms; }
-}
-
-
 /* YES editorial system: public editorial chapters share root tokens.
    Cinematic hero, functional workspace and booking controls retain their
    established independent scale. */
@@ -9188,11 +9179,8 @@ html[data-floating-quiet] [data-testid="floating-actions"] {
   font-size: var(--editorial-body-size);
   line-height: 1.65;
 }
-.home-energy :is(.home-major-intro, .home-editorial-intro:not(.home-editorial-intro--rail)) > p {
+.home-energy :is(.home-major-intro, .home-editorial-intro) > p {
   margin-inline: auto;
-}
-.home-energy #multi-day .home-major-intro > p > .story-beat + .story-beat {
-  margin-top: 8px;
 }
 
 /* Optical alignment: animated lines must share the same center as the
@@ -9251,6 +9239,41 @@ main[data-editorial-page] .home-major-intro {
   display: flex;
   flex-direction: column;
   align-items: center;
+  text-align: center;
+}
+.editorial-chapter-intro {
+  width: 100%;
+  max-width: 42rem;
+  margin-inline: auto;
+}
+.editorial-intro-action { margin-top: var(--editorial-copy-gap); }
+.editorial-chapter-close {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  margin-top: var(--space-5);
+  text-align: center;
+}
+.editorial-purchase-note {
+  display: grid;
+  gap: var(--space-2);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--charcoal-soft);
+}
+.editorial-secondary-links { max-width: 32rem; margin-inline: auto; }
+@media (min-width: 1024px) {
+  main[data-editorial-page] .editorial-chapter-intro.home-editorial-intro--rail {
+    align-items: flex-start;
+    text-align: left;
+  }
+  .home-energy .editorial-chapter-intro.home-editorial-intro--rail :is(.motion-split, .motion-split-line) {
+    margin-inline: 0;
+    text-align: left;
+  }
+  main[data-editorial-page] .editorial-chapter-intro.home-editorial-intro--rail > p { margin-inline: 0; }
+  .editorial-chapter-rail .home-chapter-actions { justify-content: flex-start; }
 }
 main[data-editorial-page] .home-major-intro > :is(.scene-atmosphere, h2, p) {
   flex-shrink: 0;
@@ -9426,9 +9449,7 @@ h1, h2, h3, .editorial-title-safe, .font-serif, .font-display {
   /* A perceptible chapter break, not a few pixels on an existing seam.
      Keep the hero/trust-strip handoff compact; separate the commercial
      chapters at their visible content boundaries. */
-  .home-energy > #signatures { padding-block: var(--editorial-home-signature-start) var(--editorial-home-signature-end); }
-  .home-energy > #builder { padding-block: var(--editorial-home-feature-space); }
-  .home-energy > #multi-day { padding-block: var(--editorial-home-feature-space) var(--editorial-home-signature-end); }
+  .home-energy > #signatures { padding-block-start: var(--editorial-home-signature-start); }
 
   .home-energy .home-signature-content,
   main[data-editorial-page] .experience-card-content {
