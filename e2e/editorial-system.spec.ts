@@ -154,6 +154,22 @@ for (const path of routes) {
           expect(studioIntro && studioPreview && studioAction).toBeTruthy();
           expect(studioPreview!.y - (studioIntro!.y + studioIntro!.height), "Studio intro to proof").toBeCloseTo(32, 0);
           expect(studioAction!.y - (studioPreview!.y + studioPreview!.height), "Studio proof to action").toBeCloseTo(32, 0);
+          // Grid slots own static geometry; reveal is applied only inside each slot.
+          // Verify the visible, settled content still follows the exact same rhythm.
+          const previewContent = page.locator("#builder .studio-chapter-preview > .reveal");
+          const actionContent = page.locator("#builder .studio-chapter-action > .reveal");
+          await previewContent.scrollIntoViewIfNeeded();
+          await expect(previewContent).toHaveCSS("opacity", "1");
+          await actionContent.scrollIntoViewIfNeeded();
+          await expect(actionContent).toHaveCSS("opacity", "1");
+          await expect.poll(async () => {
+            const intro = await page.locator("#builder .studio-chapter-intro").boundingBox();
+            const proof = await previewContent.boundingBox();
+            const action = await actionContent.boundingBox();
+            if (!intro || !proof || !action) return Infinity;
+            return Math.max(Math.abs(proof.y - intro.y - intro.height - 32),
+              Math.abs(action.y - proof.y - proof.height - 32));
+          }, { message: "Painted Studio chapter retains both 32px gaps after reveal" }).toBeLessThan(0.5);
           await expect(page.locator("#multi-day .home-major-intro > p")).toHaveCSS("font-size", "16px");
           await expect(page.locator("#multi-day .home-pillars li")).toHaveCount(3);
         }

@@ -788,14 +788,18 @@ function HomePage() {
               >
                 Design your own private day. Choose the experiences you love, see your real route, driving times and live pricing, and reserve instantly. Local support on WhatsApp.
               </EditorialChapterIntro>
-              <div className="reveal studio-chapter-preview min-w-0">
-                <StudioLivePreview />
+              <div className="studio-chapter-preview min-w-0">
+                <div className="reveal">
+                  <StudioLivePreview />
+                </div>
               </div>
-              <CtaPair justify="center" className="home-chapter-actions reveal studio-chapter-action">
-                <CtaButton to="/studio" variant="primary">
-                  {CTA_LABELS.studio}
-                </CtaButton>
-              </CtaPair>
+              <div className="studio-chapter-action min-w-0">
+                <CtaPair justify="center" className="home-chapter-actions reveal">
+                  <CtaButton to="/studio" variant="primary">
+                    {CTA_LABELS.studio}
+                  </CtaButton>
+                </CtaPair>
+              </div>
             </div>
           </div>
         </section>

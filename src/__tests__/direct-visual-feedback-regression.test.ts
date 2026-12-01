@@ -35,13 +35,21 @@ describe("latest direct visual feedback", () => {
     const home = read("src/routes/index.tsx");
     const ways = read("src/components/home/FiveWaysIn.tsx");
     const journey = read("src/components/home/RecentJourney.tsx");
-    expect(home).toContain("section-enter py-12 md:py-16");
-    expect(home).toContain("pt-10 pb-12 md:pt-14 md:pb-16");
+    const css = read("src/styles.css");
+    expect(css).toContain("--section-gap-mobile: 64px;");
+    expect(css).toContain("--section-gap-desktop: 96px;");
+    expect(css).toContain("--section-y-major: var(--editorial-chapter-space);");
+    for (const id of ["signatures", "builder", "reviews", "special-occasions", "why-yes", "plan-map", "journal"]) {
+      const section = home.match(new RegExp('<section\\b[^>]*id="' + id + '"[^>]*>'))?.[0];
+      expect(section, id).toBeDefined();
+      expect(section).toContain("section-y-major");
+      expect(section).not.toMatch(/\\b(?:py|pt|pb)-\\d+/);
+    }
     // The approved compact trust strip replaces the duplicate card grid.
     expect(ways).toContain("py-3 md:py-4");
     expect(ways).toContain("home-quick-trust");
     expect(ways).not.toContain("data-home-primary-path");
-    expect(journey).toContain("section-enter py-12 md:py-16");
+    expect(journey).toContain("section-enter section-y-major");
     const intro = read("src/components/ui/EditorialChapterIntro.tsx");
     expect(home).toContain("<EditorialChapterIntro");
     expect(intro).toContain("home-major-intro home-story-intro editorial-chapter-intro");

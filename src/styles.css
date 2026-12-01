@@ -9255,7 +9255,7 @@ main[data-editorial-page] .home-major-intro {
     text-align: left;
   }
   main[data-editorial-page] .editorial-chapter-intro.home-editorial-intro--rail > p { margin-inline: 0; }
-  .studio-chapter-action { justify-content: flex-start; }
+  .studio-chapter-action .home-chapter-actions { justify-content: flex-start; }
 }
 main[data-editorial-page] .home-major-intro > :is(.scene-atmosphere, h2, p) {
   flex-shrink: 0;
