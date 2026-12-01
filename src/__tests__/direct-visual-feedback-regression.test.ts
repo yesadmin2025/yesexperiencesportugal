@@ -42,9 +42,13 @@ describe("latest direct visual feedback", () => {
     expect(ways).toContain("home-quick-trust");
     expect(ways).not.toContain("data-home-primary-path");
     expect(journey).toContain("section-enter py-12 md:py-16");
-    expect(home).toContain('className="home-major-intro');
+    const intro = read("src/components/ui/EditorialChapterIntro.tsx");
+    expect(home).toContain("<EditorialChapterIntro");
+    expect(intro).toContain("home-major-intro home-story-intro editorial-chapter-intro");
+    expect(intro).toContain("<Scene");
+    expect(intro).toContain("<SplitLines");
     expect(ways).toContain("SITE_RATING_LABEL");
-    expect(journey).toContain('className="home-major-intro');
+    expect(journey).toContain("<EditorialChapterIntro");
     expect(journey).toContain("scene-item he-card-lift");
   });
 });

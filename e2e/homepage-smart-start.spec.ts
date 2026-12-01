@@ -184,6 +184,8 @@ test.describe("homepage conversion paths", () => {
         }, [from, to]);
         expect(visibleGap, from + " → " + to + " actual content").toBeGreaterThanOrEqual(expected - 2);
       }
+      const gutter = await page.locator("#signatures > .container-x").evaluate(el => getComputedStyle(el).paddingLeft);
+      expect(gutter).toBe(width <= 360 ? "16px" : width < 768 ? "24px" : "48px");
       for (const id of ["signatures", "builder", "multi-day"]) {
         const gaps = await page.locator("#" + id + " .home-major-intro").evaluate((intro) => {
           const label = intro.querySelector(".scene-atmosphere")!.getBoundingClientRect();
@@ -240,6 +242,7 @@ test.describe("homepage conversion paths", () => {
       const final = page.locator("#home-final-cta");
       await final.scrollIntoViewIfNeeded();
       await page.evaluate(() => document.fonts.ready);
+      await expect(page.locator("#home-faq-content .homepage-faq-trigger").first()).toHaveCSS("font-size", "16px");
       const moreFaq = page.getByTestId("home-more-faqs");
       if ((await moreFaq.getAttribute("open")) === null) await moreFaq.locator("summary").click();
       for (const state of ["closed", "open"]) {

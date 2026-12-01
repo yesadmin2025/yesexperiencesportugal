@@ -208,9 +208,9 @@
   --editorial-title-copy-gap: var(--editorial-label-gap);
   --editorial-copy-gap: var(--space-6);
   --editorial-chapter-space: var(--section-gap-mobile);
-  --editorial-intro-after: 40px;
+  --editorial-intro-after: var(--editorial-copy-gap);
   --editorial-reassurance-space: var(--space-7);
-  --editorial-gutter: 20px;
+  --editorial-gutter: 24px;
   --editorial-grid-gap: 20px;
   --editorial-card-padding: 20px;
   --editorial-card-gap: var(--space-3);
@@ -219,6 +219,7 @@
   --editorial-card-heading-leading: 1.2;
   --editorial-body-large-size: 1.125rem;
   --editorial-secondary-size: .875rem;
+  --editorial-faq-size: 1rem;
   --editorial-meta-size: .8125rem;
   --editorial-home-seasonal-space: 20px;
   --editorial-heading-size: 1.875rem;
@@ -395,7 +396,6 @@
 @media (min-width: 768px) {
   :root {
     --editorial-chapter-space: var(--section-gap-desktop);
-    --editorial-intro-after: var(--space-7);
     --editorial-reassurance-space: var(--section-gap-mobile);
     --editorial-gutter: 32px;
     --editorial-grid-gap: var(--space-6);
@@ -575,6 +575,9 @@
   }
   main[data-editorial-page] {
     --container-gutter: var(--editorial-gutter);
+  }
+  @media (max-width: 360px) {
+    main[data-editorial-page] { --editorial-gutter: 16px; }
   }
   main[data-editorial-page] :is(.hero-cinematic, form, #book, #reserve) {
     --container-gutter: initial;
@@ -9391,10 +9394,10 @@ h1, h2, h3, .editorial-title-safe, .font-serif, .font-display {
   }
 
 
-  .home-energy #faq .homepage-faq-trigger {
-    font-size: 15.5px;
-  }
+}
 
+.home-energy #faq .homepage-faq-trigger {
+  font-size: var(--editorial-faq-size);
 }
 
 

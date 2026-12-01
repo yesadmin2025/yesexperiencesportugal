@@ -777,7 +777,7 @@ function HomePage() {
               block, not the wider builder eyebrow. scroll-mt matches
               the same offset used elsewhere on the page. */}
             <div id="studio" aria-hidden="true" className="scroll-mt-24 md:scroll-mt-28" />
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center max-w-6xl mx-auto w-full min-w-0">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-[var(--editorial-copy-gap)] lg:gap-14 items-center max-w-6xl mx-auto w-full min-w-0">
               {/* On mobile: text rail (with the headline) renders FIRST so
                 the user reads "Create it live." before seeing the
                 device. On desktop the rail returns to the left so the

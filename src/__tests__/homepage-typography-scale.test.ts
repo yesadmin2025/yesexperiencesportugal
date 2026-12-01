@@ -1,56 +1,35 @@
-/**
- * Homepage typography scale — shared historical hierarchy.
- *
- * Homepage sections now use the shared SectionTitle primitive rather than
- * carrying independent local ramps. This keeps weight, scale and spacing
- * aligned page-to-page while preserving intentional size variants.
- */
+/** Canonical premium chapter markup and shared typography contract. */
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
+const read = (file: string) => readFileSync(resolve(__dirname, "..", file), "utf8");
+const home = read("routes/index.tsx");
+const journey = read("components/home/RecentJourney.tsx");
+const intro = read("components/ui/EditorialChapterIntro.tsx");
+const title = read("components/ui/SectionTitle.tsx");
+const css = read("styles.css");
 
-const indexPath = resolve(__dirname, "../routes/index.tsx");
-const titlePath = resolve(__dirname, "../components/ui/SectionTitle.tsx");
-const src = readFileSync(indexPath, "utf8");
-const titleSrc = readFileSync(titlePath, "utf8");
-
-describe("Homepage H2 — shared historical hierarchy", () => {
-  it("uses SectionTitle for the key homepage headings", () => {
-    for (const id of ["studio-title"]) {
-      expect(src).toMatch(new RegExp(`<SectionTitle[\\s\\S]{0,120}id="${id}"`));
+describe("Homepage H2 — canonical premium hierarchy", () => {
+  it("uses the same chapter primitive for all three commercial introductions", () => {
+    for (const id of ["studio-title", "signatures-title"]) {
+      expect(home).toMatch(new RegExp(`<EditorialChapterIntro\\s+id="${id}"`));
     }
+    expect(journey).toMatch(/<EditorialChapterIntro\s+id="bespoke-designer-title"/);
+    expect(intro).toContain('<SplitLines as="h2" id={id}');
+    expect(intro).toContain("<SectionTitle.Em");
   });
-
-  // The Signature title is a narrative SplitLines heading (approved story
-  // motion pass) and keeps the same canonical ramp via its own classes.
-  it("keeps the Signature title on the canonical ramp through SplitLines", () => {
-    const block = src.slice(src.indexOf('id="signatures-title"') - 200);
-    expect(block).toMatch(/<SplitLines[\s\S]{0,200}id="signatures-title"/);
-    expect(block).toContain("text-[1.8125rem] md:text-[2.25rem]");
+  it("uses the same canonical ramp in static and animated headings", () => {
+    expect(title).toContain("text-[length:var(--editorial-heading-size)] leading-[var(--editorial-heading-leading)]");
+    expect(title).toContain("font-medium tracking-normal");
+    expect(css).toContain("--editorial-heading-size: 1.875rem;");
+    expect(css).toContain("--editorial-heading-size: 2.5rem;");
+    expect(css).toMatch(/\.home-energy :is\(\.home-major-intro, \.home-editorial-intro\) > :is\(h2, \.motion-split, \.scene-title\)\s*\{[^}]*font-size: var\(--editorial-heading-size\)/);
+    expect(css).toContain("--editorial-heading-weight: 500;");
   });
-
-  it("keeps one canonical default ramp and medium editorial weight", () => {
-    expect(titleSrc).toContain(
-      "text-[1.8125rem] md:text-[2.25rem] leading-[1.18] md:leading-[1.1] text-balance",
-    );
-    expect(titleSrc).toContain("font-medium tracking-normal");
-  });
-});
-
-describe("Homepage eyebrow labels — canonical utility usage", () => {
-  it("every major section intro uses .he-eyebrow-bar (via <Eyebrow> primitive or raw class)", () => {
-    const requiredEyebrows = ["Experience Studio", "Signature Experiences"];
-    for (const label of requiredEyebrows) {
-      const escaped = label.replace(/&/g, "&amp;");
-      // Accept EITHER a raw `.he-eyebrow-bar` wrapper OR the canonical
-      // `<Eyebrow …>Label</Eyebrow>` primitive (which compiles down to
-      // the same DOM — see src/components/ui/Eyebrow.tsx).
-      const rawRe = new RegExp(`he-eyebrow-bar[^"]*"[^>]*>\\s*(?:<[^>]+>\\s*)?${escaped}`);
-      const eyebrowRe = new RegExp(`<Eyebrow\\b[^>]*>\\s*${escaped}\\s*</Eyebrow>`);
-      expect(
-        rawRe.test(src) || eyebrowRe.test(src),
-        `missing .he-eyebrow-bar (or <Eyebrow> primitive) wrapper for "${label}"`,
-      ).toBe(true);
-    }
+  it("keeps all commercial eyebrows on the shared primitive", () => {
+    for (const label of ["Experience Studio", "Signature Experiences"]) expect(home).toContain(`label="${label}"`);
+    expect(journey).toContain('label="Portugal Travel Designer"');
+    expect(intro).toContain("<Eyebrow>{label}</Eyebrow>");
+    expect(read("components/ui/Eyebrow.tsx")).toContain('"he-eyebrow-bar"');
   });
 });
