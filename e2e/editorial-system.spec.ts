@@ -292,6 +292,39 @@ test.describe("active-motion production composition", () => {
       expect(clipped, path + " active-motion horizontal text bounds").toEqual([]);
       await page.evaluate(() => window.scrollTo(0, 0));
       await page.waitForTimeout(1100);
+      if (path === "/studio") {
+        // A visible H1 or FAQ alone does not establish that the real Studio
+        // is usable. Check the hydrated first phase, the entire shell, the
+        // actual painted choices and an unobstructed hit target.
+        await expect(page.getByTestId("living-atlas-app")).toHaveAttribute("data-hydrated", "true");
+        await expect(page.getByTestId("studio-v3-root")).toHaveAttribute("data-phase", "feeling");
+        const shell = page.getByTestId("studio-v3-phase-shell");
+        await expect(shell).toHaveCSS("opacity", "1", { timeout: 10000 });
+        const title = shell.getByRole("heading", { name: /How would you like Portugal to feel/i });
+        const choices = shell.getByTestId("studio-v3-choice");
+        await expect(title).toBeVisible();
+        expect(await choices.count()).toBeGreaterThan(1);
+        for (const choice of await choices.all()) {
+          await expect(choice).toBeVisible();
+          await expect(choice).toBeEnabled();
+        }
+        await expect.poll(async () => shell.evaluate(el => {
+          const nodes = Array.from(el.querySelectorAll("h1, [data-testid=studio-v3-choice]"));
+          return nodes.length > 2 && nodes.every(node => {
+            for (let p: Element | null = node; p; p = p.parentElement) {
+              const css = getComputedStyle(p);
+              if (Number(css.opacity) < 0.99 || css.visibility === "hidden" || css.display === "none") return false;
+            }
+            return true;
+          });
+        }), {timeout: 10000}).toBe(true);
+        await choices.first().click({ trial: true, timeout: 10000 });
+        await page.evaluate(() => window.scrollTo(0, 0));
+        await testInfo.attach("studio-first-question-painted-393", {
+          body: await shell.screenshot({ animations: "allow", scale: "css" }),
+          contentType: "image/png",
+        });
+      }
       await testInfo.attach("active-motion-" + path.replace(/[^a-z0-9]+/gi, "-") + "-393", {
         body: await page.screenshot({ fullPage: true, animations: "allow", scale: "css" }),
         contentType: "image/png",

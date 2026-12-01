@@ -7,6 +7,20 @@ import { PhaseShell } from "../PhaseShell";
 
 afterEach(() => cleanup());
 
+describe("PhaseShell readable entry", () => {
+  it("is visible immediately and never hides the whole question during a transition", () => {
+    const { rerender } = render(<PhaseShell><div>Question content</div></PhaseShell>);
+    const shell = screen.getByTestId("studio-v3-phase-shell");
+    expect(shell.classList.contains("opacity-100")).toBe(true);
+    expect(shell.classList.contains("opacity-0")).toBe(false);
+    rerender(<PhaseShell exiting><div>Question content</div></PhaseShell>);
+    expect(shell.classList.contains("opacity-80")).toBe(true);
+    expect(shell.classList.contains("opacity-0")).toBe(false);
+    rerender(<PhaseShell><div>Next question</div></PhaseShell>);
+    expect(shell.classList.contains("opacity-100")).toBe(true);
+  });
+});
+
 describe("PhaseShell anticipation layer", () => {
   it("injects the Portugal anticipation layer between wash and content", () => {
     render(
