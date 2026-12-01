@@ -10,6 +10,66 @@ const routes = [
   "/pt/about", "/pt/corporate", "/studio",
 ];
 
+// Visual evidence must show the real lazy-loaded photography, not a
+// placeholder that happens to have the correct geometry.
+async function verifyHomepagePhotography(page: import("@playwright/test").Page, testInfo?: import("@playwright/test").TestInfo) {
+  for (const [section, expectedCount] of [["#special-occasions", 2], ["#journal", 3]] as const) {
+    const images = page.locator(section + " img");
+    await expect(images).toHaveCount(expectedCount);
+    for (let i = 0; i < expectedCount; i++) {
+      const img = images.nth(i);
+      await img.scrollIntoViewIfNeeded();
+      await expect(img).toBeVisible();
+      await expect.poll(() => img.evaluate(node => {
+        const image = node as HTMLImageElement;
+        return image.complete && image.naturalWidth > 0 && image.naturalHeight > 0;
+      }), { timeout: 10000, message: section + " image " + i + " must be decoded from a real source" }).toBe(true);
+      await img.evaluate(node => (node as HTMLImageElement).decode());
+      await expect.poll(() => img.evaluate(node => {
+        for (let p: Element | null = node; p; p = p.parentElement) {
+          const css = getComputedStyle(p);
+          if (Number(css.opacity) < 0.99 || css.visibility === "hidden" || css.display === "none") return false;
+        }
+        return true;
+      }), { timeout: 5000 }).toBe(true);
+      if (testInfo) await testInfo.attach(section.slice(1) + "-image-" + i + "-painted", {
+        body: await img.screenshot({ animations: "allow", scale: "css" }), contentType: "image/png",
+      });
+    }
+  }
+}
+
+// CSS-pixel captures avoid device-scale inflation beyond the renderer's
+// maximum image height. Exceptionally long pages are captured in overlapping
+// viewport segments rather than silently dropping their lower chapters.
+async function attachPageEvidence(
+  page: import("@playwright/test").Page,
+  testInfo: import("@playwright/test").TestInfo,
+  name: string,
+  animations: "allow" | "disabled",
+) {
+  const size = await page.evaluate(() => ({
+    height: document.documentElement.scrollHeight,
+    viewport: innerHeight,
+  }));
+  if (size.height <= 30000) {
+    await testInfo.attach(name, {
+      body: await page.screenshot({ fullPage: true, animations, scale: "css" }), contentType: "image/png",
+    });
+    return;
+  }
+  const stride = Math.max(1, size.viewport - 120);
+  const end = Math.max(0, size.height - size.viewport);
+  for (let y = 0; ; y = Math.min(end, y + stride)) {
+    await page.evaluate(pos => window.scrollTo({ top: pos, behavior: "instant" }), y);
+    await page.waitForTimeout(750);
+    await testInfo.attach(name + "-segment-" + y, {
+      body: await page.screenshot({ animations, scale: "css" }), contentType: "image/png",
+    });
+    if (y === end) break;
+  }
+}
+
 test.use({ reducedMotion: "reduce" });
 for (const path of routes) {
   for (const width of ["/", "/experiences", "/portugal-travel-designer", "/proposal-in-portugal", "/corporate", "/tours/arrabida-wine-allinclusive", "/tours/arrabida-wine-allinclusive/tailor", "/pt/experiences", "/pt/corporate"].includes(path) ? [320, 393, 430, 834, 1440] : [393, 1440]) {
@@ -138,9 +198,11 @@ for (const path of routes) {
         ]);
         window.scrollTo(0, 0);
       });
-      await testInfo.attach("editorial-" + path.replace(/[^a-z0-9]+/gi, "-") + "-" + width, {
-        body: await page.screenshot({ fullPage: true, animations: "disabled" }), contentType: "image/png",
-      });
+      if (path === "/") {
+        await verifyHomepagePhotography(page);
+        await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+      }
+      await attachPageEvidence(page, testInfo, "editorial-" + path.replace(/[^a-z0-9]+/gi, "-") + "-" + width, "disabled");
     });
   }
 }
@@ -266,6 +328,7 @@ test.describe("active-motion production composition", () => {
         const q = await faq.boundingBox(), h = await finalTitle.boundingBox();
         expect(q && h, "FAQ and closing CTA have geometry").toBeTruthy();
         expect(h!.y - (q!.y + q!.height), "visible FAQ-to-CTA pause").toBeGreaterThanOrEqual(64);
+        await verifyHomepagePhotography(page, testInfo);
       }
       const clipped = await page.evaluate(() => {
         const root = document.querySelector("main[data-editorial-page]") ?? document.querySelector("main");
@@ -325,10 +388,7 @@ test.describe("active-motion production composition", () => {
           contentType: "image/png",
         });
       }
-      await testInfo.attach("active-motion-" + path.replace(/[^a-z0-9]+/gi, "-") + "-393", {
-        body: await page.screenshot({ fullPage: true, animations: "allow", scale: "css" }),
-        contentType: "image/png",
-      });
+      await attachPageEvidence(page, testInfo, "active-motion-" + path.replace(/[^a-z0-9]+/gi, "-") + "-393", "allow");
     });
   }
 });
