@@ -13,7 +13,7 @@ import { TourImage } from "@/components/tours/TourImage";
 import ogImg from "@/assets/og-experiences.jpg";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { SectionTitle } from "@/components/ui/SectionTitle";
-import { CtaButton } from "@/components/ui/CtaButton";
+import { CtaButton, CtaMotionArrow } from "@/components/ui/CtaButton";
 import { Button } from "@/components/ui/button";
 import { useMarketingMotion } from "@/hooks/use-marketing-motion";
 import { PriceCurrencyChip } from "@/components/PriceCurrencyChip";
@@ -295,13 +295,12 @@ function TourCard({
           </ul>
         )}
 
-        <div className="experience-card-price mt-4">
-          <span className="font-sans text-[13px] font-normal text-[color:var(--charcoal-soft)]">
-            From <strong className="text-[22px] font-semibold text-[color:var(--teal)]"><PriceEur amountEur={tour.priceFrom} role="from" /></strong> <span className="text-[13px] font-normal">per person</span> <PriceQualifier concise />
-          </span>
-        </div>
-
         <div className="experience-card-action mt-auto pt-4 md:pt-5">
+          <div className="experience-card-price mb-3">
+            <span className="font-sans text-[13px] font-normal text-[color:var(--charcoal-soft)]">
+              From <strong className="text-[22px] font-semibold text-[color:var(--teal)]"><PriceEur amountEur={tour.priceFrom} role="from" /></strong> <span className="text-[13px] font-normal">per person</span> <PriceQualifier concise />
+            </span>
+          </div>
           <CtaButton
             to="/tours/$tourId"
             params={{ tourId: tour.id }}
@@ -313,15 +312,14 @@ function TourCard({
           >
             {CTA_LABELS.signatureCardBooking}
           </CtaButton>
-          {tour.id !== "p23-artisan-pottery-cork" && <CtaButton
+          {tour.id !== "p23-artisan-pottery-cork" && <Link
             to="/tours/$tourId/tailor"
             params={{ tourId: tour.id }}
-            variant="hairline"
-            className="mt-2 w-full justify-between normal-case text-[14px] tracking-normal font-medium"
+            className="editorial-action mt-2 inline-flex min-h-[44px] w-full items-center justify-between gap-3 font-sans text-[14px] font-medium text-[color:var(--teal)] underline decoration-[color:var(--gold)]/60 underline-offset-4 transition-colors hover:text-[color:var(--charcoal)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--gold)]"
             aria-label={`Tailor this day — ${tour.title}`}
           >
-            {CTA_LABELS.tailor}
-          </CtaButton>}
+            {CTA_LABELS.tailor} <CtaMotionArrow />
+          </Link>}
           <div className="mt-1 hidden justify-end md:flex">
             <CompareControl
               active={compareActive}
