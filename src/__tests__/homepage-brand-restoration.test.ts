@@ -22,8 +22,8 @@ describe("homepage approved brand restoration", () => {
     expect(fiveWays).toContain("SITE_RATING_LABEL");
     expect(styles).toContain('--font-display: "Fraunces", serif');
     expect(styles).toContain('--font-serif: "Fraunces", serif');
-    // The short service descriptor must be visibly present, not only in data.
-    expect(hero).toContain('data-hero-field="subheadline"');
+    // Dec 1 premium contract: descriptor retained accessibly, no visible third line.
+    expect(hero).toContain('data-hero-field="subheadline" className="sr-only"');
     expect(hero).toContain("{HERO_COPY.subheadline}");
     // Visual hierarchy lock (21 Sep): Hero keeps two CTAs only, no third Travel Designer link.
     expect(hero).not.toContain('to="/portugal-travel-designer"');

@@ -34,10 +34,16 @@ test.describe("Hero — approved copy lock", () => {
     expect(text).toBe(`${HERO_COPY.headlineLine1} ${HERO_COPY.headlineLine2}`);
   });
 
-  test("service-support copy is visible as well as in the verification contract", async ({ page }) => {
+  test("service-support copy remains accessible without a visible third line", async ({ page }) => {
     await gotoHero(page);
-    await expect(page.locator('[data-section="hero"] [data-hero-field="subheadline"]')).toBeVisible();
-    await expect(page.locator('[data-section="hero"] [data-hero-field="subheadline"]')).toHaveText(HERO_COPY.subheadline);
+    const descriptor = page.locator('[data-section="hero"] [data-hero-field="subheadline"]');
+    await expect(descriptor).toHaveCount(1);
+    await expect(descriptor).toHaveText(HERO_COPY.subheadline);
+    await expect(descriptor).toHaveClass("sr-only");
+    await expect(descriptor).toHaveCSS("position", "absolute");
+    await expect(descriptor).toHaveCSS("overflow", "hidden");
+    await expect(descriptor).toHaveCSS("width", "1px");
+    await expect(descriptor).toHaveCSS("height", "1px");
     await expect(page.locator('[data-testid="hero-copy-version"]')).toHaveAttribute(
       "data-hero-subheadline",
       HERO_COPY.subheadline,

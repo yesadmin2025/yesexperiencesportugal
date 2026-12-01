@@ -797,7 +797,7 @@ function HomePage() {
                 </EditorialChapterIntro>
                 <CtaPair justify="center" className="home-chapter-actions reveal editorial-intro-action">
                   <CtaButton to="/studio" variant="primary">
-                    {CTA_LABELS.studioSection}
+                    {CTA_LABELS.studio}
                   </CtaButton>
                 </CtaPair>
               </div>

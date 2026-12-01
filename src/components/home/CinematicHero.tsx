@@ -241,7 +241,8 @@ export function CinematicHero() {
               </span>
             </span>
           </h1>
-             <p data-hero-field="subheadline" style={{ fontFamily: "var(--font-sans)" }} className="hero-support mx-auto mt-5 max-w-[32ch] font-sans font-normal text-[14px] leading-[1.5] sm:max-w-[48ch] sm:text-[16px]">{HERO_COPY.subheadline}</p>
+          {/* Dec 1 Premium contract: retain the accessible service descriptor without a third visual line. */}
+          <p data-hero-field="subheadline" className="sr-only">{HERO_COPY.subheadline}</p>
         </div>
       </div>
 
