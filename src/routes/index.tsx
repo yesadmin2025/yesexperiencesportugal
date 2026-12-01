@@ -574,7 +574,7 @@ function HomePage() {
           repeated labels. */}
         <section
           id="signatures"
-          className="he-section-rule section-enter py-12 md:py-16 bg-[color:var(--ivory)] border-b border-[color:var(--border)] scroll-mt-24 md:scroll-mt-28"
+          className="he-section-rule section-enter section-y-major bg-[color:var(--ivory)] border-b border-[color:var(--border)] scroll-mt-24 md:scroll-mt-28"
           aria-labelledby="signatures-title"
         >
           <div className="container-x">
@@ -768,7 +768,7 @@ function HomePage() {
           the ready-to-reserve Signature collection. */}
         <section
           id="builder"
-          className="he-section-rule section-enter pt-10 pb-12 md:pt-14 md:pb-16 bg-[color:var(--sand)] border-b border-[color:var(--border)] scroll-mt-24 md:scroll-mt-28"
+          className="he-section-rule section-enter section-y-major bg-[color:var(--sand)] border-b border-[color:var(--border)] scroll-mt-24 md:scroll-mt-28"
           aria-labelledby="studio-title"
         >
           <div className="container-x">
@@ -777,33 +777,28 @@ function HomePage() {
               block, not the wider builder eyebrow. scroll-mt matches
               the same offset used elsewhere on the page. */}
             <div id="studio" aria-hidden="true" className="scroll-mt-24 md:scroll-mt-28" />
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-[var(--editorial-copy-gap)] lg:gap-14 items-center max-w-6xl mx-auto w-full min-w-0">
-              {/* On mobile: text rail (with the headline) renders FIRST so
-                the user reads "Create it live." before seeing the
-                device. On desktop the rail returns to the left so the
-                reading flow stays natural. */}
-              {/* Staged reading order: eyebrow → headline → copy → 01/02/03
-                  steps → CTA. `he-stagger` sequences the direct children with
-                  the homepage cadence; reduced motion shows everything at once. */}
-              <div className="editorial-chapter-rail lg:col-span-5 lg:order-1 order-1">
-                <EditorialChapterIntro
-                  id="studio-title"
-                  label="Experience Studio"
-                  headline="Your imagination."
-                  emphasis="Your Portugal."
-                  rail
-                >
-                  Design your own private day. Choose the experiences you love, see your real route, driving times and live pricing, and reserve instantly. Local support on WhatsApp.
-                </EditorialChapterIntro>
-                <CtaPair justify="center" className="home-chapter-actions reveal editorial-intro-action">
+            <div className="studio-chapter-grid max-w-6xl mx-auto w-full min-w-0">
+              <EditorialChapterIntro
+                id="studio-title"
+                label="Experience Studio"
+                headline="Your imagination."
+                emphasis="Your Portugal."
+                className="studio-chapter-intro"
+                rail
+              >
+                Design your own private day. Choose the experiences you love, see your real route, driving times and live pricing, and reserve instantly. Local support on WhatsApp.
+              </EditorialChapterIntro>
+              <div className="studio-chapter-preview min-w-0">
+                <div className="reveal">
+                  <StudioLivePreview />
+                </div>
+              </div>
+              <div className="studio-chapter-action min-w-0">
+                <CtaPair justify="center" className="home-chapter-actions reveal">
                   <CtaButton to="/studio" variant="primary">
                     {CTA_LABELS.studio}
                   </CtaButton>
                 </CtaPair>
-              </div>
-
-              <div className="reveal lg:col-span-7 lg:order-2 order-2">
-                <StudioLivePreview />
               </div>
             </div>
           </div>
@@ -820,7 +815,7 @@ function HomePage() {
           The compact verified rating is linked from the trust strip. */}
         <section
           id="reviews"
-          className="section-enter py-12 md:py-16 bg-[color:var(--ivory)] border-b border-[color:var(--border)] scroll-mt-24 md:scroll-mt-28"
+          className="section-enter section-y-major bg-[color:var(--ivory)] border-b border-[color:var(--border)] scroll-mt-24 md:scroll-mt-28"
         >
           <div className="container-x">
             <div className="home-editorial-intro mx-auto mb-8 max-w-3xl text-center">
@@ -837,7 +832,7 @@ function HomePage() {
           locked CTA vocabulary. */}
         <section
           id="special-occasions"
-          className="he-section-rule section-enter py-12 md:py-16 bg-[color:var(--ivory)] border-b border-[color:var(--border)] scroll-mt-24 md:scroll-mt-28"
+          className="he-section-rule section-enter section-y-major bg-[color:var(--ivory)] border-b border-[color:var(--border)] scroll-mt-24 md:scroll-mt-28"
           aria-labelledby="special-occasions-title"
         >
           <div className="container-x">
@@ -882,7 +877,7 @@ function HomePage() {
           </div>
         </section>
 
-        <section id="why-yes" aria-labelledby="why-yes-title" className="section-enter py-12 md:py-16 bg-[color:var(--sand)] border-b border-[color:var(--border)] scroll-mt-24">
+        <section id="why-yes" aria-labelledby="why-yes-title" className="section-enter section-y-major bg-[color:var(--sand)] border-b border-[color:var(--border)] scroll-mt-24">
           <div className="container-x max-w-5xl">
             <div className="home-editorial-intro mx-auto max-w-2xl text-center mb-8">
               <SectionTitle id="why-yes-title">Why choose <SectionTitle.Em>YES Experiences Portugal?</SectionTitle.Em></SectionTitle>
@@ -948,7 +943,7 @@ function HomePage() {
           `signatureTours` + `LOCAL_STORIES_ARTICLES` — nothing invented. */}
         <section
           id="plan-map"
-          className="he-section-rule section-enter section-y bg-[color:var(--sand)] scroll-mt-24 md:scroll-mt-28"
+          className="he-section-rule section-enter section-y-major bg-[color:var(--sand)] scroll-mt-24 md:scroll-mt-28"
           aria-labelledby="plan-map-title"
         >
           <div className="container-x">
@@ -980,7 +975,7 @@ function HomePage() {
 
         <section
           id="journal"
-          className="section-enter section-y bg-[color:var(--ivory)] scroll-mt-24 md:scroll-mt-28"
+          className="section-enter section-y-major bg-[color:var(--ivory)] scroll-mt-24 md:scroll-mt-28"
           aria-labelledby="journal-title"
         >
           <div className="container-x">

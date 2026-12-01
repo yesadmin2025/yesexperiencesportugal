@@ -166,10 +166,25 @@ function resolveApprovedToSource(): {
  * they apply padding-top AND padding-bottom together — that satisfies
  * any pb-N floor at the same scale.
  */
+// Resolve the real mobile CSS tokens instead of assuming historical utility sizes.
+const editorialCss = readFileSync(resolve(process.cwd(), "src/styles.css"), "utf8");
+function mobileSpacingScale(name: string, seen = new Set<string>()): number {
+  if (seen.has(name)) throw new Error("Circular spacing token: " + name);
+  seen.add(name);
+  const match = editorialCss.match(new RegExp(name + ":\\s*([^;]+);"));
+  if (!match) throw new Error("Missing CSS spacing token: " + name);
+  const value = match[1].trim();
+  const alias = value.match(/^var\((--[\w-]+)\)$/);
+  if (alias) return mobileSpacingScale(alias[1], seen);
+  const length = value.match(/^(\d+(?:\.\d+)?)(px|rem)$/);
+  if (!length) throw new Error("Invalid spacing token " + name + ": " + value);
+  return Number(length[1]) * (length[2] === "rem" ? 4 : 0.25);
+}
 const SECTION_Y_EQUIVALENTS: Record<string, number> = {
-  "section-y": 20,
-  "section-y-lg": 24,
-  "section-y-sm": 14,
+  "section-y": mobileSpacingScale("--section-y"),
+  "section-y-lg": mobileSpacingScale("--section-y-lg"),
+  "section-y-sm": mobileSpacingScale("--section-y-sm"),
+  "section-y-major": mobileSpacingScale("--section-y-major"),
 };
 
 function parseMobileSpacing(className: string, kind: "py" | "pb"): number | null {

@@ -148,8 +148,38 @@ for (const path of routes) {
           await expect(page.locator("#why-yes h3").first()).toHaveCSS("font-size", "15px");
           await expect(page.locator("#signatures .home-major-intro > p")).toHaveCSS("font-size", "16px");
           await expect(page.locator("#builder .home-editorial-intro > p")).toHaveCSS("font-size", "16px");
+          const studioIntro = await page.locator("#builder .studio-chapter-intro").boundingBox();
+          const studioPreview = await page.locator("#builder .studio-chapter-preview").boundingBox();
+          const studioAction = await page.locator("#builder .studio-chapter-action").boundingBox();
+          expect(studioIntro && studioPreview && studioAction).toBeTruthy();
+          expect(studioPreview!.y - (studioIntro!.y + studioIntro!.height), "Studio intro to proof").toBeCloseTo(32, 0);
+          expect(studioAction!.y - (studioPreview!.y + studioPreview!.height), "Studio proof to action").toBeCloseTo(32, 0);
+          // Grid slots own static geometry; reveal is applied only inside each slot.
+          // Verify the visible, settled content still follows the exact same rhythm.
+          const previewContent = page.locator("#builder .studio-chapter-preview > .reveal");
+          const actionContent = page.locator("#builder .studio-chapter-action > .reveal");
+          await previewContent.scrollIntoViewIfNeeded();
+          await expect(previewContent).toHaveCSS("opacity", "1");
+          await actionContent.scrollIntoViewIfNeeded();
+          await expect(actionContent).toHaveCSS("opacity", "1");
+          await expect.poll(async () => {
+            const intro = await page.locator("#builder .studio-chapter-intro").boundingBox();
+            const proof = await previewContent.boundingBox();
+            const action = await actionContent.boundingBox();
+            if (!intro || !proof || !action) return Infinity;
+            return Math.max(Math.abs(proof.y - intro.y - intro.height - 32),
+              Math.abs(action.y - proof.y - proof.height - 32));
+          }, { message: "Painted Studio chapter retains both 32px gaps after reveal" }).toBeLessThan(0.5);
           await expect(page.locator("#multi-day .home-major-intro > p")).toHaveCSS("font-size", "16px");
           await expect(page.locator("#multi-day .home-pillars li")).toHaveCount(3);
+        }
+      }
+      if (path === "/pt") {
+        const chapters = page.locator("section.section-y-major");
+        expect(await chapters.count()).toBe(5);
+        for (const chapter of await chapters.all()) {
+          await expect(chapter).toHaveCSS("padding-top", width < 768 ? "64px" : "96px");
+          await expect(chapter).toHaveCSS("padding-bottom", width < 768 ? "64px" : "96px");
         }
       }
       if (path === "/experiences" && width < 768) {
