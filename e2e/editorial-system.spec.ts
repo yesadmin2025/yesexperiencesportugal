@@ -183,6 +183,31 @@ test.describe("active-motion production composition", () => {
       });
       await page.waitForTimeout(1100);
       if (path === "/") {
+        // Check the effective shared reveal rule, not just a declared token.
+        // This catches a later homepage selector silently replacing the
+        // approved 18px / 580ms mobile cadence.
+        await expect(page.locator("html")).toHaveClass(/\breveal-ready\b/);
+        const revealReadings = await page.evaluate(() => {
+          const root = getComputedStyle(document.documentElement);
+          const controls = Array.from(document.querySelectorAll("#builder .reveal, #builder .reveal-stagger"));
+          return {
+            distance: root.getPropertyValue("--editorial-reveal-distance").trim(),
+            duration: root.getPropertyValue("--editorial-reveal-duration").trim(),
+            controls: controls.map(el => {
+              const css = getComputedStyle(el);
+              const properties = css.transitionProperty.split(",").map(value => value.trim());
+              const durations = css.transitionDuration.split(",").map(value => value.trim());
+              const index = properties.indexOf("transform");
+              return { property: css.transitionProperty, transformDuration: index >= 0 ? durations[index % durations.length] : null };
+            }),
+          };
+        });
+        expect(revealReadings.distance).toBe("18px");
+        expect(revealReadings.duration).toBe("580ms");
+        expect(revealReadings.controls.length).toBeGreaterThan(0);
+        for (const reading of revealReadings.controls) {
+          expect(reading.transformDuration, reading.property).toBe("0.58s");
+        }
         const studio = page.locator('#builder a.premium-cta--primary[href="/studio"]').first();
         const designer = page.locator('#multi-day a.premium-cta--primary[href="/portugal-travel-designer"]').first();
         for (const action of [studio, designer]) {
