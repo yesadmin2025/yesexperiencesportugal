@@ -12,7 +12,7 @@ const routes = [
 
 test.use({ reducedMotion: "reduce" });
 for (const path of routes) {
-  for (const width of ["/", "/experiences", "/portugal-travel-designer", "/proposal-in-portugal", "/corporate", "/tours/arrabida-wine-allinclusive", "/tours/arrabida-wine-allinclusive/tailor", "/pt/experiences", "/pt/corporate"].includes(path) ? [320, 393, 430, 1440] : [393, 1440]) {
+  for (const width of ["/", "/experiences", "/portugal-travel-designer", "/proposal-in-portugal", "/corporate", "/tours/arrabida-wine-allinclusive", "/tours/arrabida-wine-allinclusive/tailor", "/pt/experiences", "/pt/corporate"].includes(path) ? [320, 393, 430, 834, 1440] : [393, 1440]) {
     test(path + " editorial geometry at " + width, async ({ page }, testInfo) => {
       await page.setViewportSize({ width, height: 900 });
       const response = await page.goto(path, { waitUntil: "domcontentloaded" });
@@ -144,3 +144,94 @@ for (const path of routes) {
     });
   }
 }
+
+
+// Active motion is a separate acceptance pass. Do not replace the reduced
+// motion suite: customers use both modes, and the static geometry tests
+// deliberately exercise reduced motion.
+test.describe("active-motion production composition", () => {
+  test.use({ reducedMotion: "no-preference" });
+  const signatures = [
+    "arrabida-wine-allinclusive", "wild-beaches-picnic", "arrabida-boat",
+    "tiles-workshop", "azeitao-cheese", "sintra-cascais", "troia-comporta",
+    "evora-alentejo", "tomar-coimbra", "fatima-nazare-obidos",
+    "roman-heritage-alentejo", "southwest-vicentine-coast",
+  ];
+  const visualRoutes = Array.from(new Set([
+    ...routes,
+    ...signatures.map(id => "/tours/" + id),
+  ]));
+  for (const path of visualRoutes) {
+    test(path + " mobile live-motion review", async ({ page }, testInfo) => {
+      test.setTimeout(60_000);
+      await page.setViewportSize({ width: 393, height: 852 });
+      const response = await page.goto(path, { waitUntil: "domcontentloaded" });
+      expect(response?.status()).toBe(200);
+      await expect(page.locator("h1").first()).toBeVisible({ timeout: 20_000 });
+      await page.evaluate(() => document.fonts.ready);
+      const consent = page.locator(".cookie-consent-card button").filter({ hasText: /essential only|só essenciais|apenas essenciais/i }).first();
+      if (await consent.isVisible()) await consent.click();
+      // Scroll through actual chapters with normal reveal motion enabled.
+      // No forced opacity, disabled animations or modified reveal classes.
+      await page.evaluate(async () => {
+        document.documentElement.style.scrollBehavior = "auto";
+        const step = Math.max(320, Math.round(innerHeight * 0.72));
+        for (let y = 0; y < document.documentElement.scrollHeight && y < 26000; y += step) {
+          window.scrollTo(0, y);
+          await new Promise(resolve => setTimeout(resolve, 90));
+        }
+      });
+      await page.waitForTimeout(1100);
+      if (path === "/") {
+        const studio = page.locator('#builder a.premium-cta--primary[href="/studio"]').first();
+        const designer = page.locator('#multi-day a.premium-cta--primary[href="/portugal-travel-designer"]').first();
+        for (const action of [studio, designer]) {
+          await expect(action).toBeVisible();
+          await expect(action).toHaveCSS("font-size", "12px");
+          await expect(action).toHaveCSS("min-height", "48px");
+          await action.scrollIntoViewIfNeeded();
+          await page.waitForTimeout(750);
+        }
+        const a = await studio.boundingBox(), b = await designer.boundingBox();
+        expect(a && b, "both primary chapter actions have geometry").toBeTruthy();
+        expect(Math.abs(a!.width - b!.width), "peer chapter action width").toBeLessThanOrEqual(2);
+        expect(a!.height).toBeGreaterThanOrEqual(47);
+        expect(b!.height).toBeGreaterThanOrEqual(47);
+        const faq = page.locator("#faq .homepage-faq-trigger:visible").last();
+        const finalTitle = page.locator("#home-final-cta h2").first();
+        const q = await faq.boundingBox(), h = await finalTitle.boundingBox();
+        expect(q && h, "FAQ and closing CTA have geometry").toBeTruthy();
+        expect(h!.y - (q!.y + q!.height), "visible FAQ-to-CTA pause").toBeGreaterThanOrEqual(64);
+      }
+      const clipped = await page.evaluate(() => {
+        const root = document.querySelector("main[data-editorial-page]") ?? document.querySelector("main");
+        if (!root) return [];
+        const failures: string[] = [];
+        for (const el of Array.from(root.querySelectorAll("h1, h2.editorial-title-safe, .chapter-flow h2, .motion-split-line, .experience-card-title"))) {
+          if (el.closest(".hero-cinematic, form, #book, #reserve, [aria-hidden=true], [role=dialog]")) continue;
+          const box = el.getBoundingClientRect();
+          if (!box.width || !box.height || getComputedStyle(el).visibility === "hidden") continue;
+          let scrolling = false;
+          for (let p = el.parentElement; p && p !== root; p = p.parentElement) {
+            if (["auto", "scroll"].includes(getComputedStyle(p).overflowX)) { scrolling = true; break; }
+          }
+          if (scrolling) continue;
+          const range = document.createRange();
+          range.selectNodeContents(el);
+          const ink = range.getBoundingClientRect();
+          if (ink.width && (ink.left < -1 || ink.right > document.documentElement.clientWidth + 1)) {
+            failures.push(el.textContent?.trim() ?? "");
+          }
+        }
+        return failures;
+      });
+      expect(clipped, path + " active-motion horizontal text bounds").toEqual([]);
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await page.waitForTimeout(1100);
+      await testInfo.attach("active-motion-" + path.replace(/[^a-z0-9]+/gi, "-") + "-393", {
+        body: await page.screenshot({ fullPage: true, animations: "allow" }),
+        contentType: "image/png",
+      });
+    });
+  }
+});
