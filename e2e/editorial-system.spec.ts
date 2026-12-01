@@ -148,8 +148,22 @@ for (const path of routes) {
           await expect(page.locator("#why-yes h3").first()).toHaveCSS("font-size", "15px");
           await expect(page.locator("#signatures .home-major-intro > p")).toHaveCSS("font-size", "16px");
           await expect(page.locator("#builder .home-editorial-intro > p")).toHaveCSS("font-size", "16px");
+          const studioIntro = await page.locator("#builder .studio-chapter-intro").boundingBox();
+          const studioPreview = await page.locator("#builder .studio-chapter-preview").boundingBox();
+          const studioAction = await page.locator("#builder .studio-chapter-action").boundingBox();
+          expect(studioIntro && studioPreview && studioAction).toBeTruthy();
+          expect(studioPreview!.y - (studioIntro!.y + studioIntro!.height), "Studio intro to proof").toBeCloseTo(32, 0);
+          expect(studioAction!.y - (studioPreview!.y + studioPreview!.height), "Studio proof to action").toBeCloseTo(32, 0);
           await expect(page.locator("#multi-day .home-major-intro > p")).toHaveCSS("font-size", "16px");
           await expect(page.locator("#multi-day .home-pillars li")).toHaveCount(3);
+        }
+      }
+      if (path === "/pt") {
+        const chapters = page.locator("section.section-y-major");
+        expect(await chapters.count()).toBe(5);
+        for (const chapter of await chapters.all()) {
+          await expect(chapter).toHaveCSS("padding-top", width < 768 ? "64px" : "96px");
+          await expect(chapter).toHaveCSS("padding-bottom", width < 768 ? "64px" : "96px");
         }
       }
       if (path === "/experiences" && width < 768) {

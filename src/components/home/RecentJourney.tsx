@@ -549,7 +549,7 @@ export function RecentJourney() {
   return (
     <section
       id="multi-day"
-      className="he-section-rule section-enter py-12 md:py-16 bg-[color:var(--ivory)] border-b border-[color:var(--border)] scroll-mt-24 md:scroll-mt-28"
+      className="he-section-rule section-enter section-y-major bg-[color:var(--ivory)] border-b border-[color:var(--border)] scroll-mt-24 md:scroll-mt-28"
       aria-labelledby="bespoke-designer-title"
     >
       <div className="container-x">

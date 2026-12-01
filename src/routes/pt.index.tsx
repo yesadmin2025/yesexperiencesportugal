@@ -88,11 +88,11 @@ function PtHomePage() {
       <section className="page-hero public-page-header text-center reveal">
         <div className="container-x max-w-3xl">
           <Eyebrow flank>Bem-vindo</Eyebrow>
-          <SectionTitle as="h1" size="anchor" spacing="loose">
+          <SectionTitle as="h1" size="anchor" spacing="normal">
             Portugal privado,{" "}
             <SectionTitle.Em>mostrado como um local mostra a um amigo.</SectionTitle.Em>
           </SectionTitle>
-          <p className="page-header-support mt-7 mx-auto max-w-xl text-[15px] md:text-[17px] leading-relaxed text-[color:var(--charcoal-soft)]">
+          <p className="page-header-support mt-[var(--editorial-title-copy-gap)] mx-auto max-w-xl text-[length:var(--editorial-body-size)] leading-[1.65] text-[color:var(--charcoal-soft)]">
             A YES Experiences Portugal cria experiências privadas à sua medida: dias Signature,
             um dia desenhado no Experience Studio, viagens completas com Travel Designer,
             pedidos de casamento, celebrações e experiências para empresas e grupos.
@@ -120,8 +120,8 @@ function PtHomePage() {
       </section>
 
       {/* Positioning — three paths */}
-      <section className="bg-[color:var(--sand)]/40 py-16 md:py-24">
-        <div className="mx-auto max-w-5xl px-6 grid gap-10 md:grid-cols-3">
+      <section className="bg-[color:var(--sand)]/40 section-y-major">
+        <div className="container-x max-w-5xl grid gap-[var(--editorial-copy-gap)] md:grid-cols-3">
           {[
             {
               eyebrow: "Signature",
@@ -148,15 +148,15 @@ function PtHomePage() {
           ].map((card) => (
             <article key={card.title} className="flex flex-col">
               <Eyebrow>{card.eyebrow}</Eyebrow>
-              <h2 className="mt-3 font-[family-name:var(--font-editorial)] font-medium text-2xl leading-tight text-[color:var(--charcoal)]">
+              <h2 className="mt-[var(--editorial-label-gap)] font-[family-name:var(--font-editorial)] font-medium text-[length:var(--editorial-card-heading-size)] leading-[var(--editorial-card-heading-leading)] text-[color:var(--charcoal)]">
                 {card.title}
               </h2>
-              <p className="mt-3 text-[14.5px] leading-relaxed text-[color:var(--charcoal-soft)] flex-1">
+              <p className="mt-[var(--editorial-title-copy-gap)] text-[length:var(--editorial-body-size)] leading-[1.65] text-[color:var(--charcoal-soft)] flex-1">
                 {card.body}
               </p>
               <Link
                 to={card.href}
-                className="mt-5 self-start text-[11px] uppercase tracking-[0.22em] text-[color:var(--teal)] hover:text-[color:var(--charcoal)] transition-colors"
+                className="mt-[var(--editorial-copy-gap)] self-start min-h-11 inline-flex items-center text-[length:var(--editorial-action-size)] uppercase tracking-[var(--editorial-action-tracking)] text-[color:var(--teal)] hover:text-[color:var(--charcoal)] transition-colors"
               >
                 {card.cta} →
               </Link>
@@ -174,13 +174,13 @@ function PtHomePage() {
       </section>
 
       {/* Featured Signature experiences */}
-      <section className="mx-auto max-w-6xl px-6 py-20 md:py-28">
-        <div className="max-w-2xl">
+      <section className="container-x max-w-6xl section-y-major">
+        <div className="max-w-2xl mx-auto text-center md:text-left md:mx-0">
           <Eyebrow>Coleção Signature</Eyebrow>
-          <SectionTitle spacing="loose">
+          <SectionTitle spacing="normal">
             Desenhadas por nós. <SectionTitle.Em>Personalizadas por si.</SectionTitle.Em>
           </SectionTitle>
-          <p className="mt-4 text-[15px] leading-relaxed text-[color:var(--charcoal-soft)]">
+          <p className="mt-[var(--editorial-title-copy-gap)] text-[length:var(--editorial-body-size)] leading-[1.65] text-[color:var(--charcoal-soft)]">
             Descubra experiências privadas desenhadas pela nossa equipa local, em torno dos lugares, pessoas e tradições que melhor conhecemos. Escolha o itinerário original ou personalize alguns detalhes ao seu gosto. As páginas detalhadas estão, para já, em inglês.
           </p>
         </div>
@@ -241,10 +241,10 @@ function PtHomePage() {
       </section>
 
       {/* What to expect */}
-      <section className="bg-[color:var(--ivory)] py-20 md:py-24">
-        <div className="mx-auto max-w-3xl px-6">
+      <section className="bg-[color:var(--ivory)] section-y-major">
+        <div className="container-x max-w-3xl">
           <Eyebrow>O que esperar</Eyebrow>
-          <SectionTitle spacing="loose">
+          <SectionTitle spacing="normal">
             Experiências privadas, sempre. <SectionTitle.Em>Guias locais, sempre.</SectionTitle.Em>
           </SectionTitle>
           <ul className="mt-8 space-y-5 text-[15px] leading-relaxed text-[color:var(--charcoal-soft)]">
@@ -272,32 +272,32 @@ function PtHomePage() {
       </section>
 
       {/* Corporate strip */}
-      <section className="mx-auto max-w-5xl px-6 py-20 md:py-24 grid gap-10 md:grid-cols-2 md:items-center">
+      <section className="container-x max-w-5xl section-y-major grid gap-[var(--editorial-copy-gap)] md:grid-cols-2 md:items-center">
         <div>
           <Eyebrow>Grupos & Empresas</Eyebrow>
-          <SectionTitle spacing="loose">
+          <SectionTitle spacing="normal">
             Retiros e team building, <SectionTitle.Em>desenhados por locais.</SectionTitle.Em>
           </SectionTitle>
-          <p className="mt-4 text-[15px] leading-relaxed text-[color:var(--charcoal-soft)]">
+          <p className="mt-[var(--editorial-title-copy-gap)] text-[length:var(--editorial-body-size)] leading-[1.65] text-[color:var(--charcoal-soft)]">
             Dias corporativos privados, off-sites executivos e hosting de clientes por Portugal —
             transporte, guias e locais coordenados de ponta a ponta, com fatura em nome da empresa.
           </p>
-          <div className="mt-6">
+          <div className="mt-[var(--editorial-copy-gap)]">
             <CtaButton to="/pt/corporate" variant="ghost">
               Ver experiências corporativas
             </CtaButton>
           </div>
         </div>
-        <div className="border-l border-[color:var(--gold-soft)]/40 pl-8">
+        <div className="md:border-l md:border-[color:var(--gold-soft)]/40 md:pl-8">
           <Eyebrow>Avaliações reais</Eyebrow>
-          <SectionTitle spacing="loose">
+          <SectionTitle spacing="normal">
             O que os clientes <SectionTitle.Em>realmente dizem.</SectionTitle.Em>
           </SectionTitle>
-          <p className="mt-4 text-[15px] leading-relaxed text-[color:var(--charcoal-soft)]">
+          <p className="mt-[var(--editorial-title-copy-gap)] text-[length:var(--editorial-body-size)] leading-[1.65] text-[color:var(--charcoal-soft)]">
             Centenas de avaliações verificadas no Viator, Tripadvisor, GetYourGuide e submissões
             diretas de clientes.
           </p>
-          <div className="mt-6">
+          <div className="mt-[var(--editorial-copy-gap)]">
             <CtaButton to="/pt/reviews" variant="ghost">
               Ler as avaliações
             </CtaButton>
@@ -306,13 +306,13 @@ function PtHomePage() {
       </section>
 
       {/* Final CTA */}
-      <section className="bg-[color:var(--sand)]/60 py-20 md:py-24">
-        <div className="mx-auto max-w-2xl px-6 text-center">
+      <section className="bg-[color:var(--sand)]/60 section-y-major">
+        <div className="container-x max-w-2xl text-center">
           <Eyebrow flank>Comece por aqui</Eyebrow>
-          <SectionTitle spacing="loose">
+          <SectionTitle spacing="normal">
             Vamos desenhar <SectionTitle.Em>o seu Portugal.</SectionTitle.Em>
           </SectionTitle>
-          <p className="mt-5 text-[15px] leading-relaxed text-[color:var(--charcoal-soft)]">
+          <p className="mt-[var(--editorial-title-copy-gap)] text-[length:var(--editorial-body-size)] leading-[1.65] text-[color:var(--charcoal-soft)]">
             Diga-nos as datas, o grupo e o que gostaria de sentir. Respondemos com uma proposta
             editorial em 24 horas.
           </p>
