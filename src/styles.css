@@ -208,15 +208,23 @@
   --editorial-title-copy-gap: var(--editorial-label-gap);
   --editorial-copy-gap: var(--space-6);
   --editorial-chapter-space: var(--section-gap-mobile);
-  --editorial-inner-chapter-space: var(--space-8);
   --editorial-intro-after: 40px;
-  --editorial-home-chapter-space: var(--space-7);
-  --editorial-home-signature-start: var(--space-6);
+  --editorial-reassurance-space: var(--space-7);
+  --editorial-gutter: 20px;
+  --editorial-grid-gap: 20px;
+  --editorial-card-padding: 20px;
+  --editorial-card-gap: var(--space-3);
+  --editorial-card-heading-size: 1.5rem;
+  --editorial-product-heading-size: 1.375rem;
+  --editorial-card-heading-leading: 1.2;
+  --editorial-body-large-size: 1.125rem;
+  --editorial-secondary-size: .875rem;
+  --editorial-meta-size: .8125rem;
   --editorial-home-seasonal-space: 20px;
   --editorial-heading-size: 1.875rem;
   --editorial-heading-leading: 1.18;
-  --editorial-anchor-size: 2rem;
-  --editorial-anchor-leading: 1.14;
+  --editorial-anchor-size: 2.5rem;
+  --editorial-anchor-leading: 1.15;
   --editorial-compact-size: 1.5rem;
   --editorial-compact-leading: 1.2;
   --editorial-body-size: 1rem;
@@ -279,11 +287,11 @@
   --ring: var(--teal);
 
   /* Shared vertical rhythm — used by .section-y / -lg / -sm / -app */
-  --section-y: 4rem;
+  --section-y: var(--editorial-chapter-space);
   --section-y-lg: 5rem;
-  --section-y-sm: 3rem;
+  --section-y-sm: var(--editorial-reassurance-space);
   --section-y-app: 1.5rem; /* compact rhythm for interactive workspaces */
-  --section-y-major: 4.75rem; /* major editorial chapter: 76px mobile */
+  --section-y-major: var(--editorial-chapter-space);
 
   /* ─────────────────────────────────────────────────────────────
      CTA LABEL GLOW API
@@ -387,24 +395,29 @@
 @media (min-width: 768px) {
   :root {
     --editorial-chapter-space: var(--section-gap-desktop);
-    --editorial-inner-chapter-space: var(--editorial-chapter-space);
-    --editorial-intro-after: var(--editorial-copy-gap);
-    --editorial-home-chapter-space: 80px;
+    --editorial-intro-after: var(--space-7);
+    --editorial-reassurance-space: var(--section-gap-mobile);
+    --editorial-gutter: 32px;
+    --editorial-grid-gap: var(--space-6);
+    --editorial-card-padding: var(--space-5);
+    --editorial-card-gap: var(--space-4);
+    --editorial-card-heading-size: 1.625rem;
+    --editorial-product-heading-size: var(--editorial-card-heading-size);
+    --editorial-body-large-size: 1.1875rem;
+    --editorial-secondary-size: .9375rem;
+    --editorial-meta-size: .875rem;
     --editorial-home-seasonal-space: 28px;
     --editorial-reveal-distance: 22px;
     --editorial-reveal-duration: 620ms;
     --editorial-heading-size: 2.5rem;
-    --editorial-heading-leading: 1.12;
+    --editorial-heading-leading: 1.15;
     --editorial-anchor-size: 3.75rem;
-    --editorial-anchor-leading: 1.08;
+    --editorial-anchor-leading: 1.15;
     --editorial-compact-size: 1.875rem;
-    --editorial-compact-leading: 1.12;
+    --editorial-compact-leading: 1.2;
     --editorial-body-size: 1.0625rem;
-    --section-y: 6rem;
     --section-y-lg: 7rem;
-    --section-y-sm: 4rem;
     --section-y-app: 3rem;
-    --section-y-major: 6.875rem; /* major editorial chapter: 110px desktop */
   }
 }
 
@@ -547,18 +560,27 @@
      Tablet/desktop reintroduce a centered max width. */
   .container-x {
     @apply w-full max-w-full mx-auto;
-    padding-inline: 20px;
+    padding-inline: var(--container-gutter, 20px);
   }
   @media (min-width: 640px) {
     .container-x {
-      padding-inline: 24px;
+      padding-inline: var(--container-gutter, 24px);
     }
   }
   @media (min-width: 1024px) {
     .container-x {
-      padding-inline: 32px;
+      padding-inline: var(--container-gutter, 32px);
       max-width: 1240px;
     }
+  }
+  main[data-editorial-page] {
+    --container-gutter: var(--editorial-gutter);
+  }
+  main[data-editorial-page] :is(.hero-cinematic, form, #book, #reserve) {
+    --container-gutter: initial;
+  }
+  @media (min-width: 1024px) {
+    :root { --editorial-gutter: var(--space-7); }
   }
   /* Prevent word-by-word breaks on narrow mobile columns. */
   .container-x h1,
@@ -948,99 +970,52 @@
       line-height: 1.06;
     }
   }
-  .t-h1 {
-    font-family: var(--font-display);
-    font-weight: 500;
-    font-size: 2rem;
-    line-height: 1.1;
-    letter-spacing: 0;
+  .t-h1, .t-h2, .t-h3 {
+    font-family: var(--font-editorial);
+    font-weight: var(--editorial-heading-weight);
+    letter-spacing: normal;
+    text-wrap: balance;
   }
-  @media (min-width: 768px) {
-    .t-h1 {
-      font-size: 3.75rem;
-      line-height: 1.08;
-    }
+  .t-h1 {
+    font-size: var(--editorial-anchor-size);
+    line-height: var(--editorial-anchor-leading);
   }
   .t-h2 {
-    font-family: var(--font-display);
-    font-weight: 500;
-    font-size: 1.78rem;
-    line-height: 1.18;
-    letter-spacing: 0;
-  }
-  @media (min-width: 768px) {
-    .t-h2 {
-      font-size: 2.25rem;
-      line-height: 1.1;
-    }
+    font-size: var(--editorial-heading-size);
+    line-height: var(--editorial-heading-leading);
   }
   .t-h3 {
-    font-family: var(--font-display);
-    font-weight: 500;
-    font-size: 1.5rem;
-    line-height: 1.22;
-    letter-spacing: 0;
-  }
-  @media (min-width: 768px) {
-    .t-h3 {
-      font-size: 1.625rem;
-      line-height: 1.18;
-    }
+    font-size: var(--editorial-card-heading-size);
+    line-height: var(--editorial-card-heading-leading);
   }
   .t-eyebrow {
     font-family: var(--font-sans);
-    font-size: 11px;
+    font-size: var(--editorial-label-size);
     line-height: 1;
-    letter-spacing: 0.28em;
+    letter-spacing: var(--editorial-label-tracking);
     text-transform: uppercase;
     color: var(--charcoal-soft);
   }
-  .t-lead {
+  .t-lead, .t-body, .t-body-lg {
     font-family: var(--font-sans);
-    font-size: 16px;
+    font-size: var(--editorial-body-size);
     line-height: 1.7;
     font-weight: 400;
     color: var(--charcoal);
   }
   .t-body-lg {
-    font-family: var(--font-sans);
-    font-size: 17px;
-    line-height: 1.7;
-    font-weight: 400;
-    letter-spacing: 0;
-    color: var(--charcoal);
-  }
-  @media (min-width: 768px) {
-    .t-body-lg {
-      font-size: 18px;
-    }
-  }
-  @media (min-width: 768px) {
-    .t-lead {
-      font-size: 17px;
-    }
-  }
-  .t-body {
-    font-family: var(--font-sans);
-    font-size: 16px;
-    line-height: 1.7;
-    font-weight: 400;
-    color: var(--charcoal);
-  }
-  @media (min-width: 768px) {
-    .t-body {
-      font-size: 17px;
-    }
+    font-size: var(--editorial-body-large-size);
+    letter-spacing: normal;
   }
   .t-meta {
     font-family: var(--font-sans);
-    font-size: 14px;
+    font-size: var(--editorial-meta-size);
     line-height: 1.55;
     color: var(--charcoal-soft);
   }
   .t-small {
     font-family: var(--font-sans);
-    font-size: 13px;
+    font-size: var(--editorial-secondary-size);
     line-height: 1.55;
     font-weight: 400;
     letter-spacing: 0;
@@ -1048,10 +1023,10 @@
   }
   .t-button {
     font-family: var(--font-sans);
-    font-size: 12px;
+    font-size: var(--editorial-action-size);
     line-height: 1.25;
     font-weight: 600;
-    letter-spacing: 0.16em;
+    letter-spacing: var(--editorial-action-tracking);
     text-transform: uppercase;
   }
 
@@ -8682,7 +8657,6 @@ html.reveal-ready .about-story.is-visible .about-copy-sequence p:nth-child(4) { 
   box-sizing: border-box;
 }
 @media (max-width: 767.98px) {
-  .home-energy .container-x,
   .hero-cinematic .hero-cinematic-layout {
     padding-left: 20px;
     padding-right: 20px;
@@ -8742,18 +8716,7 @@ html.reveal-ready .about-story.is-visible .about-copy-sequence p:nth-child(4) { 
   padding-top: var(--section-y-major);
   padding-bottom: var(--section-y-major);
 }
-/* A clearer breath between the page hero and the first content chapter. */
-.public-page-header + section,
-.public-page-header + .section-y,
-.public-page-header + .section-y-major {
-  padding-top: calc(var(--section-y-major) + 0.5rem);
-}
-
-@media (width < 768px) {
-  .about-story.section-y-major.chapter-flow {
-    padding-block: var(--section-y);
-  }
-}
+/* The first chapter uses the same rhythm; no additive header offset. */
 
 /* 3. INTRO SEQUENCING — eyebrow → title → support → CTA, 90–130ms apart.
       Hidden states are gated behind html.reveal-ready so no-JS renders and
@@ -9140,7 +9103,7 @@ html[data-floating-quiet] [data-testid="floating-actions"] {
   --home-intro-after: var(--editorial-intro-after);
 }
 .home-energy > :is(#signatures, #builder, #multi-day, #reviews, #special-occasions, #why-yes, #plan-map, #journal) {
-  padding-block: var(--editorial-home-chapter-space);
+  padding-block: var(--editorial-chapter-space);
 }
 .home-energy :is(.home-major-intro, .home-editorial-intro) {
   margin-bottom: var(--home-intro-after);
@@ -9251,8 +9214,8 @@ main[data-editorial-page] .home-major-intro {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--space-4);
-  margin-top: var(--space-5);
+  gap: var(--space-5);
+  margin-top: var(--editorial-copy-gap);
   text-align: center;
 }
 .editorial-purchase-note {
@@ -9416,13 +9379,6 @@ h1, h2, h3, .editorial-title-safe, .font-serif, .font-display {
 /* Approved mobile editorial cadence. Keep desktop, cinematic hero and
    shared booking/workspace controls unchanged. */
 @media (max-width: 767px) {
-  /* Product-card titles are intentionally smaller than chapter headings. */
-  main[data-editorial-page] .experience-editorial-card .experience-card-title {
-    font-family: var(--font-editorial);
-    font-size: 20px;
-    line-height: 1.28;
-  }
-
   /* Functional CTA treatment on editorial pages; transactional areas,
      the hero and card-specific reservation controls retain their own sizing. */
   :is(main[data-editorial-page], .home-energy) .premium-cta--primary:not(:where(.hero-cinematic *, article *, form *, #book *, #reserve *, [role=dialog] *)) {
@@ -9442,33 +9398,29 @@ h1, h2, h3, .editorial-title-safe, .font-serif, .font-display {
 }
 
 
-/* Mobile composition: deliberate chapter boundaries, shared commercial
-   card rhythm, and natural wrapping. Desktop and the cinematic hero retain
-   their existing layout. Interactive Studio and checkout are not targeted. */
-@media (max-width: 767px) {
-  /* A perceptible chapter break, not a few pixels on an existing seam.
-     Keep the hero/trust-strip handoff compact; separate the commercial
-     chapters at their visible content boundaries. */
-  .home-energy > #signatures { padding-block-start: var(--editorial-home-signature-start); }
+/* Shared editorial product-card primitives. No competing mobile title
+   or padding declarations on the homepage and catalog. */
+.editorial-product-card-body {
+  padding: var(--editorial-card-padding);
+}
+.editorial-product-card-body > h3 {
+  font-family: var(--font-editorial);
+  font-size: var(--editorial-product-heading-size);
+  line-height: var(--editorial-card-heading-leading);
+  font-weight: var(--editorial-heading-weight);
+  letter-spacing: normal;
+}
+.editorial-product-card-copy {
+  font-family: var(--font-sans);
+  font-size: var(--editorial-secondary-size);
+  line-height: 1.65;
+}
+.editorial-product-grid { gap: var(--editorial-grid-gap); }
+.home-signature-content { gap: var(--editorial-card-gap); }
 
-  .home-energy .home-signature-content,
-  main[data-editorial-page] .experience-card-content {
-    padding: 16px;
-  }
-  .home-energy .home-signature-content {
-    gap: 12px;
-  }
-  .home-energy .home-signature-content > h3,
-  main[data-editorial-page] .experience-card-title {
-    font-size: 20px;
-    line-height: 1.28;
-    font-weight: 500;
-  }
-  .home-energy .home-signature-promise,
-  main[data-editorial-page] .experience-card-promise {
-    font-size: 14px;
-    line-height: 1.6;
-  }
+/* Responsive functional detail spacing; interactive Studio and checkout
+   are not targeted. */
+@media (max-width: 767px) {
   .home-energy .home-signature-highlights,
   main[data-editorial-page] .experience-card-highlights {
     font-size: 13px;
@@ -9486,13 +9438,6 @@ h1, h2, h3, .editorial-title-safe, .font-serif, .font-display {
   }
   main[data-editorial-page] .experience-card-action {
     padding-top: 16px;
-  }
-  .home-energy #journal h3,
-  .home-energy #multi-day .home-pillars h3 {
-    font-family: var(--font-editorial);
-    font-size: 20px;
-    line-height: 1.28;
-    font-weight: var(--editorial-heading-weight);
   }
   /* Only shared public-facing headers, never the Studio workspace. */
   main[data-editorial-page] .public-page-header .page-header-support {
@@ -9533,11 +9478,14 @@ h1, h2, h3, .editorial-title-safe, .font-serif, .font-display {
     width: 100%;
   }
 }
-.home-energy #multi-day .home-pillars h3 {
+.home-energy :is(#multi-day .home-pillars, #journal) h3 {
+  font-family: var(--font-editorial);
+  font-size: var(--editorial-card-heading-size);
+  line-height: var(--editorial-card-heading-leading);
   font-weight: var(--editorial-heading-weight);
 }
 .home-energy #multi-day .home-pillars p {
-  font-size: 1rem;
+  font-size: var(--editorial-body-size);
   line-height: 1.65;
 }
 .home-energy #special-occasions article .editorial-card-label {
@@ -9548,26 +9496,22 @@ h1, h2, h3, .editorial-title-safe, .font-serif, .font-display {
 .home-energy #special-occasions article h3 {
   font-family: var(--font-editorial);
   font-weight: var(--editorial-heading-weight);
-  font-size: 1.375rem;
-  line-height: 1.28;
+  font-size: var(--editorial-card-heading-size);
+  line-height: var(--editorial-card-heading-leading);
   letter-spacing: normal;
-}
-@media (min-width: 768px) {
-  .home-energy #multi-day .home-pillars h3 { font-size: 1.375rem; line-height: 1.28; }
-  .home-energy #special-occasions article h3 { font-size: 1.625rem; }
 }
 
 /* Editorial composition contract: separate peer chapters, then use one
    owner for each intro and action stack. The shared FAQ keeps its padding
    on other routes. The homepage wrapper owns the FAQ's outside spacing. */
 .home-energy > #faq {
-  padding-block: 40px;
+  padding-block: var(--editorial-reassurance-space);
 }
 .home-energy > #faq > #home-faq-content {
   padding-block: 0;
 }
 .home-energy > #home-final-cta {
-  padding-block: 40px 64px;
+  padding-block: var(--editorial-reassurance-space) var(--editorial-chapter-space);
 }
 .home-final-intro {
   display: flex;
@@ -9586,13 +9530,13 @@ h1, h2, h3, .editorial-title-safe, .font-serif, .font-display {
   line-height: var(--editorial-heading-leading);
 }
 .home-energy .home-final-intro > p {
-  margin-block: 16px 0;
+  margin-block: var(--editorial-title-copy-gap) 0;
   font-size: var(--editorial-body-size);
   line-height: 1.65;
 }
 .home-final-actions {
   width: 100%;
-  margin-top: 24px;
+  margin-top: var(--editorial-copy-gap);
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
@@ -9614,14 +9558,6 @@ h1, h2, h3, .editorial-title-safe, .font-serif, .font-display {
 }
 
 @media (max-width: 767px) {
-  .home-energy > #faq {
-    padding-block: 48px;
-  }
-  .home-energy > #home-final-cta {
-    padding-block: 48px 64px;
-  }
-  .home-energy .home-final-intro > p { margin-top: 20px; }
-  .home-energy .home-final-actions { margin-top: 32px; }
   .home-final-actions {
     max-width: 28rem;
     grid-template-columns: minmax(0, 1fr);
@@ -9679,11 +9615,7 @@ main[data-editorial-page] :is(.public-page-header, .chapter-flow, .experience-ed
   white-space: normal;
 }
 @media (max-width: 767px) {
-  /* Independent inner-page rhythm, not an override of homepage chapters. */
-  main[data-editorial-page] .chapter-flow.section-y-major:not(:where(.home-energy *, article *, form *, #book *, #reserve *)) {
-    padding-block: var(--editorial-inner-chapter-space);
-  }
   main[data-editorial-page] .chapter-flow:not(:where(.home-energy *, article *, form *, #book *, #reserve *)) > .container-x > :is(h2, .motion-split) + :is(p, div):not(:where(form *)) {
-    margin-top: 24px;
+    margin-top: var(--editorial-copy-gap);
   }
 }

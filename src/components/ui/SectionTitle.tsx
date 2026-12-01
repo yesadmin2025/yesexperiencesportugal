@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
  *
  * Variants follow the canonical ramp consolidated in the home page:
  *   • "default" — shared 30px mobile / 40px desktop (most sections)
- *   • "anchor"  — 32px mobile / 60px desktop (page anchors)
+ *   • "anchor"  — 40px mobile / 60px desktop (page anchors)
  *   • "compact" — 24px mobile / 30px desktop (dense / trust sections)
  *
  * Italic emphasis: pass JSX inside `children` and wrap the emphasised words
@@ -32,14 +32,14 @@ export type SectionTitleSize = keyof typeof sizeClasses;
 export interface SectionTitleProps extends React.HTMLAttributes<HTMLHeadingElement> {
   as?: "h1" | "h2" | "h3";
   size?: SectionTitleSize;
-  /** Margin-top spacing relative to the eyebrow. Defaults to mt-3. */
+  /** Margin-top for standalone titles. Public eyebrow stacks use the canonical 20px token. */
   spacing?: "tight" | "normal" | "loose";
   children: React.ReactNode;
 }
 
 const spacingClasses = {
   tight: "mt-4",
-  normal: "mt-5",
+  normal: "mt-[var(--editorial-label-gap)]",
   loose: "mt-6",
 } as const;
 

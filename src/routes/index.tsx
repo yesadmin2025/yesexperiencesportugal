@@ -602,7 +602,7 @@ function HomePage() {
                 scrollDebug.staticMobileCarousels
                   ? "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4"
                   : "flex sm:grid sm:grid-cols-2 lg:grid-cols-4 -mx-5 px-5 sm:mx-0 sm:px-0 overflow-x-auto sm:overflow-visible overscroll-x-contain sm:overscroll-auto [contain:layout_paint] sm:[contain:none] [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden snap-x snap-proximity sm:snap-none scroll-pl-5 sm:scroll-pl-0",
-                "he-stagger gap-5 md:gap-7 list-none p-0",
+                "he-stagger editorial-product-grid list-none p-0",
               ].join(" ")}
               aria-label="Signature experiences"
             >
@@ -679,8 +679,8 @@ function HomePage() {
 
                       {/* Aman-style editorial body: the title reads on ivory
                         below a clean photograph, never over it. */}
-                      <div className="home-signature-content flex flex-1 flex-col gap-3 p-4 md:p-5">
-                        <h3 className="serif text-[1.25rem] md:text-[1.3rem] leading-[1.28] text-[color:var(--charcoal)] font-medium text-pretty">
+                      <div className="home-signature-content editorial-product-card-body flex flex-1 flex-col">
+                        <h3 className="text-[color:var(--charcoal)] text-pretty">
                           <Link
                             to="/tours/$tourId"
                             params={{ tourId: t.id }}
@@ -690,7 +690,7 @@ function HomePage() {
                           </Link>
                         </h3>
                         <div className="home-signature-meta flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-[color:var(--charcoal-soft)]"><span className="inline-flex items-center gap-1"><Clock size={15} aria-hidden="true" />{signatureDurationLabel(t.id, t.durationHours)}</span><span className="inline-flex items-center gap-1"><Users size={15} aria-hidden="true" />Private</span></div>
-                        <p className="home-signature-promise text-[14px] leading-[1.6] text-[color:var(--charcoal-soft)]">{getSignatureCardPromise(t.id) ?? t.line}</p>
+                        <p className="home-signature-promise editorial-product-card-copy text-[color:var(--charcoal-soft)]">{getSignatureCardPromise(t.id) ?? t.line}</p>
                         {t.pickup && <p data-testid="signature-pickup" className="flex items-start gap-1.5 text-[13px] leading-[1.45] text-[color:var(--charcoal)]"><MapPin size={15} className="mt-0.5 shrink-0 text-[color:var(--teal)]" aria-hidden="true" />{t.pickup.includes("Lisbon, Setúbal, Sesimbra or Almada") ? "Pickup: Lisbon, Setúbal, Sesimbra or Almada" : t.pickup.includes("small-group meeting point") ? "Private hotel pickup & drop-off (service areas apply)" : "Private pickup & drop-off"}</p>}
                         {t.highlights.length > 0 ? (
                           <ul className="signature-card-highlights home-signature-highlights m-0 list-none space-y-2 p-0 text-[13px] leading-[1.45] text-[color:var(--charcoal)]">

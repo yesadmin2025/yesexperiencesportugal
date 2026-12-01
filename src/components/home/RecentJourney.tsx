@@ -583,10 +583,10 @@ export function RecentJourney() {
           <ul className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10 list-none p-0">
             {PILLARS.map((p) => (
               <li key={p.label} className="scene-item he-card-lift px-2">
-                <h3 className="font-[family-name:var(--font-editorial)] font-normal text-[color:var(--charcoal)] text-[18px] md:text-[19px] leading-[1.25] tracking-normal">
+                <h3 className="text-[color:var(--charcoal)] tracking-normal">
                   {p.label}
                 </h3>
-                <p className="mt-2 font-[family-name:var(--font-sans)] text-[15px] leading-[1.65] text-[color:var(--charcoal-soft)]">
+                <p className="mt-3 font-sans text-[color:var(--charcoal-soft)]">
                   {p.body}
                 </p>
               </li>
