@@ -12,6 +12,7 @@
 
 import * as React from "react";
 import { useHydrated } from "@/hooks/use-hydrated";
+import { useLocale } from "@/i18n/locale-context";
 import { trackEvent, setAnalyticsConsent } from "@/lib/analytics-events";
 import { Button } from "@/components/ui/button";
 import { AD_NOTICE_VERSION, lookupAdRegion, requiresAdConsent, recordAdDecision, syncGoogleAds } from "@/lib/google-ads";
@@ -62,6 +63,7 @@ function readStored(): ConsentChoice | null {
 
 export function CookieConsent() {
   const hydrated = useHydrated();
+  const isPt = useLocale() === "pt";
   const [open, setOpen] = React.useState(false);
   const [customize, setCustomize] = React.useState(false);
   const [analytics, setAnalytics] = React.useState(true);
@@ -253,15 +255,17 @@ export function CookieConsent() {
               id="cookie-consent-title"
               className="font-sans text-[12px] font-semibold leading-[1.25] text-[color:var(--charcoal)] sm:text-[15px]"
             >
-              We use cookies
+              {isPt ? "Utilizamos cookies" : "We use cookies"}
             </p>
             <p className="mt-0.5 max-w-[62ch] font-sans text-[12px] leading-[1.4] text-[color:var(--charcoal-soft)] sm:leading-[1.42]">
-              Essential cookies keep the site working. Optional Google analytics and advertising measure visits and improve ad delivery.{" "}
+              {isPt
+                ? "Os cookies essenciais permitem o funcionamento do site. Os cookies opcionais de análise e publicidade da Google medem visitas e melhoram a apresentação de anúncios."
+                : "Essential cookies keep the site working. Optional Google analytics and advertising measure visits and improve ad delivery."}{" "}
               <a
-                href="/cookies"
+                href={isPt ? "/pt/cookies" : "/cookies"}
                 className="underline decoration-[color:var(--gold-warm)]/60 underline-offset-[3px] hover:text-[color:var(--charcoal)]"
               >
-                Cookie policy
+                {isPt ? "Política de cookies" : "Cookie policy"}
               </a>
               .
             </p>
@@ -270,21 +274,21 @@ export function CookieConsent() {
           {customize && (
             <div className="mt-3 space-y-2.5 rounded-md bg-[color:var(--sand,rgba(201,169,106,0.06))] p-3">
               <ConsentRow
-                label="Essential"
-                hint="Required for the site to work. Always on."
+                label={isPt ? "Essenciais" : "Essential"}
+                hint={isPt ? "Necessários ao funcionamento do site. Sempre ativos." : "Required for the site to work. Always on."}
                 checked
                 disabled
                 onChange={() => {}}
               />
               <ConsentRow
-                label="Analytics"
-                hint="Anonymous usage metrics (GA4)."
+                label={isPt ? "Análise" : "Analytics"}
+                hint={isPt ? "Métricas anónimas de utilização (GA4)." : "Anonymous usage metrics (GA4)."}
                 checked={analytics}
                 onChange={setAnalytics}
               />
               <ConsentRow
                 label="Marketing"
-                hint="Google Ads: advertising measurement and ad delivery. No booking contact details are shared. Change this choice anytime below."
+                hint={isPt ? "Google Ads: medição de publicidade e apresentação de anúncios. Os dados de contacto das reservas não são partilhados. Pode alterar esta escolha a qualquer momento nas preferências abaixo." : "Google Ads: advertising measurement and ad delivery. No booking contact details are shared. Change this choice anytime below."}
                 checked={ads}
                 onChange={setAds}
               />
@@ -306,7 +310,7 @@ export function CookieConsent() {
                   onClick={() => setCustomize(true)}
                   className="tap min-h-11 shrink-0 rounded-sm px-2 text-[11.5px] uppercase tracking-[0.06em] text-[color:var(--charcoal-soft)] hover:bg-transparent hover:text-[color:var(--teal)] sm:px-3 sm:tracking-[0.16em]"
                 >
-                  Customise
+                  {isPt ? "Personalizar" : "Customise"}
                 </Button>
                 <Button
                   type="button"
@@ -315,7 +319,7 @@ export function CookieConsent() {
                   onClick={() => commit({ analytics: "denied", ads: "denied" }, "essential_only")}
                   className="tap min-h-11 flex-1 rounded-sm border-[color:var(--charcoal)]/[0.18] bg-transparent px-2 text-[11.5px] uppercase tracking-[0.04em] text-[color:var(--charcoal)] shadow-none hover:border-[color:var(--teal)] hover:bg-transparent hover:text-[color:var(--teal)] sm:flex-none sm:px-3 sm:tracking-[0.14em]"
                 >
-                  Essential only
+                  {isPt ? "Só essenciais" : "Essential only"}
                 </Button>
                 <Button
                   type="button"
@@ -323,7 +327,7 @@ export function CookieConsent() {
                   disabled={saving}
                   className="tap min-h-11 flex-1 rounded-sm bg-[color:var(--teal)] px-2 text-[11.5px] uppercase tracking-[0.05em] text-[color:var(--ivory)] shadow-none hover:bg-[color:var(--teal-2)] sm:flex-none sm:px-4 sm:tracking-[0.16em]"
                 >
-                  Accept all
+                  {isPt ? "Aceitar todos" : "Accept all"}
                 </Button>
               </>
             ) : (
@@ -334,7 +338,7 @@ export function CookieConsent() {
                   onClick={() => setCustomize(false)}
                   className="tap min-h-11 rounded-sm text-[11px] uppercase tracking-[0.16em] text-[color:var(--charcoal-soft)]"
                 >
-                  Back
+                  {isPt ? "Voltar" : "Back"}
                 </Button>
                 <Button
                   type="button"
@@ -350,7 +354,7 @@ export function CookieConsent() {
                   }
                   className="tap min-h-11 rounded-sm bg-[color:var(--teal)] px-4 text-[11px] uppercase tracking-[0.12em] text-[color:var(--ivory)] shadow-none hover:bg-[color:var(--teal-2)]"
                 >
-                  Save preferences
+                  {isPt ? "Guardar preferências" : "Save preferences"}
                 </Button>
               </>
             )}

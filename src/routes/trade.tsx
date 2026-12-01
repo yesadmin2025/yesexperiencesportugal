@@ -258,13 +258,14 @@ function TradePage() {
       {/* ── Hero ────────────────────────────────────────── */}
       <section className="pt-24 md:pt-32 pb-14 md:pb-24 bg-[color:var(--sand)]">
         <div className="container-x max-w-4xl text-center flex flex-col items-center">
-          {/* Reserve the text rows through the fallback-to-brand-font swap.
+          {/* Reserve enough heading rows for both fallback and Fraunces at the
+              canonical 40/60px size, including tablet and desktop wrapping.
               Minima never clip text at narrow widths or browser zoom. */}
           <div className="w-full min-w-0 min-h-9 flex items-center justify-center">
             <Eyebrow flank>For travel advisors &amp; designers</Eyebrow>
           </div>
           <div className="w-full min-w-0 mt-5 md:mt-6">
-            <SectionTitle as="h1" size="anchor" spacing="loose" className="mt-0 min-h-[4.76em] min-[380px]:min-h-[3.62em] md:min-h-[3.44em] lg:min-h-[2.36em]">
+            <SectionTitle as="h1" size="anchor" spacing="loose" className="mt-0 min-h-[4.76em] min-[380px]:min-h-[3.62em] md:min-h-[4.6em] lg:min-h-[3.45em]">
               Your clients&rsquo; Portugal,{" "}
               <SectionTitle.Em>designed and delivered locally.</SectionTitle.Em>
             </SectionTitle>

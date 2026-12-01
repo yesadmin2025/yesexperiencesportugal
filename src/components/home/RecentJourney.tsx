@@ -1,12 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { ChevronLeft, ChevronRight, X, ZoomIn } from "lucide-react";
-import { Eyebrow } from "@/components/ui/Eyebrow";
+import { EditorialChapterIntro } from "@/components/ui/EditorialChapterIntro";
 import { CtaButton } from "@/components/ui/CtaButton";
 import { CtaPair } from "@/components/ui/CtaPair";
 import { CTA_LABELS } from "@/content/cta-vocabulary";
 import { Scene } from "@/components/motion/Scene";
-import { SplitLines } from "@/components/motion/SplitLines";
 
 /**
  * Bespoke Travel Designer — proof block.
@@ -557,27 +556,14 @@ export function RecentJourney() {
         {/* Header — tightened. The book itself carries the proof, so we
             keep one headline + one supporting line and let the object
             below do the talking. */}
-        <Scene className="home-major-intro home-story-intro text-center max-w-2xl mx-auto mb-6 md:mb-8">
-          <div className="scene-atmosphere"><Eyebrow className="mb-4">Portugal Travel Designer</Eyebrow></div>
-          <SplitLines
-            as="h2"
-            id="bespoke-designer-title"
-            className="serif text-[1.8125rem] md:text-[2.25rem] leading-[1.18] md:leading-[1.1] tracking-normal text-[color:var(--charcoal)] font-medium mx-auto"
-            lineClassName="mx-auto"
-            lines={[
-              "Portugal, ",
-              <span key="written" className="italic font-medium text-[color:var(--teal)]">
-                written around you.
-              </span>,
-            ]}
-          />
-          {/* One concise supporting beat; the book remains the focal proof. */}
-          <p className="mt-4 font-[family-name:var(--font-sans)] text-[14.5px] md:text-[16px] text-[color:var(--charcoal-soft)] leading-[1.65] max-w-md mx-auto">
-            <span className="scene-body story-beat block">
-              Private multi-day journeys across Portugal, thoughtfully designed around your interests and pace. Every detail, brought together by your dedicated local Travel Designer.
-            </span>
-          </p>
-        </Scene>
+        <EditorialChapterIntro
+          id="bespoke-designer-title"
+          label="Portugal Travel Designer"
+          headline="Portugal,"
+          emphasis="written around you."
+        >
+          Private multi-day journeys across Portugal, thoughtfully designed around your interests and pace. Every detail, brought together by your dedicated local Travel Designer.
+        </EditorialChapterIntro>
 
         {/* Proof — the book is the focal object. Enlarged slightly and
             given a deeper, warmer dossier shadow so it reads as a luxury
@@ -597,10 +583,10 @@ export function RecentJourney() {
           <ul className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10 list-none p-0">
             {PILLARS.map((p) => (
               <li key={p.label} className="scene-item he-card-lift px-2">
-                <h3 className="font-[family-name:var(--font-editorial)] font-normal text-[color:var(--charcoal)] text-[18px] md:text-[19px] leading-[1.25] tracking-normal">
+                <h3 className="text-[color:var(--charcoal)] tracking-normal">
                   {p.label}
                 </h3>
-                <p className="mt-2 font-[family-name:var(--font-sans)] text-[15px] leading-[1.65] text-[color:var(--charcoal-soft)]">
+                <p className="mt-3 font-sans text-[color:var(--charcoal-soft)]">
                   {p.body}
                 </p>
               </li>

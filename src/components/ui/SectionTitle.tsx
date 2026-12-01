@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
  * and no section invents its own scale.
  *
  * Variants follow the canonical ramp consolidated in the home page:
- *   • "default" — 28px mobile / 36px desktop (most sections)
+ *   • "default" — shared 30px mobile / 40px desktop (most sections)
  *   • "anchor"  — 40px mobile / 60px desktop (page anchors)
  *   • "compact" — 24px mobile / 30px desktop (dense / trust sections)
  *
@@ -20,11 +20,11 @@ const baseClasses = "editorial-title-safe font-serif text-[color:var(--charcoal)
 
 const sizeClasses = {
   default:
-    "text-[1.8125rem] md:text-[2.25rem] leading-[1.18] md:leading-[1.1] text-balance",
+    "text-[length:var(--editorial-heading-size)] leading-[var(--editorial-heading-leading)] text-balance",
   anchor:
-    "text-[2rem] md:text-[3.75rem] leading-[1.14] md:leading-[1.08] text-balance",
+    "text-[length:var(--editorial-anchor-size)] leading-[var(--editorial-anchor-leading)] text-balance",
   compact:
-    "text-[1.5rem] md:text-[1.875rem] leading-[1.2] md:leading-[1.12] text-balance",
+    "text-[length:var(--editorial-compact-size)] leading-[var(--editorial-compact-leading)] text-balance",
 } as const;
 
 export type SectionTitleSize = keyof typeof sizeClasses;
@@ -32,14 +32,14 @@ export type SectionTitleSize = keyof typeof sizeClasses;
 export interface SectionTitleProps extends React.HTMLAttributes<HTMLHeadingElement> {
   as?: "h1" | "h2" | "h3";
   size?: SectionTitleSize;
-  /** Margin-top spacing relative to the eyebrow. Defaults to mt-3. */
+  /** Margin-top for standalone titles. Public eyebrow stacks use the canonical 20px token. */
   spacing?: "tight" | "normal" | "loose";
   children: React.ReactNode;
 }
 
 const spacingClasses = {
   tight: "mt-4",
-  normal: "mt-5",
+  normal: "mt-[var(--editorial-label-gap)]",
   loose: "mt-6",
 } as const;
 

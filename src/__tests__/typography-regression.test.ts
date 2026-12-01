@@ -433,6 +433,17 @@ function extractTokenRules(css: string, selector: string): string {
   const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const lines: string[] = [];
 
+  // Canonical public type primitives share declaration groups.
+  // Match exact members without changing the protected hero extraction.
+  if ([".t-h1", ".t-h2", ".t-h3", ".t-lead"].includes(selector)) {
+    const groups = /^\s*(\.[\w-]+(?:\s*,\s*\.[\w-]+)+)\s*\{([^}]+)\}/gm;
+    for (const group of css.matchAll(groups)) {
+      if (group[1].split(",").map(s => s.trim()).includes(selector)) {
+        lines.push(`base: ${group[2].trim().replace(/\s+/g, " ")}`);
+      }
+    }
+  }
+
   // Match `selector { ... }` not inside @media (i.e. with no preceding @)
   const baseRe = new RegExp(`(^|\\n)\\s*${escaped}\\s*\\{([^}]+)\\}`, "g");
   let m: RegExpExecArray | null;

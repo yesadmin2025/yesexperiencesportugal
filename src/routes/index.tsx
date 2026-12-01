@@ -6,9 +6,8 @@ import { SiteLayout } from "@/components/SiteLayout";
 import { FAQ } from "@/components/FAQ";
 import { CtaButton, CtaMotionArrow } from "@/components/ui/CtaButton";
 import { CtaPair } from "@/components/ui/CtaPair";
-import { Eyebrow } from "@/components/ui/Eyebrow";
 import { SectionTitle } from "@/components/ui/SectionTitle";
-import { SplitLines } from "@/components/motion/SplitLines";
+import { EditorialChapterIntro } from "@/components/ui/EditorialChapterIntro";
 import { buildResponsiveSrc } from "@/lib/responsive-image";
 
 import heroImg from "@/assets/hero-coast.jpg";
@@ -579,22 +578,15 @@ function HomePage() {
           aria-labelledby="signatures-title"
         >
           <div className="container-x">
-            <Scene className="home-major-intro home-story-intro signature-chapter-intro text-center max-w-2xl mx-auto mb-8 md:mb-12">
-              <div className="scene-atmosphere"><Eyebrow>Signature Experiences</Eyebrow></div>
-              <SplitLines
-                as="h2"
-                id="signatures-title"
-                className="editorial-title-safe font-serif text-[color:var(--charcoal)] font-medium tracking-normal text-[1.8125rem] md:text-[2.25rem] leading-[1.18] md:leading-[1.1] mx-auto"
-                lineClassName="mx-auto"
-                lines={[
-                  "Designed by us.",
-                  <SectionTitle.Em key="loved">Made personal by you.</SectionTitle.Em>,
-                ]}
-              />
-              <p className="scene-body mx-auto mt-5 max-w-[44ch] text-[15px] md:text-[16px] leading-[1.7] text-[color:var(--charcoal-soft)]">
-                Choose a private day from our collection, or tailor selected details of the original itinerary.
-              </p>
-            </Scene>
+            <EditorialChapterIntro
+              id="signatures-title"
+              label="Signature Experiences"
+              headline="Designed by us."
+              emphasis="Made personal by you."
+              className="signature-chapter-intro"
+            >
+              Choose a private day from our collection, or tailor selected details of the original itinerary.
+            </EditorialChapterIntro>
 
             <p className="mb-3 flex items-center justify-end gap-2 text-[12px] text-[color:var(--charcoal-soft)] sm:hidden" aria-hidden="true">Swipe to explore <span className="text-[color:var(--teal)]">→</span></p>
             {/* Mobile: full-bleed editorial cover carousel. Uses
@@ -610,7 +602,7 @@ function HomePage() {
                 scrollDebug.staticMobileCarousels
                   ? "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4"
                   : "flex sm:grid sm:grid-cols-2 lg:grid-cols-4 -mx-5 px-5 sm:mx-0 sm:px-0 overflow-x-auto sm:overflow-visible overscroll-x-contain sm:overscroll-auto [contain:layout_paint] sm:[contain:none] [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden snap-x snap-proximity sm:snap-none scroll-pl-5 sm:scroll-pl-0",
-                "he-stagger gap-5 md:gap-7 list-none p-0",
+                "he-stagger editorial-product-grid list-none p-0",
               ].join(" ")}
               aria-label="Signature experiences"
             >
@@ -687,8 +679,8 @@ function HomePage() {
 
                       {/* Aman-style editorial body: the title reads on ivory
                         below a clean photograph, never over it. */}
-                      <div className="home-signature-content flex flex-1 flex-col gap-3 p-4 md:p-5">
-                        <h3 className="serif text-[1.25rem] md:text-[1.3rem] leading-[1.28] text-[color:var(--charcoal)] font-medium text-pretty">
+                      <div className="home-signature-content editorial-product-card-body flex flex-1 flex-col">
+                        <h3 className="text-[color:var(--charcoal)] text-pretty">
                           <Link
                             to="/tours/$tourId"
                             params={{ tourId: t.id }}
@@ -698,7 +690,7 @@ function HomePage() {
                           </Link>
                         </h3>
                         <div className="home-signature-meta flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-[color:var(--charcoal-soft)]"><span className="inline-flex items-center gap-1"><Clock size={15} aria-hidden="true" />{signatureDurationLabel(t.id, t.durationHours)}</span><span className="inline-flex items-center gap-1"><Users size={15} aria-hidden="true" />Private</span></div>
-                        <p className="home-signature-promise text-[14px] leading-[1.6] text-[color:var(--charcoal-soft)]">{getSignatureCardPromise(t.id) ?? t.line}</p>
+                        <p className="home-signature-promise editorial-product-card-copy text-[color:var(--charcoal-soft)]">{getSignatureCardPromise(t.id) ?? t.line}</p>
                         {t.pickup && <p data-testid="signature-pickup" className="flex items-start gap-1.5 text-[13px] leading-[1.45] text-[color:var(--charcoal)]"><MapPin size={15} className="mt-0.5 shrink-0 text-[color:var(--teal)]" aria-hidden="true" />{t.pickup.includes("Lisbon, Setúbal, Sesimbra or Almada") ? "Pickup: Lisbon, Setúbal, Sesimbra or Almada" : t.pickup.includes("small-group meeting point") ? "Private hotel pickup & drop-off (service areas apply)" : "Private pickup & drop-off"}</p>}
                         {t.highlights.length > 0 ? (
                           <ul className="signature-card-highlights home-signature-highlights m-0 list-none space-y-2 p-0 text-[13px] leading-[1.45] text-[color:var(--charcoal)]">
@@ -747,44 +739,23 @@ function HomePage() {
               })}
             </ul>
 
-            <p className="mt-4 text-center text-[13px] leading-relaxed text-[color:var(--charcoal-soft)]">
-              Starting prices are per person and vary with group size.
-            </p>
-            <p
-              data-testid="signature-trust-line"
-              className="mt-4 text-center text-[14px] leading-[1.65] text-[color:var(--charcoal-soft)]"
-            >
-              Free cancellation up to 24h before
-              <span aria-hidden="true" className="mx-2 text-[color:var(--gold)]">·</span>
-              Instant confirmation
-              <span aria-hidden="true" className="mx-2 text-[color:var(--gold)]">·</span>
-              Secure payment
-            </p>
-
-            <div className="mt-8 md:mt-10 text-center">
-              <CtaButton to="/experiences" variant="hairline">
-                {CTA_LABELS.signatureDiscovery}
-              </CtaButton>
-              <details className="mt-3 mx-auto max-w-lg">
+            <div className="editorial-chapter-close">
+              <div className="editorial-purchase-note">
+                <p>Starting prices are per person and vary with group size.</p>
+                <p data-testid="signature-trust-line">Free cancellation up to 24h before · Instant confirmation · Secure payment</p>
+              </div>
+              <CtaPair justify="center" className="home-chapter-actions">
+                <CtaButton to="/experiences" variant="hairline">
+                  {CTA_LABELS.signatureDiscovery}
+                </CtaButton>
+              </CtaPair>
+              <details className="editorial-secondary-links">
                 <summary className="mx-auto flex min-h-11 w-fit cursor-pointer items-center rounded-sm px-2 text-[13px] text-[color:var(--charcoal-soft)] underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--gold)]">
                   More private tours from Lisbon
                 </summary>
-                <nav
-                  aria-label="Private tours from Lisbon"
-                  className="home-related-links mt-2 flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-[11px] leading-relaxed text-[color:var(--charcoal-soft)]"
-                >
-                <Link
-                  to="/lisbon-wine-tours"
-                  className="home-related-link inline-flex min-h-[44px] items-center font-sans uppercase tracking-[0.12em] transition-colors hover:text-[color:var(--teal)]"
-                >
-                  Private wine tours from Lisbon
-                </Link>
-                <Link
-                  to="/lisbon-private-tours"
-                  className="home-related-link inline-flex min-h-[44px] items-center font-sans uppercase tracking-[0.12em] transition-colors hover:text-[color:var(--teal)]"
-                >
-                  Private day tours from Lisbon
-                </Link>
+                <nav aria-label="Private tours from Lisbon" className="home-related-links mt-2 flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-[11px] leading-relaxed text-[color:var(--charcoal-soft)]">
+                  <Link to="/lisbon-wine-tours" className="home-related-link inline-flex min-h-[44px] items-center font-sans uppercase tracking-[0.12em] transition-colors hover:text-[color:var(--teal)]">Private wine tours from Lisbon</Link>
+                  <Link to="/lisbon-private-tours" className="home-related-link inline-flex min-h-[44px] items-center font-sans uppercase tracking-[0.12em] transition-colors hover:text-[color:var(--teal)]">Private day tours from Lisbon</Link>
                 </nav>
               </details>
             </div>
@@ -806,7 +777,7 @@ function HomePage() {
               block, not the wider builder eyebrow. scroll-mt matches
               the same offset used elsewhere on the page. */}
             <div id="studio" aria-hidden="true" className="scroll-mt-24 md:scroll-mt-28" />
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center max-w-6xl mx-auto w-full min-w-0">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-[var(--editorial-copy-gap)] lg:gap-14 items-center max-w-6xl mx-auto w-full min-w-0">
               {/* On mobile: text rail (with the headline) renders FIRST so
                 the user reads "Create it live." before seeing the
                 device. On desktop the rail returns to the left so the
@@ -814,30 +785,19 @@ function HomePage() {
               {/* Staged reading order: eyebrow → headline → copy → 01/02/03
                   steps → CTA. `he-stagger` sequences the direct children with
                   the homepage cadence; reduced motion shows everything at once. */}
-              <div className="home-editorial-intro home-editorial-intro--rail he-stagger lg:col-span-5 lg:order-1 order-1">
-                <Eyebrow live className="reveal-stagger mb-5">
-                  Experience Studio
-                </Eyebrow>
-
-                <SectionTitle
+              <div className="editorial-chapter-rail lg:col-span-5 lg:order-1 order-1">
+                <EditorialChapterIntro
                   id="studio-title"
-                  className="reveal-stagger"
+                  label="Experience Studio"
+                  headline="Your imagination."
+                  emphasis="Your Portugal."
+                  rail
                 >
-                  Your imagination.{" "}
-                  <SectionTitle.Em>
-                    Your Portugal.
-                  </SectionTitle.Em>
-                </SectionTitle>
-
-                <p className="reveal-stagger mt-4 text-[14.5px] md:text-[16px] text-[color:var(--charcoal-soft)] leading-[1.7] max-w-md">
-                  Design your own private day. Choose the places and experiences you love, see your{" "}
-                  <strong className="font-medium text-[color:var(--charcoal)]">real route</strong>,
-                  driving times and live pricing, and reserve instantly. Local support on WhatsApp.
-                </p>
-
-                <CtaPair justify="start" className="home-chapter-actions reveal-stagger mt-8 md:mt-6">
+                  Design your own private day. Choose the experiences you love, see your real route, driving times and live pricing, and reserve instantly. Local support on WhatsApp.
+                </EditorialChapterIntro>
+                <CtaPair justify="center" className="home-chapter-actions reveal editorial-intro-action">
                   <CtaButton to="/studio" variant="primary">
-                    {CTA_LABELS.studioSection}
+                    {CTA_LABELS.studio}
                   </CtaButton>
                 </CtaPair>
               </div>

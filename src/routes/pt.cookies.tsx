@@ -46,8 +46,9 @@ function PtCookiesPage() {
         <div className="prose-longform mt-10 space-y-6 text-[15px] leading-relaxed text-[color:var(--charcoal-soft)]">
           <p>
             Utilizamos cookies para que o nosso site funcione corretamente e para compreender, de
-            forma agregada, como é utilizado. Não usamos cookies para publicidade nem partilhamos
-            dados individuais com terceiros para esse fim.
+            forma agregada, como é utilizado. Os cookies opcionais de publicidade da Google
+            permitem medir a publicidade e melhorar a apresentação de anúncios, de acordo com as suas
+            preferências de marketing.
           </p>
 
           <h2 className="mt-10 font-[family-name:var(--font-editorial)] text-xl text-[color:var(--charcoal)]">
@@ -67,11 +68,34 @@ function PtCookiesPage() {
           </p>
 
           <h2 className="mt-8 font-[family-name:var(--font-editorial)] text-xl text-[color:var(--charcoal)]">
+            Serviços de terceiros
+          </h2>
+          <p>
+            O Google Ads recebe endereços de páginas sem parâmetros de consulta, informações do
+            dispositivo e do navegador, o endereço IP e identificadores de cookies publicitários.
+            A etiqueta de publicidade é bloqueada até aceitar a opção de marketing nas regiões em
+            que é exigido consentimento ou quando a localização é desconhecida. A recusa explícita
+            é respeitada em todas as regiões. Não são enviados dados de contacto das reservas.
+            Consulte as{" "}
+            <a href="https://business.safety.google/privacy/" className="underline underline-offset-4">
+              informações de privacidade da Google
+            </a>.
+          </p>
+          <p>
+            Algumas páginas incluem conteúdos de parceiros: processamento de pagamentos (Stripe),
+            mapas (Mapbox) e plataformas de avaliações (Tripadvisor e Viator). Estes serviços
+            podem utilizar os seus próprios cookies quando os respetivos conteúdos são carregados.
+          </p>
+
+          <h2 className="mt-8 font-[family-name:var(--font-editorial)] text-xl text-[color:var(--charcoal)]">
             Como recusar ou apagar
           </h2>
           <p>
-            Pode bloquear ou apagar cookies nas definições do seu navegador. Ao fazê-lo, algumas
-            partes do site — como o processo de reserva — poderão deixar de funcionar corretamente.
+            Pode alterar ou retirar a autorização de marketing nas preferências de cookies
+            disponíveis no rodapé. O navegador conserva a data e hora, o aviso, a região e o
+            histórico das escolhas como prova do consentimento. Também pode bloquear ou apagar
+            cookies nas definições do seu navegador. O bloqueio dos cookies estritamente
+            necessários pode impedir o funcionamento de algumas partes do site, como a reserva.
           </p>
 
           <h2 className="mt-8 font-[family-name:var(--font-editorial)] text-xl text-[color:var(--charcoal)]">

@@ -10,7 +10,8 @@
  * blank between them.
  *
  * Contract: with `?hero=last` (every reveal forced to its end-state),
- * every hero text field must report computed `opacity: 1`.
+ * every rendered hero statement and action must report computed `opacity: 1`.
+ * The service descriptor is intentionally screen-reader-only under the Dec 1 contract.
  */
 import { test, expect } from "@playwright/test";
 
@@ -19,7 +20,6 @@ import { test, expect } from "@playwright/test";
 const FIELDS = [
   '[data-hero-cinematic] [data-hero-field="headlineLine1"]',
   '[data-hero-cinematic] [data-hero-field="headlineLine2"]',
-  '[data-hero-cinematic] [data-hero-field="subheadline"]',
   '[data-hero-cinematic] [data-hero-field="primaryCta"]',
   '[data-hero-cinematic] [data-hero-field="secondaryCta"]',
 ];
@@ -33,6 +33,13 @@ test.describe("Hero fields visibility — no opacity:0 regressions", () => {
       const f = (document as unknown as { fonts?: FF }).fonts;
       if (f?.ready) await f.ready;
     });
+
+    const descriptor = page.locator('[data-hero-cinematic] [data-hero-field="subheadline"]');
+    await expect(descriptor).toHaveClass("sr-only");
+    await expect(descriptor).toHaveCSS("position", "absolute");
+    await expect(descriptor).toHaveCSS("overflow", "hidden");
+    await expect(descriptor).toHaveCSS("width", "1px");
+    await expect(descriptor).toHaveCSS("height", "1px");
 
     for (const sel of FIELDS) {
       await expect

@@ -127,20 +127,24 @@ for (const path of routes) {
           await expect(action).toHaveCSS("letter-spacing", "1.44px");
         }
         await expect(page.locator("#special-occasions .editorial-card-label").first()).toHaveCSS("font-size", "12px");
-        await expect(page.locator("#special-occasions article h3").first()).toHaveCSS("font-size", width < 768 ? "22px" : "26px");
-        await expect(page.locator("#multi-day .home-pillars h3").first()).toHaveCSS("font-size", width < 768 ? "20px" : "22px");
+        await expect(page.locator("#special-occasions article h3").first()).toHaveCSS("font-size", width < 768 ? "24px" : "26px");
+        await expect(page.locator("#multi-day .home-pillars h3").first()).toHaveCSS("font-size", width < 768 ? "24px" : "26px");
+        for (const id of ["signatures", "builder", "multi-day", "reviews", "special-occasions", "why-yes", "plan-map", "journal"]) {
+          const section = page.locator("#" + id);
+          const chapterPadding = width < 768 ? "64px" : "96px";
+          await expect(section).toHaveCSS("padding-top", chapterPadding);
+          await expect(section).toHaveCSS("padding-bottom", chapterPadding);
+          if (["signatures", "builder", "multi-day"].includes(id)) {
+            await expect(section.locator(".editorial-chapter-intro")).toHaveCSS("text-align", id === "builder" && width >= 1024 ? "left" : "center");
+          }
+        }
         if (width < 768) {
           await expect(page.locator("#faq")).toHaveCSS("padding-top", "48px");
-          await expect(page.locator("#signatures")).toHaveCSS("padding-bottom", "56px");
-          await expect(page.locator("#builder")).toHaveCSS("padding-top", "64px");
-          await expect(page.locator("#builder")).toHaveCSS("padding-bottom", "64px");
-          await expect(page.locator("#multi-day")).toHaveCSS("padding-top", "64px");
-          await expect(page.locator("#multi-day")).toHaveCSS("padding-bottom", "56px");
-          await expect(page.locator("#reviews")).toHaveCSS("padding-top", "48px");
-          await expect(page.locator(".home-signature-content").first()).toHaveCSS("padding-left", "16px");
+          await expect(page.locator(".home-signature-content").first()).toHaveCSS("padding-left", "20px");
+          await expect(page.locator(".home-signature-content h3").first()).toHaveCSS("font-size", "22px");
           await expect(page.locator(".home-signature-promise").first()).toHaveCSS("font-size", "14px");
           await expect(page.locator("#home-faq-content")).toHaveCSS("padding-top", "0px");
-          await expect(page.locator("#faq .homepage-faq-trigger").first()).toHaveCSS("font-size", "15.5px");
+          await expect(page.locator("#faq .homepage-faq-trigger").first()).toHaveCSS("font-size", "16px");
           await expect(page.locator("#why-yes h3").first()).toHaveCSS("font-size", "15px");
           await expect(page.locator("#signatures .home-major-intro > p")).toHaveCSS("font-size", "16px");
           await expect(page.locator("#builder .home-editorial-intro > p")).toHaveCSS("font-size", "16px");
@@ -149,9 +153,9 @@ for (const path of routes) {
         }
       }
       if (path === "/experiences" && width < 768) {
-        await expect(page.locator(".experience-card-title").first()).toHaveCSS("font-size", "20px");
+        await expect(page.locator(".experience-card-title").first()).toHaveCSS("font-size", "22px");
         await expect(page.locator(".experience-card-meta").first()).toHaveCSS("font-size", "13px");
-        await expect(page.locator(".experience-card-content").first()).toHaveCSS("padding-left", "16px");
+        await expect(page.locator(".experience-card-content").first()).toHaveCSS("padding-left", "20px");
         await expect(page.locator(".experience-card-promise").first()).toHaveCSS("font-size", "14px");
       }
       if (path.startsWith("/pt")) {
@@ -279,13 +283,14 @@ test.describe("active-motion production composition", () => {
         // viewport position, then verify every actual painted text beat.
         // Both introductions must have revealed during the fast scroll,
         // before a targeted scroll can accidentally repair the missed entry.
-        for (const section of ["#signatures", "#multi-day"]) {
+        for (const section of ["#signatures", "#builder", "#multi-day"]) {
           const intro = page.locator(section + " .home-story-intro");
           await expect(intro).toHaveAttribute("data-scene", "in");
           await expect(intro.locator("h2.motion-split")).toHaveClass(/\bis-visible\b/);
         }
         for (const [section, attachment] of [
           ["#signatures", "signatures-intro-painted-393"],
+          ["#builder", "studio-intro-painted-393"],
           ["#multi-day", "travel-designer-intro-painted-393"],
         ]) {
         const intro = page.locator(section + " .home-story-intro");

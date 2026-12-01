@@ -30,10 +30,15 @@ describe("Premium System Lock", () => {
     const cta = read("src/components/ui/CtaButton.tsx");
 
     expect(sectionTitle).toContain(
-      // 21 Sep 2026 visual hierarchy lock: section H2 is 29px / 36px.
-      "text-[1.8125rem] md:text-[2.25rem] leading-[1.18] md:leading-[1.1]",
+      // 1 Dec 2026 canonical H2: 30px / 40px via shared tokens.
+      "text-[length:var(--editorial-heading-size)] leading-[var(--editorial-heading-leading)]",
     );
-    expect(css).toMatch(/\.he-eyebrow-bar\s*\{[\s\S]*?font-size:\s*11px;/);
+    expect(css).toContain("--editorial-heading-size: 1.875rem;");
+    expect(css).toContain("--editorial-heading-size: 2.5rem;");
+    expect(css).toContain("--editorial-anchor-size: 2.5rem;");
+    expect(css).toContain("--editorial-anchor-size: 3.75rem;");
+    expect(css).toContain("--editorial-label-size: 0.75rem;");
+    expect(css).toMatch(/main\[data-editorial-page\] \.he-eyebrow-bar[^\n]*\{[^}]*font-size: var\(--editorial-label-size\)/);
     expect(cta).toContain('text-[12px] tracking-[0.17em]');
     expect(cta).toContain('text-[11.5px] tracking-[0.17em]');
   });

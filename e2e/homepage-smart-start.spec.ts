@@ -113,7 +113,7 @@ test.describe("homepage conversion paths", () => {
       await consent.click();
     }
     await expect.poll(() => page.evaluate(() => document.documentElement.dataset.cookieConsentOpen ?? "")).toBe("");
-    for (const id of ["signatures", "multi-day"]) {
+    for (const id of ["signatures", "builder", "multi-day"]) {
       const intro = page.locator("#" + id + " .home-major-intro");
       await expect.poll(() => intro.evaluate(el => el.hasAttribute("data-scene-ready") || el.getAttribute("data-scene") === "in")).toBe(true);
       await intro.evaluate(el => el.scrollIntoView({ block: "center", behavior: "instant" }));
@@ -160,18 +160,17 @@ test.describe("homepage conversion paths", () => {
       for (const item of measured) {
         expect(item.size, item.id).toBe(measured[0].size);
         expect(item.leading, item.id).toBe(measured[0].leading);
-        const mobilePadding: Record<string, [number, number]> = { signatures: [32, 56], builder: [64, 64], "multi-day": [64, 56], reviews: [48, 48], "special-occasions": [48, 48], "why-yes": [48, 48], "plan-map": [48, 48], journal: [48, 48] };
-        const expected = width < 768 ? mobilePadding[item.id] : [80, 80];
+        const expected = width < 768 ? [64, 64] : [96, 96];
         expect(parseFloat(item.top), item.id + " top").toBe(expected[0]);
         expect(parseFloat(item.bottom), item.id + " bottom").toBe(expected[1]);
       }
-      for (const [from, to, mobileGap] of [["signatures", "builder", 120], ["builder", "multi-day", 128], ["multi-day", "reviews", 104], ["reviews", "special-occasions", 96], ["special-occasions", "why-yes", 96], ["plan-map", "journal", 96]] as const) {
+      for (const [from, to, mobileGap] of [["signatures", "builder", 128], ["builder", "multi-day", 128], ["multi-day", "reviews", 128], ["reviews", "special-occasions", 128], ["special-occasions", "why-yes", 128], ["plan-map", "journal", 128]] as const) {
         const gap = await page.evaluate(([from, to]) => {
           const a = document.querySelector("#" + from + " > .container-x")!.getBoundingClientRect();
           const b = document.querySelector("#" + to + " > .container-x")!.getBoundingClientRect();
           return b.top - a.bottom;
         }, [from, to]);
-        const expected = width < 768 ? mobileGap : 160;
+        const expected = width < 768 ? mobileGap : 192;
         expect(gap, from + " → " + to).toBeGreaterThanOrEqual(expected - 2);
         expect(gap, from + " → " + to).toBeLessThanOrEqual(expected + 4);
         // Also measure visible content, rather than just wrapper padding.
@@ -185,7 +184,9 @@ test.describe("homepage conversion paths", () => {
         }, [from, to]);
         expect(visibleGap, from + " → " + to + " actual content").toBeGreaterThanOrEqual(expected - 2);
       }
-      for (const id of ["signatures", "multi-day"]) {
+      const gutter = await page.locator("#signatures > .container-x").evaluate(el => getComputedStyle(el).paddingLeft);
+      expect(gutter).toBe(width <= 360 ? "16px" : width < 768 ? "24px" : "48px");
+      for (const id of ["signatures", "builder", "multi-day"]) {
         const gaps = await page.locator("#" + id + " .home-major-intro").evaluate((intro) => {
           const label = intro.querySelector(".scene-atmosphere")!.getBoundingClientRect();
           const title = intro.querySelector("h2")!.getBoundingClientRect();
@@ -202,7 +203,8 @@ test.describe("homepage conversion paths", () => {
         expect(gaps.copy, id + " title/copy").toBeLessThanOrEqual(21);
         const offsets = await page.locator("#" + id + " .home-major-intro").evaluate((intro) => {
           const center = intro.getBoundingClientRect().left + intro.getBoundingClientRect().width / 2;
-          return Array.from(intro.querySelectorAll(".motion-split-line")).map((line) => {
+          if (innerWidth >= 1024 && intro.classList.contains("home-editorial-intro--rail")) return [0];
+          return Array.from(intro.querySelectorAll(".motion-split-line, .scene-atmosphere, p")).map((line) => {
             const rect = line.getBoundingClientRect();
             return Math.abs(rect.left + rect.width / 2 - center);
           });
@@ -240,6 +242,7 @@ test.describe("homepage conversion paths", () => {
       const final = page.locator("#home-final-cta");
       await final.scrollIntoViewIfNeeded();
       await page.evaluate(() => document.fonts.ready);
+      await expect(page.locator("#home-faq-content .homepage-faq-trigger").first()).toHaveCSS("font-size", "16px");
       const moreFaq = page.getByTestId("home-more-faqs");
       if ((await moreFaq.getAttribute("open")) === null) await moreFaq.locator("summary").click();
       for (const state of ["closed", "open"]) {
@@ -250,7 +253,7 @@ test.describe("homepage conversion paths", () => {
           const rect = (q: string) => document.querySelector(q)!.getBoundingClientRect();
           const faq = rect("#home-faq-content"), rule = rect(".home-final-rule"), title = rect("#home-final-title"), copy = rect(".home-final-intro > p"), actions = rect(".home-final-actions");
           return { seam: Math.round(rule.top - faq.bottom), headingGap: Math.round(title.top-rule.bottom), copyGap: Math.round(copy.top-title.bottom), actionGap: Math.round(actions.top-copy.bottom) };
-        })).toEqual({ seam: width < 768 ? 96 : 80, headingGap: 24, copyGap: width < 768 ? 20 : 16, actionGap: width < 768 ? 32 : 24 });
+        })).toEqual({ seam: width < 768 ? 96 : 128, headingGap: 24, copyGap: 20, actionGap: 32 });
         const buttons = final.locator(".home-final-actions > .premium-cta");
         await expect(buttons).toHaveCount(2);
         const sizes = await buttons.evaluateAll(nodes => nodes.map(node => {

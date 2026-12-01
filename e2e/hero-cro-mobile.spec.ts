@@ -12,8 +12,12 @@ test("mobile hero CTAs are tappable and Travel Designer remains reachable", asyn
   await page.waitForFunction(() => (window as Window & { __APP_READY__?: boolean }).__APP_READY__ === true, undefined, { timeout: 30_000 });
   const hero = page.locator('[data-section="hero"]');
   const descriptor = hero.locator('[data-hero-field="subheadline"]');
-  await expect(descriptor).toBeVisible();
   await expect(descriptor).toHaveText(HERO_COPY.subheadline);
+  await expect(descriptor).toHaveClass("sr-only");
+  await expect(descriptor).toHaveCSS("position", "absolute");
+  await expect(descriptor).toHaveCSS("overflow", "hidden");
+  await expect(descriptor).toHaveCSS("width", "1px");
+  await expect(descriptor).toHaveCSS("height", "1px");
 
   // The current premium hero exposes TWO direct actions. Travel Designer
   // belongs in its own commercial section, not an invented

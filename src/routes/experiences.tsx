@@ -257,9 +257,9 @@ function TourCard({
         />
       </Link>
 
-      <div className="experience-card-content flex flex-1 flex-col p-4 md:px-6 md:pb-6 md:pt-6">
+      <div className="experience-card-content editorial-product-card-body flex flex-1 flex-col">
         <h3
-          className="experience-card-title t-h3 text-[color:var(--charcoal)] md:min-h-[3.1rem]"
+          className="experience-card-title text-[color:var(--charcoal)] md:min-h-[3.1rem]"
         >
           <Link
             to="/tours/$tourId"
@@ -277,7 +277,7 @@ function TourCard({
           location={tour.region}
         />
 
-        <p className="experience-card-promise mt-4 text-[14px] leading-[1.6] text-[color:var(--charcoal-soft)] md:min-h-[2.9rem] md:text-[14.5px] md:leading-[1.62]">
+        <p className="experience-card-promise editorial-product-card-copy mt-4 text-[color:var(--charcoal-soft)] md:min-h-[2.9rem]">
           {teaser}
         </p>
 

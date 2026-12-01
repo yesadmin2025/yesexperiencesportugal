@@ -8,6 +8,7 @@ const tourRoute = read("src/routes/tours.$tourId.tsx");
 const styles = read("src/styles.css");
 const home = read("src/routes/index.tsx");
 const journey = read("src/components/home/RecentJourney.tsx");
+const intro = read("src/components/ui/EditorialChapterIntro.tsx");
 const proposal = read("src/routes/proposal-in-portugal.tsx");
 const composition = read("src/components/booking/CompositionField.tsx");
 
@@ -78,17 +79,19 @@ describe("shared public label -> title breath contract", () => {
 
 describe("homepage story motion", () => {
   it("Signature title reveals as two intentional lines", () => {
-    expect(home).toMatch(/home-story-intro/);
+    expect(home).toMatch(/<EditorialChapterIntro/);
+    expect(intro).toMatch(/home-story-intro/);
+    expect(intro).toMatch(/<SplitLines/);
     const block = home.slice(home.indexOf('id="signatures-title"'));
     expect(block).toMatch(/"Designed by us\."/);
     expect(block).toMatch(/Made personal by you\./);
   });
 
   it("Travel Designer title reveals as two lines with one concise supporting beat", () => {
-    expect(journey).toMatch(/home-story-intro/);
-    expect(journey).toMatch(/"Portugal, "/);
+    expect(journey).toMatch(/<EditorialChapterIntro/);
+    expect(journey).toMatch(/"Portugal,"/);
     expect(journey).toMatch(/written around you\./);
-    expect(journey.match(/story-beat/g)?.length ?? 0).toBe(1);
+    expect(intro.match(/story-beat/g)?.length ?? 0).toBe(1);
     expect(journey).toContain("Private multi-day journeys across Portugal, thoughtfully designed around your interests and pace.");
     expect(journey).toContain("Every detail, brought together by your dedicated local Travel Designer.");
     expect(journey).toContain("Personally designed journeys");
@@ -104,9 +107,9 @@ describe("homepage story motion", () => {
     expect(journey).toMatch(/travel-file-settle/);
     expect(journey).toMatch(/home-pillars/);
     const contract = styles.slice(styles.indexOf("VISUAL STORYTELLING SYSTEM"));
-    expect(contract).toMatch(/transition-duration: 780ms/);
-    expect(contract).toMatch(/translate3d\(0, 26px, 0\)/);
-    expect(contract).toMatch(/translate3d\(0, 32px, 0\)/);
+    expect(contract).toContain("transition-duration: var(--editorial-reveal-duration)");
+    expect(contract).toContain("translate3d(0, var(--editorial-reveal-distance), 0)");
+    expect(styles).not.toContain(".signature-chapter-intro .motion-split-line");
     expect(contract).toMatch(/120ms/);
   });
 
