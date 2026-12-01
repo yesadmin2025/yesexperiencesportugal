@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { SiteLayout } from "@/components/SiteLayout";
 import { FAQ } from "@/components/FAQ";
 import { CtaButton, CtaMotionArrow } from "@/components/ui/CtaButton";
+import { CtaPair } from "@/components/ui/CtaPair";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { SectionTitle } from "@/components/ui/SectionTitle";
 import { SplitLines } from "@/components/motion/SplitLines";
@@ -834,11 +835,11 @@ function HomePage() {
                   driving times and live pricing, and reserve instantly. Local support on WhatsApp.
                 </p>
 
-                <div className="reveal-stagger mt-8 md:mt-6 flex flex-wrap gap-x-5 gap-y-4">
+                <CtaPair justify="start" className="home-chapter-actions reveal-stagger mt-8 md:mt-6">
                   <CtaButton to="/studio" variant="primary">
                     {CTA_LABELS.studioSection}
                   </CtaButton>
-                </div>
+                </CtaPair>
               </div>
 
               <div className="reveal lg:col-span-7 lg:order-2 order-2">
