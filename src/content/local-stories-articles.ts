@@ -1016,11 +1016,11 @@ export const LOCAL_STORIES_ARTICLES: LocalStoryArticle[] = [
     slug: "alentejo-wine-tour-from-lisbon",
     title: "Alentejo Wine Tour from Lisbon: Évora, Cork & Cellars",
     metaDescription:
-      "A private Alentejo wine tour from Lisbon — Évora's UNESCO old town, two family wineries, a cork stop and a long Alentejo lunch. Door-to-door.",
+      "Private Alentejo wine tour from Lisbon: Évora’s UNESCO old town, two selected wineries, cork traditions and hotel pickup. Lunch at your own expense.",
     h1: "Alentejo Wine Tour from Lisbon — wine, cork & Évora",
     eyebrow: "Lisbon · Alentejo wine country",
     standfirst:
-      "Two family wineries, a cork tradition stop and Évora's UNESCO old town — at the unhurried pace of Alentejo.",
+      "Two selected wineries, a cork tradition stop and Évora’s UNESCO old town, on a private 9–11-hour day. Lunch is at your own expense.",
     sections: [
       {
         heading: "Portugal's most underrated wine region — and the slowest.",
@@ -1028,7 +1028,7 @@ export const LOCAL_STORIES_ARTICLES: LocalStoryArticle[] = [
       },
       {
         heading: "Cork, two wineries, Évora old town, long lunch.",
-        body: "We open with a cork tradition stop, taste at two family wineries — one with restaurant, one with cellars — and walk Évora's cobbled center past the Roman Temple and the Chapel of Bones. Lunch is unhurried, somewhere local, somewhere honest.",
+        body: "The [private Évora & Alentejo Signature](/tours/evora-alentejo) includes two selected winery visits and tastings, the Roman Temple, Chapel of Bones and a traditional cork-production visit. We can recommend or reserve a local restaurant; lunch is at your own expense. Check dates, current group prices and inclusions on the tour page.",
       },
       {
         heading: "Your driver-guide, your pace.",
@@ -1036,7 +1036,7 @@ export const LOCAL_STORIES_ARTICLES: LocalStoryArticle[] = [
       },
       {
         heading: "The wines are bigger here — and so is the landscape.",
-        body: "Alentejo reds are Portugal's most recognized: full, warm, built for the table. Around Évora, family estates pour them under cork oaks and old olive trees, and some cellars still ferment in clay talhas the way the Romans did. The drive east is part of the day — the plains open up, the light changes, and the pace of Lisbon falls away.",
+        body: "Alentejo reds are Portugal's most recognized: full, warm, built for the table. Around Évora, estates pour them under cork oaks and old olive trees. For clay-amphora winemaking, choose the separate [Roman Heritage & Talha Wine Signature](/tours/roman-heritage-alentejo); talha is not part of the Évora route. The drive east is part of the day — the plains open up, the light changes, and the pace of Lisbon falls away.",
       },
       {
         heading: "Who this day suits — and who should choose Arrábida instead.",
@@ -1059,7 +1059,7 @@ export const LOCAL_STORIES_ARTICLES: LocalStoryArticle[] = [
     faq: [
       {
         q: "How long is an Alentejo wine tour from Lisbon?",
-        a: "A full day — Évora is around ninety minutes east of Lisbon, and the day runs roughly eleven hours door to door with wineries, lunch and the old town.",
+        a: "Allow 9–11 hours door to door, depending on the route and timing. Lunch is at your own expense.",
       },
       {
         q: "Is the Alentejo worth the longer drive?",
@@ -1071,7 +1071,7 @@ export const LOCAL_STORIES_ARTICLES: LocalStoryArticle[] = [
       },
     ],
     datePublished: "2026-07-07",
-    dateModified: "2026-09-27",
+    dateModified: "2026-12-02",
   },
   {
     slug: "evora-alentejo-wine-tour",
@@ -2534,7 +2534,7 @@ export const LOCAL_STORIES_ARTICLES: LocalStoryArticle[] = [
   },
   {
     slug: "portugal-tours-for-seniors",
-    title: "Portugal Tours for Seniors — Private, Unhurried Days",
+    title: "Private Portugal Tours for Seniors | Travel at Your Pace",
     metaDescription:
       "Private Portugal tours for seniors and older travelers: door-to-door pickup, one private car, your own pace and days of any length. Book online.",
     h1: "Portugal Tours for Seniors, at an Unhurried Pace",
@@ -2558,7 +2558,7 @@ export const LOCAL_STORIES_ARTICLES: LocalStoryArticle[] = [
       },
       {
         heading: "Easy days to begin with.",
-        body: "Wine and cheese days in Arrábida and Azeitão, the Sintra and Cascais coast road, and Óbidos with Nazaré are good first choices. If you have a longer stay, the Travel Designer can shape a multi-day journey at the same unhurried pace.",
+        body: "Consider the [Arrábida wine day](/tours/arrabida-wine-allinclusive) for an included lunch, the [Azeitão cheese and wine day](/tours/azeitao-cheese) for a hands-on workshop, or [Fátima, Nazaré and Óbidos](/tours/fatima-nazare-obidos) for heritage and coast. These are full-day Signatures; ask us about shorter or adapted days before booking. For a longer stay, our [Portugal Travel Designer](/portugal-travel-designer) can shape a multi-day journey around your pace. Tell us about mobility needs in advance so we can confirm suitable stops and access.",
       },
     ],
     ctaLead:
@@ -2591,6 +2591,7 @@ export const LOCAL_STORIES_ARTICLES: LocalStoryArticle[] = [
       },
     ],
     datePublished: "2026-09-28",
+    dateModified: "2026-12-02",
   },
   {
     slug: "portugal-in-november-december",

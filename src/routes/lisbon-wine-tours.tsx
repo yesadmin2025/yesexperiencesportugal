@@ -64,7 +64,7 @@ const REGIONS = [
   },
   {
     name: "Évora & the Alentejo",
-    body: "Ninety minutes inland: cork oaks, marble villages and wine still fermented in clay amphorae — talha, a practice inherited from the Romans and kept alive by a handful of families.",
+    body: "Around ninety minutes inland: Évora’s UNESCO historic center, cork traditions and two selected Alentejo wineries. For traditional clay-amphora wines, choose the separate Vidigueira & Vinho de Talha route.",
   },
   {
     name: "Vidigueira & Vinho de Talha",
@@ -158,9 +158,7 @@ function LisbonWineTours() {
             </SectionTitle.Em>
           </SectionTitle>
           <p className="page-header-support mt-6 text-[16px] md:text-[17px] leading-[1.8] text-[color:var(--charcoal-soft)]">
-            Choose between four private wine experiences in Arrábida, Azeitão and Alentejo, with
-            winery visits, tastings, hotel pickup and your own local guide. Lunch is included only
-            where stated on the individual tour. Compare the routes, check prices and choose a date.
+            Compare four private wine tours from Lisbon with hotel pickup, tastings and your own local guide. Choose Arrábida for two wineries and included lunch, Azeitão for cheese-making, Évora for heritage and estate wines, or Vidigueira for traditional talha wine. Lunch is included only where stated on the individual tour. Check live dates and group prices.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <CtaButton href="#reserve">Reserve a wine day</CtaButton>
