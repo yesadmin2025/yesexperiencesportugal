@@ -160,6 +160,26 @@ test.describe("robots.txt + sitemap.xml canonical guardrails", () => {
     const dupes = locs.filter((l, i) => locs.indexOf(l) !== i);
     expect(dupes, `duplicate image-sitemap <loc> entries: ${dupes.join(", ")}`).toEqual([]);
 
+    expect(xml).not.toContain("<image:title>");
+    expect(xml).not.toContain("<image:caption>");
+    const imageBlocks = Array.from(xml.matchAll(/<url>([\s\S]*?)<\/url>/g));
+    expect(imageBlocks.length).toBe(locs.length);
+    for (const [, block] of imageBlocks) {
+      const images = Array.from(block.matchAll(/<image:loc>([^<]+)<\/image:loc>/g), (m) => m[1]);
+      expect(images.length, "each public tour has a stable image").toBeGreaterThan(0);
+      expect(new Set(images).size).toBe(images.length);
+      for (const image of images) {
+        const url = new URL(image);
+        expect(url.origin).toBe(CANONICAL_ORIGIN);
+        expect(url.search).toBe("");
+        expect(url.hash).toBe("");
+        expect(url.pathname).not.toContain("/storage/v1/");
+      }
+      if (/\/tours\/(wild-beaches-picnic|tiles-workshop|evora-alentejo)<\/loc>/.test(block)) {
+        expect(images.length, "previously underrepresented galleries include current photos").toBeGreaterThanOrEqual(5);
+      }
+    }
+
     for (const loc of locs) {
       expect(
         loc.startsWith(`${CANONICAL_ORIGIN}/tours/`),

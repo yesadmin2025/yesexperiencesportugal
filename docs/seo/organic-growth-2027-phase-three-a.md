@@ -1,0 +1,9 @@
+# Organic Growth 2027 — Phase 3A: permanent image sitemap (2026-12-02)
+
+Baseline: public image sitemap HTTP 200, 12 tours and 48 image references. All 12 public tour pages returned HTTP 200 in mobile HTML audit. Each page contains references matching five permanent same-origin curated gallery assets, with an additional locally curated Southwest cover. These are HTML reference observations, not proof that each image independently returns image bytes or is indexed. The three underrepresented tours Wild Beaches, Azulejos and Évora previously each had only one image in the sitemap.
+
+Use the existing public gallery resolver and permanent metadata/fallback cover; remove obsolete image:title and image:caption tags. Retain canonical tour URLs, current visual galleries, preload and structured data, pricing, checkout and schema review policies. Filter out tokenized, signed, external, non-image and storage API URLs. The private admin upload pipeline and bucket permissions are unchanged. Add regression assertions for stable same-origin images, deduplication and recovery of the three underrepresented galleries.
+
+After CI and publication: fetch live sitemap, verify each image response's HTTP status and image content type, compare with rendered page image sources, and check robots.txt. Only then resubmit the image sitemap if needed. No promise of indexing or ranking.
+
+Phase 3B remains separate: stable delivery of individually approved admin-uploaded gallery photos, with authorization and cache/invalidation review. Do not expose the private bucket or place expiring signed URLs in persistent SEO metadata. Align social/JSON-LD images and descriptive alt text only after checking actual image content, hero selection and performance.
