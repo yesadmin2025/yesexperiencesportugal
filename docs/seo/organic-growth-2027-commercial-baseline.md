@@ -1,0 +1,9 @@
+# Organic Growth 2027 — commercial discovery baseline (2026-12-02)
+
+GSC finalized web search: Nov 2–29 vs Oct 5–Nov 1: impressions 11,161 vs 9,208; clicks 150 vs 123; CTR 1.344% vs 1.336%; mean position 13.36 vs 13.08. This baseline predates the Dec 2 release. Corporate reinspection PASS at 15:04:36Z, canonical self; Experiences, Studio and Tróia guide also recovered. All 12 public Signature tours previously inspected PASS. Do not modify recovered URLs solely to induce crawling.
+
+Page opportunities in Nov 2–29: regions 2,825 impressions/5 clicks, position 7.44, predominantly informational queries; how-many-days 793/8; best-wine-tours-from-lisbon 438/1; seniors 381/2; corporate 318/0; day-tours 206/1; travel-designer 177/0; proposal 213/9. Query samples are incomplete. No inference of actual revenue. Existing regions page already has direct answers and commercial CTAs, so avoid another immediate rewrite. Travel Designer already has a visible enquiry form and flexible itinerary copy; monitor before another change.
+
+Verified live EN/PT day-tour metadata still advertises Douro and instant confirmation. Current public Signature catalog contains no Douro day product; bespoke journeys are a separate service. Correct only the two descriptions to reflect existing regions and comparing dates, prices and pickup details; unify EN search/social copy. Do not change titles, visible design, products, prices, booking behavior, reviews, schema, canonical or hreflang. The change does not withdraw any actual booking guarantee; it avoids promising one in generic metadata without validating every product. CI and production verification required. No claim of CTR improvement.
+
+Remaining: GA4 conversion attribution, private-gallery stable approved assets, outreach, recrawl of newly published metadata.

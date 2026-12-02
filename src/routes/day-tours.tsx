@@ -18,6 +18,8 @@ import { PriceEur } from "@/components/ui/PriceEur";
 import { signatureDurationLabel } from "@/lib/tourContent";
 import ogSocialImg from "@/assets/hero-coast.jpg";
 
+const DAY_TOURS_DESCRIPTION = "Book private day tours from Lisbon to Arrábida, Setúbal, Sintra, Évora and the Atlantic coast. Compare itineraries, pickup details, prices and dates.";
+
 export const Route = createFileRoute("/day-tours")({
   head: () => ({
     meta: [
@@ -25,7 +27,7 @@ export const Route = createFileRoute("/day-tours")({
       {
         name: "description",
         content:
-          "Private day tours from Lisbon — Arrábida wine country, Setúbal, Sintra, Évora and the Douro. Your group only, hotel pickup, instant confirmation.",
+          DAY_TOURS_DESCRIPTION,
       },
       {
         property: "og:title",
@@ -34,7 +36,7 @@ export const Route = createFileRoute("/day-tours")({
       {
         property: "og:description",
         content:
-          "Private day tours across Portugal — Arrábida, Setúbal, Sintra, Évora and the Douro. Your group only, hotel pickup.",
+          DAY_TOURS_DESCRIPTION,
       },
       { property: "og:url", content: "https://yesexperiencesportugal.com/day-tours" },
       { property: "og:type", content: "website" },
