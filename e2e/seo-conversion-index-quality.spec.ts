@@ -73,7 +73,7 @@ test.describe("SEO conversion and index-quality guardrails", () => {
   }
 
   for (const [path, title] of [
-    ["/lisbon-wine-tours", /Private Lisbon Wine Tours/],
+    ["/lisbon-wine-tours", /Lisbon Wine Tours \| Private Arrábida & Alentejo Days \| YES/],
     ["/regions-of-portugal", /7 Regions of Portugal/],
     ["/portugal-tours", /Private Tours in Portugal/],
     ["/portugal-travel-designer", /Custom Private Journeys/],

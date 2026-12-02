@@ -30,7 +30,7 @@ import arrabidaWineImage from "@/assets/tours/arrabida-wine-allinclusive/hero.jp
 
 const PATH = "/lisbon-wine-tours";
 const PAGE_URL = `${WEBSITE_URL}${PATH}`;
-const TITLE = "Private Lisbon Wine Tours | Wineries, Tastings & Pickup";
+const TITLE = "Lisbon Wine Tours | Private Arrábida & Alentejo Days | YES";
 
 const crumbs = [
   { name: "Home", path: "/" },

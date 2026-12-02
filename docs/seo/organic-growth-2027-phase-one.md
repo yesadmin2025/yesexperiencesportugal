@@ -4,7 +4,7 @@ Baseline: Search Console, 2026-11-01 to 2026-11-28, finalized web search. US 2,5
 
 Intent ownership (preserve existing canonical URLs and redirects):
 - /local-stories/best-wine-tours-from-lisbon: editorial comparison, research intent; keep existing links to products and hub.
-- /lisbon-wine-tours: commercial comparison, booking intent; no new competing pages.
+- /lisbon-wine-tours: commercial comparison, booking intent; retain the existing protected branded SERP title, improve visible content and contextual links; no new competing pages.
 - /tours/arrabida-wine-allinclusive: specific bookable Arrábida product.
 - /local-stories/alentejo-wine-tour-from-lisbon: regional planning; /tours/evora-alentejo: bookable product; /tours/roman-heritage-alentejo: distinct talha experience.
 - /regions-of-portugal: seven tourism regions, informational; /portugal-tours: commercial inventory; /portugal-travel-designer: bespoke multiday journeys.
