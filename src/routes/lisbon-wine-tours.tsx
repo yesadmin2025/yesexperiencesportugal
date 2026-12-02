@@ -158,7 +158,7 @@ function LisbonWineTours() {
             </SectionTitle.Em>
           </SectionTitle>
           <p className="page-header-support mt-6 text-[16px] md:text-[17px] leading-[1.8] text-[color:var(--charcoal-soft)]">
-            Compare four private wine tours from Lisbon with hotel pickup, tastings and your own local guide. Choose Arrábida for two wineries and included lunch, Azeitão for cheese-making, Évora for heritage and estate wines, or Vidigueira for traditional talha wine. Check live dates, group prices and each day’s inclusions.
+            Compare four private wine tours from Lisbon with hotel pickup, tastings and your own local guide. Choose Arrábida for two wineries and included lunch, Azeitão for cheese-making, Évora for heritage and estate wines, or Vidigueira for traditional talha wine. Lunch is included only where stated on the individual tour. Check live dates and group prices.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <CtaButton href="#reserve">Reserve a wine day</CtaButton>
