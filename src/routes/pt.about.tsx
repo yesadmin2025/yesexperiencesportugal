@@ -1,5 +1,5 @@
 import { localeAlternateLinks } from "@/i18n/seo";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { breadcrumbLd, jsonLdScript } from "@/lib/jsonld";
 import { SiteLayout } from "@/components/SiteLayout";
 import { Eyebrow } from "@/components/ui/Eyebrow";
@@ -302,7 +302,7 @@ function Page() {
               <p className="mt-2 font-display text-lg">{REVIEW_CERTIFICATE.ratingValue}/5 · {REVIEW_COUNT_DISPLAY} avaliações</p>
               <p className="mt-1 text-sm text-[color:var(--charcoal-soft)]">
                 Avaliações verificadas de hóspedes em Tripadvisor, Viator, Google, GetYourGuide e
-                outras plataformas de viagens.
+                outras plataformas de viagens. <Link to="/pt/reviews" className="underline underline-offset-4 text-[color:var(--teal)]">Leia as avaliações da YES Experiences Portugal</Link>.
               </p>
             </div>
             <div>

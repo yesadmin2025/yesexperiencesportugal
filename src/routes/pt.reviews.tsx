@@ -7,7 +7,9 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Star } from "lucide-react";
 import { SiteLayout } from "@/components/SiteLayout";
 import { Eyebrow } from "@/components/ui/Eyebrow";
-import { SectionTitle } from "@/components/ui/SectionTitle";
+import { SectionTitle, sectionTitleClassName } from "@/components/ui/SectionTitle";
+import { SOCIAL } from "@/config/business-nap";
+import { reviewSourceUrl } from "@/lib/review-source-url";
 import { CtaButton } from "@/components/ui/CtaButton";
 import { getReviewsPageData } from "@/lib/reviews.functions";
 import { GuestReviewForm } from "@/components/reviews/GuestReviewForm";
@@ -29,9 +31,9 @@ export const Route = createFileRoute("/pt/reviews")({
   // Server-rendered: every card is in the initial HTML.
   loader: async () => getReviewsPageData(),
   head: ({ loaderData }) => {
-    const title = "Avaliações de clientes — Tours privados em Portugal pela YES";
+    const title = "Avaliações YES Experiences Portugal | Experiências de clientes";
     const description =
-      "Avaliações verificadas de clientes no Viator, Tripadvisor, GetYourGuide e submissões diretas para os nossos tours privados a partir de Lisboa.";
+      "Leia avaliações da YES Experiences Portugal, descubra experiências privadas por região e consulte fontes independentes de opiniões de clientes.";
     const meta = [
       ...socialImageMeta(),
       { title },
@@ -112,9 +114,9 @@ function ReviewsPage() {
         <header className="page-hero public-page-header reveal">
           <div className="container-x max-w-3xl text-center">
             <Eyebrow flank>Avaliações reais de clientes</Eyebrow>
-            <SectionTitle as="h1" size="anchor" spacing="loose">
-              O que os clientes <SectionTitle.Em>realmente</SectionTitle.Em> dizem.
-            </SectionTitle>
+            <h1 className={sectionTitleClassName("anchor", "loose")}>
+              Avaliações da <SectionTitle.Em>YES Experiences Portugal.</SectionTitle.Em>
+            </h1>
             {global.total_reviews >= 25 && (
               <p className="page-header-support mt-6 font-serif italic text-[1.1rem] md:text-[1.25rem] leading-[1.55] text-[color:var(--charcoal-soft)]">
                 <span className="tabular-nums">{global.total_reviews.toLocaleString("pt-PT")}</span>{" "}
@@ -128,8 +130,11 @@ function ReviewsPage() {
                 em várias plataformas.
               </p>
             )}
-            <p className="page-header-secondary mt-4 font-sans text-[12.5px] text-[color:var(--charcoal-soft)]">
-              Baseado em avaliações verificadas de clientes nas principais plataformas de reservas.
+            <p className="page-header-secondary mt-4 font-sans text-[12.5px] text-[color:var(--charcoal-soft)]" data-testid="review-source-context">
+              Consulte opiniões selecionadas por experiência e a coleção mais abrangente de avaliações no{" "}
+              <a href={SOCIAL.trustindex} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 text-[color:var(--teal)]">Trustindex</a>.
+              {" "}Conheça <Link to="/pt/about" className="underline underline-offset-4 text-[color:var(--teal)]">a nossa equipa local</Link> e a ficha turística no{" "}
+              <a href={SOCIAL.visitportugal} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 text-[color:var(--teal)]">VisitPortugal</a>.
             </p>
           </div>
         </header>
@@ -173,9 +178,11 @@ function ReviewsPage() {
                             <div className="flex items-center justify-between gap-3">
                               <Stars rating={r.rating} />
                               <span className="font-sans text-[11px] uppercase tracking-[0.22em] text-[color:var(--charcoal-soft)]">
-                                {r.is_first_party
-                                  ? "Cliente verificado"
-                                  : `via ${SOURCE_LABEL[r.source]}`}
+                                {r.is_first_party ? "Cliente verificado" : reviewSourceUrl(r.source, r.source_url) ? (
+                                  <a href={reviewSourceUrl(r.source, r.source_url)!} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4" data-testid="review-source-link">
+                                    via {SOURCE_LABEL[r.source]}
+                                  </a>
+                                ) : `via ${SOURCE_LABEL[r.source]}`}
                               </span>
                             </div>
                             {r.title && (
