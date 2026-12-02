@@ -336,6 +336,51 @@ function PressPage() {
           <CopyBlock label="Long">{COMPANY_LONG}</CopyBlock>
         </section>
 
+        {/* Independent editorial references: original historical accounts, not awards. */}
+        <section className="reveal mt-14" aria-labelledby="editorial-coverage">
+          <h2 id="editorial-coverage" className="font-display text-xl font-semibold">
+            Independent travel writing
+          </h2>
+          <p className="mt-2 text-sm text-[color:var(--charcoal)]/70">
+            Wine With Our Family, an independent wine and travel blog, documented its experiences with YES Experiences Portugal in Setúbal and Alentejo and mentioned us in its Portugal travel advice. Read the original articles below. These are historical accounts; current itineraries and inclusions are listed on our experience pages.
+          </p>
+          <ul className="mt-4 space-y-4 text-[15px] leading-relaxed">
+            {[
+              {
+                title: "Exploring the Alentejo wine region in a day",
+                href: "https://www.winewithourfamily.com/post/best-way-portugal-s-alentejo-wine-region-in-a-day",
+                description: "A first-hand account of a day visiting Alentejo wineries with YES.",
+              },
+              {
+                title: "A day in the Setúbal wine region",
+                href: "https://www.winewithourfamily.com/post/great-day-lisbon-s-setubal-wine-region",
+                description: "A travel account of the wineries and local guiding on a Setúbal wine tour.",
+              },
+              {
+                title: "Portugal travel tips beyond the guidebooks",
+                href: "https://www.winewithourfamily.com/post/tips-portugal-guidebooks-may-not-tell-you",
+                description: "Practical travel advice, including choosing a wine tour in Portugal.",
+              },
+            ].map((article) => (
+              <li key={article.href}>
+                <a href={article.href} target="_blank" rel="noopener noreferrer" className="text-[color:var(--teal)] underline underline-offset-4">
+                  {article.title}
+                </a>
+                <p className="mt-1 text-[13.5px] text-[color:var(--charcoal)]/75">{article.description}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-5 text-sm text-[color:var(--charcoal)]/75">
+            For official tourism directory information, see our{" "}
+            <a href="https://www.visitportugal.com/en/content/yesexperiences-portugal" target="_blank" rel="noopener noreferrer" className="text-[color:var(--teal)] underline underline-offset-4">
+              VisitPortugal listing
+            </a>. For current routes and inclusions, compare our{" "}
+            <Link to="/lisbon-wine-tours" className="text-[color:var(--teal)] underline underline-offset-4">
+              private wine tours from Lisbon
+            </Link>.
+          </p>
+        </section>
+
         {/* Editorial partner citation — prose one-liner. */}
         <section className="reveal mt-14">
           <h2 className="font-display text-xl font-semibold">Suggested wording for partners</h2>
