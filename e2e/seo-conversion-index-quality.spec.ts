@@ -72,6 +72,34 @@ test.describe("SEO conversion and index-quality guardrails", () => {
     });
   }
 
+  for (const [path, title] of [
+    ["/lisbon-wine-tours", /Private Lisbon Wine Tours/],
+    ["/regions-of-portugal", /7 Regions of Portugal/],
+    ["/portugal-tours", /Private Tours in Portugal/],
+    ["/portugal-travel-designer", /Custom Private Journeys/],
+    ["/local-stories/portugal-tours-for-seniors", /Private Portugal Tours for Seniors/],
+  ] as const) {
+    test(`${path} retains a unique canonical and search-intent title`, async ({ page }) => {
+      const response = await page.goto(path);
+      expect(response?.status()).toBe(200);
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", canonicalHref(path));
+      expect(await robotsContent(page)).not.toContain("noindex");
+      await expect(page).toHaveTitle(title);
+      await expect(page.locator("h1")).toHaveCount(1);
+    });
+  }
+
+  test("Wine and Portugal hubs retain accurate commercial links", async ({ page }) => {
+    await page.goto("/portugal-tours");
+    await expect(page.getByRole("link", { name: "private wine tours from Lisbon", exact: true }).first()).toHaveAttribute("href", "/lisbon-wine-tours");
+    await page.goto("/lisbon-wine-tours");
+    await expect(page.locator('a[href="/tours/roman-heritage-alentejo"]').first()).toBeVisible();
+    await expect(page.getByText(/For traditional clay-amphora wines, choose the separate/)).toBeVisible();
+    await page.goto("/local-stories/alentejo-wine-tour-from-lisbon");
+    await expect(page.getByText(/lunch is at your own expense/i).first()).toBeVisible();
+    await expect(page.locator('a[href="/tours/evora-alentejo"]').first()).toBeVisible();
+  });
+
   test("Tailor pages keep their intentional noindex guard", async ({ page }) => {
     const response = await page.goto("/tours/arrabida-wine-allinclusive/tailor");
     expect(response?.status()).toBe(200);

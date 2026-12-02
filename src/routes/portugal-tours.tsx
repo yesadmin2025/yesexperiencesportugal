@@ -12,9 +12,9 @@ const BASE_URL = "https://yesexperiencesportugal.com";
 const PAGE_PATH = "/portugal-tours";
 const PAGE_URL = `${BASE_URL}${PAGE_PATH}`;
 
-const TITLE = "Private Portugal Tours | YES Experiences Portugal";
+const TITLE = "Private Tours in Portugal | Local Guides & Experiences";
 const DESCRIPTION =
-  "Private Portugal tours: Lisbon, Sintra, Arrábida, Alentejo and Douro days confirmed online, plus multi-day journeys shaped by a Travel Designer.";
+  "Explore private day tours in Lisbon, Sintra, Arrábida and Alentejo, or plan a custom multi-day Portugal journey with a local Travel Designer.";
 
 const articleJsonLd = {
   "@context": "https://schema.org",
@@ -152,7 +152,7 @@ function Page() {
                 We're a licensed Portuguese tour operator (RNAAT nº 31/2023) based in Sesimbra,
                 designing <strong className="font-medium">private Portugal tours</strong> for
                 travelers who want a real day, not a bus route. Every trip below is a real Signature
-                — run by us, priced with everything included, and confirmed in minutes.
+                or a sample multi-day itinerary. Signature prices and inclusions are shown before booking; custom journeys are individually quoted.
               </p>
               <p className="editorial-body mt-6">
                 Choose a private Portugal day: {" "}
@@ -161,7 +161,8 @@ function Page() {
                 <Link to="/studio" className="text-[color:var(--teal)] underline underline-offset-4 decoration-[color:var(--gold)]/60 hover:decoration-[color:var(--gold)]">design your day in the Studio</Link>{" "}
                 and confirm it online. For a multi-day journey, {" "}
                 <Link to="/portugal-travel-designer" className="text-[color:var(--teal)] underline underline-offset-4 decoration-[color:var(--gold)]/60 hover:decoration-[color:var(--gold)]">work with a Portugal Travel Designer</Link>.
-                Each experience is for your party only, at your pace, with a local on the ground.
+                Each experience is for your party only, at your pace, with a local on the ground. For wine lovers, compare our{" "}
+                <Link to="/lisbon-wine-tours" className="text-[color:var(--teal)] underline underline-offset-4 decoration-[color:var(--gold)]/60 hover:decoration-[color:var(--gold)]">private wine tours from Lisbon</Link>.
               </p>
 
               {REGIONS.map((r, i) => (

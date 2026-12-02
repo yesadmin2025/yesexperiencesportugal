@@ -9,7 +9,7 @@ import { PORTUGAL_REGION_GUIDES } from "@/content/portugal-region-guides";
 import douroImage from "@/assets/drift/dawn-douro.jpg";
 import { DirectAnswer } from "@/components/DirectAnswer";
 
-const title = "Regions of Portugal: 7 Regions & Where to Go";
+const title = "7 Regions of Portugal: Where to Go & What to See";
 const description = "Compare Portugal's seven travel regions, from Porto and Lisbon to Madeira and the Azores. Find places to visit and local guides to plan your route.";
 const url = "https://yesexperiencesportugal.com/regions-of-portugal";
 
@@ -55,7 +55,7 @@ function RegionsPage() {
         <header className="bg-[color:var(--ivory)] pb-12 pt-28 md:pb-20 md:pt-36">
           <div className="container-x max-w-4xl">
             <Eyebrow>Portugal · Place by place</Eyebrow>
-            <h1 className={sectionTitleClassName("anchor", "loose")}>Best places to visit in <SectionTitle.Em>Portugal</SectionTitle.Em>, region by region</h1>
+            <h1 className={sectionTitleClassName("anchor", "loose")}>The 7 regions of <SectionTitle.Em>Portugal</SectionTitle.Em>: where to go</h1>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-[color:var(--charcoal-soft)]">Compare seven travel regions: the North, Centro, Lisbon and the coast, Alentejo, Algarve, Madeira and the Azores. See the places covered in each, then follow the local guides to choose where your Portugal journey should take you.</p>
             <DirectAnswer>
               For Porto, the Douro and Minho, start with the North; for Coimbra, the central coast and mountain landscapes, explore Centro. Choose Lisbon and the coast for Sintra and the Atlantic, Alentejo for Évora and cork country, or the Algarve for cliffs and the Ria Formosa lagoon. Madeira and the Azores offer Atlantic island landscapes.
