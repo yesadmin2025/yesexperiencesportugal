@@ -80,3 +80,21 @@ describe("Commercial signature snippet accuracy", () => {
     expect(SIGNATURE_SEO["azeitao-cheese"].primaryKeyword).toBe("azeitao cheese making workshop");
   });
 });
+
+
+describe("Remaining public Signature snippet accuracy", () => {
+  it("distinguishes the coastal picnic from other generic day trips", () => {
+    const seo = SIGNATURE_SEO["wild-beaches-picnic"];
+    expect(seo.primaryKeyword).toBe("arrabida beach picnic from lisbon");
+    expect(seo.description).toContain("Beach stops depend on sea and weather conditions");
+    expect(seo.description).not.toMatch(/kayak|small.group/i);
+  });
+  it("communicates Sintra ticket choice rather than promising every attraction", () => {
+    expect(SIGNATURE_SEO["sintra-cascais"].description).toContain("two palace tickets or one palace plus a Colares wine visit");
+  });
+  it("communicates verified inclusions without altering protected titles", () => {
+    expect(SIGNATURE_SEO["troia-comporta"].description).toContain("Roman ruins admission");
+    expect(SIGNATURE_SEO["tomar-coimbra"].description).toContain("Joanina Library timed entry");
+    expect(SIGNATURE_SEO["southwest-vicentine-coast"].description).toContain("local guide and pickup");
+  });
+});

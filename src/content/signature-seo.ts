@@ -35,13 +35,13 @@ export const SIGNATURE_SEO: Record<string, SignatureSeoEntry> = {
       "A private wine day from Lisbon with family cellars, Setúbal Moscatel, market, lunch and door-to-door pickup.",
   },
   "wild-beaches-picnic": {
-    primaryKeyword: "day trips from lisbon",
-    supportingKeywords: ["arrabida day trip from lisbon", "lisbon coastal tour"],
+    primaryKeyword: "arrabida beach picnic from lisbon",
+    supportingKeywords: ["arrabida private coastal tour","sesimbra beach picnic","lisbon coastal day trip"],
     title: "Arrábida Beach Picnic from Lisbon — Private Day Trip",
     h1: "Private Arrábida beach picnic from Lisbon",
     opening: "Take a private day trip from Lisbon to Arrábida's coastal viewpoints and coves, with a beach picnic chosen at Livramento Market and time in Sesimbra.",
     description:
-      "A private Arrábida day trip from Lisbon with coastal viewpoints, hidden coves, a beach picnic of local produce and a relaxed Sesimbra finish.",
+      "Private Arrábida and Sesimbra coastal day from Lisbon with a regional beach picnic, local guide and hotel pickup. Beach stops depend on sea and weather conditions.",
     ogTitle: "Private Arrábida Day Trip with Beach Picnic",
     ogDescription:
       "Leave Lisbon for Arrábida viewpoints, quiet coves, a private beach picnic and a relaxed end in Sesimbra.",
@@ -101,7 +101,7 @@ export const SIGNATURE_SEO: Record<string, SignatureSeoEntry> = {
     h1: "Private Sintra and Cascais day tour from Lisbon",
     opening: "Choose one Sintra palace and a Colares wine visit, or two palaces, before Cabo da Roca and Cascais on a private day from Lisbon.",
     description:
-      "Private Sintra day tour from Lisbon with a flexible palace choice, Cabo da Roca, Cascais and either Colares wine or a second palace.",
+      "Private Sintra and Cascais day tour from Lisbon with pickup, Cabo da Roca and a choice of two palace tickets or one palace plus a Colares wine visit.",
     ogTitle: "Private Sintra & Cascais Day Tour from Lisbon",
     ogDescription:
       "Choose a Sintra palace, then continue privately to Cabo da Roca, Cascais and a Colares wine visit or second palace.",
@@ -113,7 +113,7 @@ export const SIGNATURE_SEO: Record<string, SignatureSeoEntry> = {
     h1: "Private Tróia and Comporta day trip from Lisbon",
     opening: "Cross the Sado by ferry to Tróia's Roman ruins, the Carrasqueira stilt pier, Comporta's Atlantic beaches and a local winery tasting.",
     description:
-      "Private Comporta day trip from Lisbon: Sado ferry, Tróia Roman ruins, Carrasqueira stilt pier, wild Atlantic beaches and winery tasting. Hotel pickup.",
+      "Private Tróia and Comporta day trip from Lisbon with Sado ferry, Roman ruins admission, winery tasting, Atlantic beaches and hotel pickup included.",
     ogTitle: "Private Tróia & Comporta Day Trip from Lisbon",
     ogDescription:
       "Cross the Sado by ferry for Roman ruins, the Carrasqueira stilt pier, Comporta beaches and a winery tasting.",
@@ -137,7 +137,7 @@ export const SIGNATURE_SEO: Record<string, SignatureSeoEntry> = {
     h1: "Private Tomar and Coimbra tour from Lisbon",
     opening: "Travel privately from Lisbon to Tomar's Convent of Christ and Coimbra's historic university and old town in one inland day.",
     description:
-      "Private day trip from Lisbon to Tomar’s Templar Convent of Christ and Coimbra’s ancient university, Joanina Library and old town.",
+      "Private Tomar and Coimbra day tour from Lisbon with Convent of Christ, Coimbra University, Joanina Library timed entry, tickets and a certified guide.",
     ogTitle: "Private Tomar & Coimbra Day Trip from Lisbon",
     ogDescription:
       "Explore Tomar’s Templar heritage and Coimbra’s university, library and old town with a private local guide.",
@@ -173,7 +173,7 @@ export const SIGNATURE_SEO: Record<string, SignatureSeoEntry> = {
     h1: "Private Vicentine Coast tour from Lisbon",
     opening: "Follow Portugal's southwest coast from Lisbon through Porto Covo and Vila Nova de Milfontes to protected Atlantic cliffs, Odeceixe and Aljezur.",
     description:
-      "Private day trip from Lisbon along the Vicentine Coast through Porto Covo, Milfontes, protected Atlantic cliffs, Odeceixe and Aljezur.",
+      "Private full-day tour from Lisbon along Portugal's Southwest Vicentine Coast, with Porto Covo, Milfontes, Odeceixe, Aljezur, local guide and pickup.",
     ogTitle: "Private Vicentine Coast Day Trip from Lisbon",
     ogDescription:
       "A long private coastal day through fishing villages, protected cliffs and the river-meets-ocean landscape at Odeceixe.",
