@@ -107,6 +107,19 @@ for (const route of ROUTES) {
     await page.waitForFunction(() => (window as Window & { __APP_READY__?: boolean }).__APP_READY__ === true, undefined, { timeout: 30_000 });
     await page.waitForLoadState("networkidle", { timeout: 10_000 }).catch(() => undefined);
 
+    if (route.name === "home") {
+      const covers = page.locator("#signatures a.he-image-cinema > img");
+      await expect(covers).toHaveCount(4);
+      for (const cover of await covers.all()) {
+        await expect(cover).toHaveAttribute("loading", "lazy");
+        await expect(cover).toHaveAttribute("fetchpriority", "low");
+      }
+      const heroPoster = page.locator('section[data-hero-cinematic] picture img');
+      await expect(heroPoster).toHaveAttribute("fetchpriority", "high");
+      await covers.first().scrollIntoViewIfNeeded();
+      await expect.poll(() => covers.first().evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0), { timeout: 15_000 }).toBe(true);
+    }
+
     await scrollThroughPage(page);
 
     // ── 1. Cumulative layout shift budget ───────────────────────────────
