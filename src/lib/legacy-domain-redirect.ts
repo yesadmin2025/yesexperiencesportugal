@@ -54,6 +54,7 @@ export const LEGACY_REDIRECT_MAP: Readonly<Record<string, string>> = {
   // Hubs
   "/tours": "/experiences",
   "/experiences": "/experiences",
+  "/our-experiences": "/experiences",
   "/day-tours": "/day-tours",
   "/multi-day": "/portugal-travel-designer",
   "/private-tours": "/portugal-tours",
@@ -87,6 +88,7 @@ export const LEGACY_REDIRECT_MAP: Readonly<Record<string, string>> = {
   "/tour/arrabida-boat": "/tours/arrabida-boat",
   "/tour/arrabida-boat-tour": "/tours/arrabida-boat",
   "/tour/tiles-workshop": "/tours/tiles-workshop",
+  "/tour/tiles-painting-workshop-with-wine-tasting-and-sesimbra-private-tour": "/tours/tiles-workshop",
   "/tour/sintra-cascais": "/tours/sintra-cascais",
   "/tour/sintra-tour": "/tours/sintra-cascais",
   "/tour/sintra-day-trip": "/tours/sintra-cascais",
