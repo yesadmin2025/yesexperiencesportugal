@@ -5,7 +5,7 @@
  * reviewed-experience list data. It intentionally emits no self-serving
  * Organization AggregateRating or Review schema.
  *
- * Read-only. No external review links — guests stay on site.
+ * Source links use the stored platform URL only when its host matches the attribution.
  */
 import { localeAlternateLinks } from "@/i18n/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
@@ -13,7 +13,9 @@ import { Star } from "lucide-react";
 import { SiteLayout } from "@/components/SiteLayout";
 import { Scene } from "@/components/motion/Scene";
 import { Eyebrow } from "@/components/ui/Eyebrow";
-import { SectionTitle } from "@/components/ui/SectionTitle";
+import { SectionTitle, sectionTitleClassName } from "@/components/ui/SectionTitle";
+import { SOCIAL } from "@/config/business-nap";
+import { reviewSourceUrl } from "@/lib/review-source-url";
 import { CtaButton } from "@/components/ui/CtaButton";
 import ogSocialImg from "@/assets/hero-coast.jpg";
 import { useMarketingMotion } from "@/hooks/use-marketing-motion";
@@ -40,19 +42,19 @@ export const Route = createFileRoute("/reviews")({
     const tours = loaderData?.tours ?? [];
     const meta = [
       {
-        title: "Guest Reviews & Ratings | YES Experiences Portugal",
+        title: "YES Experiences Portugal Reviews | Guest Experiences",
       },
       {
         name: "description",
         content:
-          "Verified guest reviews across Viator, Tripadvisor, GetYourGuide and first-party submissions for our private tours from Lisbon.",
+          "Read guest reviews of YES Experiences Portugal, explore private tour feedback by experience and visit independent review sources.",
       },
       { name: "robots", content: "index, follow" },
-      { property: "og:title", content: "Guest Reviews & Ratings | YES Experiences Portugal" },
+      { property: "og:title", content: "YES Experiences Portugal Reviews | Guest Experiences" },
       {
         property: "og:description",
         content:
-          "Verified guest reviews across Viator, Tripadvisor, GetYourGuide and first-party submissions.",
+          "Read guest reviews of YES Experiences Portugal and explore independent review sources.",
       },
       { property: "og:url", content: `${SITE_URL}/reviews` },
       { property: "og:type", content: "website" },
@@ -98,7 +100,7 @@ export const Route = createFileRoute("/reviews")({
           "@id": `${SITE_URL}/reviews#collection`,
           name: "YES Experiences Portugal — Real guest reviews",
           description:
-            "Verified guest reviews across Viator, Tripadvisor, GetYourGuide and first-party submissions for our private tours from Lisbon.",
+            "Read guest reviews of YES Experiences Portugal, explore private tour feedback by experience and visit independent review sources.",
           url: `${SITE_URL}/reviews`,
           inLanguage: "en",
           isPartOf: { "@id": `${SITE_URL}/#website` },
@@ -158,12 +160,12 @@ function ReviewsPage() {
           <div className="container-x max-w-3xl text-center">
             <Scene>
               <div className="scene-atmosphere">
-                <Eyebrow flank>Real guest reviews</Eyebrow>
+                <Eyebrow flank>Real guest experiences</Eyebrow>
               </div>
               <div className="scene-title">
-                <SectionTitle as="h1" size="anchor" spacing="loose">
-                  What guests <SectionTitle.Em>actually</SectionTitle.Em> say.
-                </SectionTitle>
+                <h1 className={sectionTitleClassName("anchor", "loose")}>
+                  YES Experiences Portugal <SectionTitle.Em>reviews.</SectionTitle.Em>
+                </h1>
               </div>
               <p className="scene-body mt-6 font-serif italic text-[1.1rem] md:text-[1.25rem] leading-[1.55] text-[color:var(--charcoal-soft)]">
                 <span className="tabular-nums">{REVIEW_COUNT_DISPLAY}</span> reviews ·{" "}
@@ -171,6 +173,12 @@ function ReviewsPage() {
                 platforms.
               </p>
             </Scene>
+            <p className="mt-4 text-sm leading-relaxed text-[color:var(--charcoal-soft)]" data-testid="review-source-context">
+              Explore selected guest feedback by experience, or read the wider review collection on{" "}
+              <a href={SOCIAL.trustindex} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 text-[color:var(--teal)]">Trustindex</a>.
+              {" "}Learn more <Link to="/about" className="underline underline-offset-4 text-[color:var(--teal)]">about our local team</Link> and find our tourism listing on{" "}
+              <a href={SOCIAL.visitportugal} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 text-[color:var(--teal)]">VisitPortugal</a>.
+            </p>
           </div>
         </header>
 
@@ -214,9 +222,11 @@ function ReviewsPage() {
                             <div className="flex items-center justify-between gap-3">
                               <Stars rating={r.rating} />
                               <span className="font-sans text-[11px] uppercase tracking-[0.22em] text-[color:var(--charcoal-soft)]">
-                                {r.is_first_party
-                                  ? "Direct guest review"
-                                  : `via ${SOURCE_LABEL[r.source]}`}
+                                {r.is_first_party ? "Direct guest review" : reviewSourceUrl(r.source, r.source_url) ? (
+                                  <a href={reviewSourceUrl(r.source, r.source_url)!} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4" data-testid="review-source-link">
+                                    via {SOURCE_LABEL[r.source]}
+                                  </a>
+                                ) : `via ${SOURCE_LABEL[r.source]}`}
                               </span>
                             </div>
                             {r.title && (

@@ -56,7 +56,19 @@ test.describe("SEO conversion and index-quality guardrails", () => {
       expect(response?.status()).toBe(200);
       await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", canonicalHref(path));
       expect(await robotsContent(page)).not.toContain("noindex");
-      await expect(page.locator("h1")).toBeVisible();
+      await expect(page.locator("h1")).toContainText("YES Experiences Portugal");
+      await expect(page).toHaveTitle(/YES Experiences Portugal/);
+      const sources = page.getByTestId("review-source-context");
+      await expect(sources.getByRole("link", { name: "Trustindex" })).toHaveAttribute("href", "https://www.trustindex.io/reviews/yesexperiencesportugal.com");
+      await expect(sources.getByRole("link", { name: "VisitPortugal" })).toHaveAttribute("href", "https://www.visitportugal.com/en/content/yesexperiences-portugal");
+      await expect(sources.locator('a[href="' + (path.startsWith("/pt") ? "/pt/about" : "/about") + '"]')).toBeVisible();
+    });
+  }
+
+  for (const [about, reviews] of [["/about", "/reviews"], ["/pt/about", "/pt/reviews"]] as const) {
+    test(`${about} links to the official reviews page in the main content`, async ({ page }) => {
+      await page.goto(about);
+      await expect(page.locator('a[href="' + reviews + '"]').filter({ hasText: /YES Experiences Portugal/i }).first()).toBeVisible();
     });
   }
 

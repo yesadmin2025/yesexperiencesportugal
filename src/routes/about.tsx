@@ -256,7 +256,7 @@ function AboutPage() {
           <div className="mt-10 grid gap-8 border-y border-[color:var(--border)] py-8 md:grid-cols-3">
             <div><p className="text-[11px] uppercase text-[color:var(--charcoal-soft)]">Registration</p><p className="mt-2 font-[family-name:var(--font-editorial)] text-xl">{LICENSE_LABEL}</p><p className="mt-2 text-sm leading-relaxed text-[color:var(--charcoal-soft)]">{LICENSE_LONG}.</p></div>
             <div><p className="text-[11px] uppercase text-[color:var(--charcoal-soft)]">Guest protection</p><p className="mt-2 font-[family-name:var(--font-editorial)] text-xl">Civil liability</p><p className="mt-2 text-sm leading-relaxed text-[color:var(--charcoal-soft)]">Vehicles, guests and operations covered under Portuguese tourism law.</p></div>
-            <div><p className="text-[11px] uppercase text-[color:var(--charcoal-soft)]">Guest reviews</p><p className="mt-2 font-[family-name:var(--font-editorial)] text-xl">{SITE_RATING_LABEL}</p><p className="mt-2 text-sm leading-relaxed text-[color:var(--charcoal-soft)]">Verified guest reviews across established travel platforms.</p></div>
+            <div><p className="text-[11px] uppercase text-[color:var(--charcoal-soft)]">Guest reviews</p><p className="mt-2 font-[family-name:var(--font-editorial)] text-xl">{SITE_RATING_LABEL}</p><p className="mt-2 text-sm leading-relaxed text-[color:var(--charcoal-soft)]">Verified guest reviews across established travel platforms. <Link to="/reviews" className="underline underline-offset-4 text-[color:var(--teal)]">Read YES Experiences Portugal reviews</Link>.</p></div>
           </div>
           <div className="mt-10 grid gap-10 lg:grid-cols-2">
             <div>
