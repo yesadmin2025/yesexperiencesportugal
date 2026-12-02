@@ -31,7 +31,12 @@ const PATH = "/portugal-for-american-travelers";
 const PAGE_URL = `${WEBSITE_URL}${PATH}`;
 const TITLE = "Portugal for American Travelers — A Local's Planning Guide";
 const DESCRIPTION =
-  "Planning Portugal from the US: flight times, jet lag, money and tipping, driving, best months, and how many days you need. By a licensed local operator.";
+  "Planning a trip to Portugal from the USA? Get local advice on arrival, safety, travel documents, tipping and private tours from Lisbon.";
+
+const TRAVEL_SOURCES = [
+  { href: "https://travel.state.gov/en/international-travel/travel-advisories/portugal.html", label: "U.S. Department of State: Portugal travel and safety information" },
+  { href: "https://travel-europe.europa.eu/etias", label: "European Union: official ETIAS information" },
+] as const;
 
 const crumbs = [
   { name: "Home", path: "/" },
@@ -42,50 +47,50 @@ const SECTIONS: { heading: string; body: string[] }[] = [
   {
     heading: "Getting here is shorter than most Americans expect",
     body: [
-      "Lisbon is the closest European capital to the United States. Non-stop flights run from New York, Newark, Boston, Washington, Miami, Chicago and San Francisco, and the east-coast routes are typically six to seven hours — less than a domestic flight to Hawaii from the same airports.",
-      "Almost all of them are overnight flights that land in Lisbon in the morning. That single fact shapes the first two days of every American trip to Portugal, and it is the mistake we most often help people undo.",
+      "Non-stop flights from the US East Coast to Lisbon commonly take around six to eight hours. Routes, schedules and flight times vary by departure city and season; check your airline for your travel dates.",
+      "Many eastbound flights arrive the following morning. If you are taking an overnight flight, allow time to rest before committing to a full day of sightseeing.",
     ],
   },
   {
     heading: "Plan your first day badly and you lose two",
     body: [
-      "Lisbon is five hours ahead of New York and eight ahead of Los Angeles. You will land somewhere between 7am and 11am having slept badly, and your hotel room will not be ready.",
-      "What works: leave the bags at the hotel, stay outdoors and on your feet, eat lunch late the way the Portuguese do, and go to bed at a normal local hour. What does not work: booking a full day trip for the morning you land. We ask guests to put their first day trip on day two, and we would rather move your booking than watch you sleep through the Arrábida coast road.",
+      "Lisbon is usually five hours ahead of New York and eight ahead of Los Angeles, with brief differences around daylight-saving changes. Morning arrivals may be too early for hotel check-in; confirm luggage storage or early check-in in advance.",
+      "Keep arrival day flexible: leave your bags at the hotel if possible, enjoy a gentle walk and a meal, and adjust to local time. Plan your first full-day private tour for the next day, or contact us about a shorter arrival-day experience.",
     ],
   },
   {
     heading: "Money, tipping and what things actually cost",
     body: [
-      "Portugal uses the euro. Cards are accepted almost everywhere, contactless is universal, and you rarely need more than twenty or thirty euros in cash. Your bank converts at the rate on the day, so any dollar figure published in advance would be wrong by the time you read it.",
+      "Portugal uses the euro. Cards and contactless payments are widely accepted, but some smaller businesses may prefer cash. Carry a modest amount of euros and check your bank’s exchange rate and foreign transaction fees.",
       "Tipping is not compulsory in Portugal, but it has become increasingly common in private tourism, especially among international guests. If your guide made the day special, a gratuity is genuinely appreciated. There is no fixed amount — it is entirely at your discretion.",
-      "Portugal is noticeably cheaper than France, Italy or Spain for food and wine, and about the same for good hotels. The thing that costs money here is time — private transport, early access, a host who knows which cellar to call.",
+      "Costs vary by season, location and travel style. Our Signature pages show per-person pricing for your party size and what is included, so you can compare private transport, admissions, tastings and meals before booking.",
     ],
   },
   {
     heading: "You almost certainly do not need a rental car",
     body: [
-      "Portugal drives on the right, so that part is familiar. What is not familiar is the parking: historic town centers were built for carts, garages are small, and most rental cars here are manual unless you pay extra and book early.",
-      "Distances are also small. Sintra, Arrábida, the Setúbal wine country and the Atlantic beaches are all inside forty minutes of Lisbon; Évora and the Alentejo are ninety. For guests spending the week in Lisbon, private day trips cost less stress than a rental, and considerably less than a rental plus tolls plus parking plus the day you write off looking for it.",
+      "Portugal drives on the right. Historic town centers can have narrow streets and limited parking. If you prefer an automatic rental car, check availability and reserve it ahead of time.",
+      "Sintra, Cascais, Arrábida and the Setúbal wine country are practical day trips from Lisbon; Évora is farther inland. Driving times vary with traffic and the exact pickup and destination. Our private day tours include transport, so you can explore without renting a car for those days.",
     ],
   },
   {
     heading: "Language, safety and the practical small print",
     body: [
-      "English is widely spoken in Lisbon, Cascais, Sintra and along the tourist coast, and less so in Alentejo villages — which is where a local host stops being a luxury. Portugal is consistently ranked among the safest countries in the world.",
-      "Power is 230V with the round two-pin European plug: your phone and laptop chargers are fine with an adapter, American hairdryers usually are not. Tap water is safe to drink. US phone plans mostly work here, but an eSIM is cheaper than most roaming packages.",
+      "English is widely used in tourist areas, though availability varies in smaller villages. Portugal welcomes international visitors; as in any destination, take normal precautions and keep valuables secure in busy areas. Check current U.S. travel advice before departure.",
+      "Portugal uses 230V electricity and European round-pin sockets. Check each device’s voltage rating before using a plug adapter. Tap water is generally safe to drink; compare your mobile carrier’s roaming terms with local SIM or eSIM plans.",
     ],
   },
   {
     heading: "When to come",
     body: [
-      "April to early June and mid-September through October are the best windows: long warm days, swimmable sea by late spring, and a fraction of the August crowds. July and August are hot, busy and expensive, and the coast books out first.",
-      "Winter is Portugal's secret. It is mild rather than cold, the hills are green, the wine cellars are at their most welcoming, and you can have an Arrábida viewpoint entirely to yourself. You trade daylight and a guaranteed swim for space and price.",
+      "For sightseeing, we often recommend spring and early autumn for milder weather and generally fewer crowds. Summer can be hot and busy. Atlantic water temperatures and sea conditions vary, and swimming is never guaranteed.",
+      "Winter can bring quieter viewpoints, green landscapes and enjoyable winery visits, but also shorter daylight, rain and occasional changes to coastal plans.",
     ],
   },
   {
     heading: "How we fit in",
     body: [
-      "We are a licensed Portuguese operator based in Sesimbra, forty minutes south of Lisbon. Every day we run is private to your party: your own host, your own vehicle, pickup at your hotel door and a route that gets reshaped when the weather or your mood changes.",
+      "We are a licensed Portuguese operator based in Sesimbra, forty minutes south of Lisbon. Our Signature day tours are private to your party, with a local host and transport. Check each experience’s inclusions, pickup arrangements and available customization before booking.",
       "Some guests book one Signature day. Others hand us the whole week and we design around their hotel, their flights and what they actually enjoy. Either way you are talking to the people who will be with you on the day, not a call center.",
     ],
   },
@@ -94,11 +99,11 @@ const SECTIONS: { heading: string; body: string[] }[] = [
 const FAQS = [
   {
     q: "How long is the flight from the US to Portugal?",
-    a: "Roughly six to seven hours non-stop from the US east coast to Lisbon, and around eleven from the west coast. Lisbon is the closest European capital to North America, and most flights are overnight, landing in the morning.",
+    a: "Non-stop flights from the US East Coast commonly take around six to eight hours; longer journeys depend on departure city and connections. Many eastbound flights arrive the next morning. Confirm your flight schedule with the airline.",
   },
   {
     q: "Is Portugal expensive for American travelers?",
-    a: "Less than most of western Europe for food, wine and transport, and comparable for good hotels. Portugal uses the euro, cards are accepted everywhere, and you rarely need cash.",
+    a: "Costs depend on the season and your travel style. Portugal uses the euro. Cards are widely accepted, but some cash is useful. Compare our live tour prices and listed inclusions before booking.",
   },
   {
     q: "Do I need to speak Portuguese?",
@@ -106,7 +111,11 @@ const FAQS = [
   },
   {
     q: "Is Portugal safe for American tourists?",
-    a: "Yes. Portugal ranks among the safest countries in the world. Ordinary city sense in central Lisbon is all that is needed.",
+    a: "Portugal is generally welcoming to American visitors. Use normal travel precautions, especially against petty theft in busy places, and consult the current U.S. Department of State travel advisory before departure.",
+  },
+  {
+    q: "Do American travelers need a visa or ETIAS to visit Portugal?",
+    a: "For short tourism visits, U.S. passport holders should confirm current Schengen entry rules, passport validity and permitted stay with official authorities. ETIAS is a separate travel authorization system; check the official EU website for its launch status and requirements before traveling.",
   },
   ...US_TRAVELER_NOTES,
 ];
@@ -208,6 +217,31 @@ function PortugalForAmericans() {
         </div>
       </section>
 
+      <section className="pb-12">
+        <div className="container-x max-w-3xl">
+          <h2 className="font-display text-[1.35rem] font-medium text-[color:var(--charcoal)]">
+            Check official travel requirements before departure
+          </h2>
+          <p className="mt-3 text-[15.5px] leading-[1.85] text-[color:var(--charcoal-soft)]">
+            Entry rules and safety advice can change. Use these official sources for current passport, visa, ETIAS and travel guidance.
+          </p>
+          <ul className="mt-4 space-y-3">
+            {TRAVEL_SOURCES.map((source) => (
+              <li key={source.href}>
+                <a href={source.href} className="underline underline-offset-4 text-[color:var(--teal)]">
+                  {source.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-8 text-[15.5px] leading-[1.85] text-[color:var(--charcoal-soft)]">
+            Ready to choose your days? Compare our{" "}
+            <Link to="/lisbon-wine-tours" className="underline underline-offset-4">private Lisbon wine tours</Link>, explore{" "}
+            <Link to="/experiences" className="underline underline-offset-4">Signature Experiences</Link>, or plan a custom itinerary with our{" "}
+            <Link to="/portugal-travel-designer" className="underline underline-offset-4">Portugal Travel Designer</Link>.
+          </p>
+        </div>
+      </section>
       <RealReviewsStrip />
 
       <section className="py-16 md:py-24">
