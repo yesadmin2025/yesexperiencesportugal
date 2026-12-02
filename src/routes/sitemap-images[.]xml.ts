@@ -2,17 +2,19 @@ import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 
 import { publicSignatureTours } from "@/data/signatureTours";
-import { abs } from "@/lib/seo";
+import { abs, SITE_URL } from "@/lib/seo";
+import { getViatorMeta } from "@/data/signatureToursViator";
+import { getTourGallery } from "@/lib/tour-gallery";
 
-const BASE_URL = "https://yesexperiencesportugal.com";
+const BASE_URL = SITE_URL;
 
 /**
  * /sitemap-images.xml — Google Images discovery for our own photography.
  *
- * Only real, shipped tour photography is listed: the hero plus the gallery
- * of every Signature tour, attached to the tour page that displays it. No
- * stock, no placeholders, no lastmod (we have no page-specific timestamp
- * for image changes).
+ * Use the same curated gallery source as the public tour page, together
+ * with its permanent metadata/fallback cover. Never advertise expiring
+ * signed storage URLs, and do not enumerate private storage objects.
+ * No lastmod (there is no reliable per-image change timestamp).
  */
 
 function esc(value: string): string {
@@ -23,15 +25,43 @@ function esc(value: string): string {
     .replace(/"/g, "&quot;");
 }
 
+/** Only permanent, same-origin image assets; never signed or tokenized URLs. */
+function stableImageUrl(src: string): string | null {
+  try {
+    const url = new URL(abs(src));
+    if (
+      url.origin !== BASE_URL ||
+      url.username ||
+      url.password ||
+      url.search ||
+      url.hash ||
+      /\/storage\/v1\//i.test(url.pathname) ||
+      !/\.(?:avif|webp|jpe?g|png|gif)$/i.test(url.pathname)
+    ) return null;
+    return url.href;
+  } catch {
+    return null;
+  }
+}
+
 export const Route = createFileRoute("/sitemap-images.xml")({
   server: {
     handlers: {
       GET: async () => {
         const blocks = publicSignatureTours
           .map((tour) => {
-            const images = [tour.img, ...(tour.gallery ?? [])]
-              .filter((src): src is string => Boolean(src))
-              .map((src) => abs(src));
+            const gallery = getTourGallery(tour, getViatorMeta(tour.id));
+            const galleryImages = gallery
+              .map((photo) => stableImageUrl(photo.src))
+              .filter((src): src is string => src !== null);
+            // Preserve the stable metadata cover and use legacy gallery assets
+            // only as a fallback if no curated permanent images are available.
+            const images = [
+              ...galleryImages,
+              ...[tour.img, ...(galleryImages.length ? [] : tour.gallery ?? [])]
+                .map(stableImageUrl)
+                .filter((src): src is string => src !== null),
+            ];
             const unique = Array.from(new Set(images));
             if (unique.length === 0) return null;
             return [
@@ -40,8 +70,6 @@ export const Route = createFileRoute("/sitemap-images.xml")({
               ...unique.flatMap((src) => [
                 `    <image:image>`,
                 `      <image:loc>${esc(src)}</image:loc>`,
-                `      <image:title>${esc(tour.title)}</image:title>`,
-                `      <image:caption>${esc(tour.blurb)}</image:caption>`,
                 `    </image:image>`,
               ]),
               `  </url>`,
