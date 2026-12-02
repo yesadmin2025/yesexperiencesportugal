@@ -35,13 +35,13 @@ export const SIGNATURE_SEO: Record<string, SignatureSeoEntry> = {
       "A private wine day from Lisbon with family cellars, Setúbal Moscatel, market, lunch and door-to-door pickup.",
   },
   "wild-beaches-picnic": {
-    primaryKeyword: "day trips from lisbon",
-    supportingKeywords: ["arrabida day trip from lisbon", "lisbon coastal tour"],
+    primaryKeyword: "private arrabida beach picnic tour from lisbon",
+    supportingKeywords: ["arrabida coastal day trip", "sesimbra beach tour", "arrabida natural park picnic"],
     title: "Arrábida Beach Picnic from Lisbon — Private Day Trip",
     h1: "Private Arrábida beach picnic from Lisbon",
     opening: "Take a private day trip from Lisbon to Arrábida's coastal viewpoints and coves, with a beach picnic chosen at Livramento Market and time in Sesimbra.",
     description:
-      "A private Arrábida day trip from Lisbon with coastal viewpoints, hidden coves, a beach picnic of local produce and a relaxed Sesimbra finish.",
+      "Private Arrábida coastal day trip from Lisbon by car: natural park, quiet beaches, Sesimbra and an included picnic with local food and wine.",
     ogTitle: "Private Arrábida Day Trip with Beach Picnic",
     ogDescription:
       "Leave Lisbon for Arrábida viewpoints, quiet coves, a private beach picnic and a relaxed end in Sesimbra.",
@@ -53,7 +53,7 @@ export const SIGNATURE_SEO: Record<string, SignatureSeoEntry> = {
     h1: "Private Arrábida boat tour and Sesimbra coast",
     opening: "Travel from Lisbon to Arrábida and Sesimbra for a private coastal day with the Sesimbra boat tour, Lapa de Santa Margarida and Cabo Espichel.",
     description:
-      "Arrábida boat tour from Lisbon: a private coastal day with a boat ride into hidden coves, a market visit and Atlantic viewpoints in Sesimbra.",
+      "Private Arrábida coastal day from Lisbon with a Sesimbra boat ride, Livramento Market, Cabo Espichel and door-to-door transport. Sea conditions apply.",
     ogTitle: "Arrábida & Sesimbra Private Boat Day from Lisbon",
     ogDescription:
       "A private coastal day with Arrábida by road, a Sesimbra boat ride into hidden coves and Atlantic viewpoints.",
@@ -77,19 +77,19 @@ export const SIGNATURE_SEO: Record<string, SignatureSeoEntry> = {
     h1: "Private azulejo tile painting workshop from Lisbon",
     opening: "Paint a Portuguese azulejo with an artisan in Azeitão, then taste regional wine and visit Sesimbra on this private day from Lisbon.",
     description:
-      "Paint a Portuguese azulejo with a master artisan, taste Setúbal wine and visit Sesimbra on this private full-day experience from Lisbon.",
+      "Private azulejo painting day from Lisbon: create a Portuguese tile in Azeitão, with firing and shipping, wine and cheese tasting, and a visit to Sesimbra.",
     ogTitle: "Private Azulejo Tile Workshop from Lisbon",
     ogDescription:
       "Paint your own Portuguese tile with a master artisan, then enjoy regional wine and the Sesimbra coast.",
   },
   "azeitao-cheese": {
-    primaryKeyword: "wine tasting lisbon",
-    supportingKeywords: ["lisbon wine tour", "wine tasting near lisbon"],
+    primaryKeyword: "azeitao cheese making workshop near lisbon",
+    supportingKeywords: ["private cheese making tour from lisbon", "azeitao cheese and wine tasting", "wine tasting near lisbon"],
     title: "Azeitão Cheese Making & Wine Tasting near Lisbon",
     h1: "Azeitão cheese making and wine tasting near Lisbon",
     opening: "Make Azeitão cheese by hand, taste wine at a family winery and finish in Sesimbra on a private food-and-wine day from Lisbon.",
     description:
-      "Wine tasting near Lisbon with hands-on Azeitão cheese making, a private family winery visit, Sesimbra and door-to-door pickup.",
+      "Make Azeitão cheese by hand on a private 8.5-hour day from Lisbon. Includes cheese and wine tastings, a winery visit, Sesimbra and private transport.",
     ogTitle: "Azeitão Cheese Making & Wine Tasting Near Lisbon",
     ogDescription:
       "A private food-and-wine day with hands-on cheese making, a family winery tasting and time in Sesimbra.",
@@ -101,7 +101,7 @@ export const SIGNATURE_SEO: Record<string, SignatureSeoEntry> = {
     h1: "Private Sintra and Cascais day tour from Lisbon",
     opening: "Choose one Sintra palace and a Colares wine visit, or two palaces, before Cabo da Roca and Cascais on a private day from Lisbon.",
     description:
-      "Private Sintra day tour from Lisbon with a flexible palace choice, Cabo da Roca, Cascais and either Colares wine or a second palace.",
+      "Private Sintra & Cascais day from Lisbon: choose one palace plus Colares wine tasting or two palace tickets, then Cabo da Roca and the coast.",
     ogTitle: "Private Sintra & Cascais Day Tour from Lisbon",
     ogDescription:
       "Choose a Sintra palace, then continue privately to Cabo da Roca, Cascais and a Colares wine visit or second palace.",
@@ -125,7 +125,7 @@ export const SIGNATURE_SEO: Record<string, SignatureSeoEntry> = {
     h1: "Private Évora and Alentejo wine tour from Lisbon",
     opening: "Visit Évora's Roman Temple and Chapel of Bones, two selected Alentejo wineries and a traditional cork-production site on a private day from Lisbon.",
     description:
-      "UNESCO Évora private tour from Lisbon: Roman Temple, Chapel of Bones, two selected Alentejo wineries and cork heritage. Pickup and instant confirmation.",
+      "Private Évora day from Lisbon: UNESCO heritage, Chapel of Bones, two selected Alentejo wineries and cork traditions. Pickup included; lunch at own expense.",
     ogTitle: "Private Évora & Alentejo Wine Tour from Lisbon",
     ogDescription:
       "Walk UNESCO Évora, visit the Chapel of Bones and taste at two selected Alentejo wineries on a private day.",
@@ -149,19 +149,19 @@ export const SIGNATURE_SEO: Record<string, SignatureSeoEntry> = {
     h1: "Private Fátima, Nazaré and Óbidos day trip",
     opening: "Visit the Sanctuary of Fátima, Nazaré's Atlantic viewpoint and medieval Óbidos, with a Ginjinha tasting, on a private day from Lisbon.",
     description:
-      "Private Fátima day trip from Lisbon with the sanctuary, Nazaré’s Atlantic cliffs, medieval Óbidos and a traditional Ginjinha tasting.",
+      "Private Fátima, Nazaré and Óbidos day trip from Lisbon. Visit the sanctuary, Atlantic cliffs and medieval town. Includes pickup and Ginjinha tasting.",
     ogTitle: "Private Fátima, Nazaré & Óbidos Day from Lisbon",
     ogDescription:
       "Visit Fátima sanctuary, Nazaré’s Atlantic viewpoint and medieval Óbidos in one private day from Lisbon.",
   },
   "roman-heritage-alentejo": {
-    primaryKeyword: "alentejo wine tour",
-    supportingKeywords: ["portugal wine tours", "private tours portugal"],
+    primaryKeyword: "private talha wine tour from lisbon",
+    supportingKeywords: ["vidigueira wine tour", "alentejo amphora wine tasting", "roman wine heritage portugal"],
     title: "Private Talha Wine & Roman Alentejo Day from Lisbon | YES",
     h1: "Private Alentejo talha wine and Roman heritage tour",
     opening: "Explore São Cucufate's Roman ruins and Alentejo's clay-amphora wine tradition with a family cellar on a private inland day from Lisbon.",
     description:
-      "Rural Alentejo from Lisbon: São Cucufate Roman ruins, clay-amphora talha wine, a family cellar tasting and local lunch. Private day with hotel pickup.",
+      "Private Vinho de Talha tour from Lisbon: São Cucufate Roman ruins, family cellar, clay-amphora wine tastings and traditional winery lunch included.",
     ogTitle: "Private Roman Heritage & Alentejo Wine Tour",
     ogDescription:
       "Follow 2,000 years of Alentejo wine through Roman ruins, clay talhas, a family cellar and a whitewashed village.",

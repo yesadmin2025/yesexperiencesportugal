@@ -27,6 +27,44 @@ describe("Meta description length locks (snippet quality)", () => {
   });
 });
 
+describe("Signature commercial intent and editorial accuracy", () => {
+  const revised = ["wild-beaches-picnic", "arrabida-boat", "tiles-workshop", "azeitao-cheese", "sintra-cascais", "evora-alentejo", "fatima-nazare-obidos", "roman-heritage-alentejo"];
+
+  it("uses concise, distinct snippets for the revised experiences", () => {
+    const descriptions = revised.map((id) => SIGNATURE_SEO[id].description);
+    expect(new Set(descriptions).size).toBe(revised.length);
+    for (const description of descriptions) {
+      expect(description.length).toBeGreaterThanOrEqual(120);
+      expect(description.length).toBeLessThanOrEqual(165);
+      expect(description).toMatch(/private/i);
+    }
+  });
+
+  it("distinguishes the beach picnic, cheese workshop and talha routes", () => {
+    expect(SIGNATURE_SEO["wild-beaches-picnic"].primaryKeyword).toContain("beach picnic");
+    expect(SIGNATURE_SEO["azeitao-cheese"].primaryKeyword).toContain("cheese making");
+    expect(SIGNATURE_SEO["roman-heritage-alentejo"].primaryKeyword).toContain("talha wine");
+    expect(SIGNATURE_SEO["wild-beaches-picnic"].description).toContain("by car");
+    expect(SIGNATURE_SEO["roman-heritage-alentejo"].description).toContain("winery lunch included");
+    expect(SIGNATURE_SEO["evora-alentejo"].description).toContain("lunch at own expense");
+  });
+
+  it("retains the existing Sintra package and removes the conflicting Roman duration note", () => {
+    const sintra = signatureTours.find((tour) => tour.id === "sintra-cascais");
+    const roman = signatureTours.find((tour) => tour.id === "roman-heritage-alentejo");
+    expect(sintra?.notes?.join(" ")).toContain("or two palace tickets per person");
+    expect(roman?.durationHours).toBe("8–9h");
+    expect(roman?.notes?.join(" ")).not.toContain("10–12h");
+  });
+
+  it("includes the distinct Roman Talha experience in the existing wine-context links", () => {
+    const source = readFileSync("src/components/tours/TourContextLinks.tsx", "utf8");
+    const ids = source.match(/const WINE_TOUR_IDS = new Set\(\[([^\]]+)\]\)/)?.[1] ?? "";
+    expect(ids).toContain('"roman-heritage-alentejo"');
+    expect(source).toContain('to="/lisbon-wine-tours"');
+  });
+});
+
 describe("Internal link hygiene in Local Stories", () => {
   const allLinkText = LOCAL_STORIES_ARTICLES.flatMap((a) => [
     ...a.sections.map((s) => s.body),
