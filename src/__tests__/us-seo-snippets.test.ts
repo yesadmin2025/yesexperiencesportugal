@@ -60,3 +60,23 @@ describe("Every Signature tour ships its own US-intent FAQ overlay", () => {
     });
   }
 });
+
+
+describe("Commercial signature snippet accuracy", () => {
+  it("distinguishes a private coastal day from an exclusive boat charter", () => {
+    const seo = SIGNATURE_SEO["arrabida-boat"];
+    expect(seo.title).toContain("Day Tour with Boat Ride");
+    expect(seo.description).toContain("included Sesimbra coastal boat ride");
+    expect(seo.h1).not.toMatch(/private.*boat tour/i);
+  });
+  it("keeps the wine routes distinct and states their actual inclusions", () => {
+    expect(SIGNATURE_SEO["arrabida-wine-allinclusive"].description).toContain("2 selected wineries");
+    expect(SIGNATURE_SEO["arrabida-wine-allinclusive"].description).toContain("traditional lunch");
+    expect(SIGNATURE_SEO["evora-alentejo"].description).toContain("Lunch at your own expense");
+    expect(SIGNATURE_SEO["roman-heritage-alentejo"].primaryKeyword).toBe("alentejo talha wine tour");
+  });
+  it("distinguishes artisan workshop search intent", () => {
+    expect(SIGNATURE_SEO["tiles-workshop"].description).toContain("tile firing and shipping included");
+    expect(SIGNATURE_SEO["azeitao-cheese"].primaryKeyword).toBe("azeitao cheese making workshop");
+  });
+});
