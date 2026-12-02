@@ -1,5 +1,6 @@
 # YES Experiences Portugal — canonical site: https://yesexperiencesportugal.com
-# Any other domain/profile referencing this brand is unrelated and not endorsed.
+# Former website domain: yesexperiences.pt. Current official bookings use the canonical site.
+# Similar business names or third-party listings do not by themselves establish affiliation.
 #
 # Single User-agent: * group. Do NOT add crawler-specific groups with
 # Allow: / — a matching User-agent block overrides this one entirely for
