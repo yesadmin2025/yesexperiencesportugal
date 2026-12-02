@@ -20,7 +20,7 @@ import { signatureDurationLabel } from "@/lib/tourContent";
 
 const TITLE = "Tours Privados de Um Dia em Portugal — Recolha no Hotel";
 const DESCRIPTION =
-  "Dias privados por Portugal — Arrábida, Setúbal, Sintra, Évora e Douro. Só o seu grupo, recolha no hotel e confirmação imediata.";
+  "Tours privados de um dia a partir de Lisboa: Arrábida, Setúbal, Sintra, Évora e costa atlântica. Compare itinerários, recolha, preços e datas.";
 
 export const Route = createFileRoute("/pt/day-tours")({
   head: () => ({
