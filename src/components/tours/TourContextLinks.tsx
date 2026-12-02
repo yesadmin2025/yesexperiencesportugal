@@ -7,7 +7,7 @@ import { WINERIES } from "@/content/wineries";
  * wineries it can visit, the wine-tour guide/hub for wine days, and Studio.
  * Every target comes from existing data — nothing is linked that does not exist.
  */
-const WINE_TOUR_IDS = new Set(["arrabida-wine-allinclusive", "azeitao-cheese", "evora-alentejo"]);
+const WINE_TOUR_IDS = new Set(["arrabida-wine-allinclusive", "azeitao-cheese", "evora-alentejo", "roman-heritage-alentejo"]);
 const linkCls =
   "underline underline-offset-4 decoration-[color:var(--gold)] hover:text-[color:var(--charcoal)]";
 
