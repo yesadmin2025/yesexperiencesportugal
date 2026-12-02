@@ -96,3 +96,18 @@ describe("legacy-domain map: unmapped non-WP paths 301 to canonical 1:1", () => 
     }
   }
 });
+
+
+describe("Recover verified former commercial URLs after platform forwarding", () => {
+  it.each([
+    ["/our-experiences/", "/experiences"],
+    ["/tour/tiles-painting-workshop-with-wine-tasting-and-sesimbra-private-tour/", "/tours/tiles-workshop"],
+  ])("redirects %s on canonical host to %s", (source, target) => {
+    const response = buildLegacy301Response(req("yesexperiencesportugal.com", source));
+    expect(response?.status).toBe(301);
+    expect(response?.headers.get("location")).toBe(CANONICAL_ORIGIN + target);
+  });
+  it("keeps the discontinued small-group Douro product retired", () => {
+    expect(buildLegacy301Response(req("yesexperiencesportugal.com", "/tour/small-group-douro-valley-full-day-tour/"))?.status).toBe(410);
+  });
+});
