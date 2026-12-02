@@ -1,0 +1,9 @@
+# Organic Growth 2027 — US planning trust and conversion (2026-12-02)
+
+Finalized web search, November 1–28: USA 2,580 impressions / 22 clicks / 0.85% CTR / average position 15.6. UK 1,167 / 5; Canada 580 / 14; Australia 618 / 6. US devices: desktop 1,570 / 13, mobile 993 / 9, tablet 17 / 0. US landing pages: regions-of-portugal 387 / 1; best-wine-tours-from-lisbon 218 / 0; Portugal for American travelers 72 / 0, average position 42.6. Query "is portugal friendly to us citizens" 28 / 0, average position 45.9. Small and incomplete samples; no ranking guarantee.
+
+Scope: improve the existing American planning page, not create competing localized URLs. Correct unsupported absolute claims about prices, safety, flights, arrival times, payment acceptance, travel distances and swimming. Include official sources and an entry-document FAQ without asserting a fixed ETIAS launch date. Keep the existing title, canonical, design system, commercial policies and FAQ schema generated from visible FAQs. Add contextual links to existing bookable experiences, wine hub and Travel Designer.
+
+Official references checked 2026-12-02: https://travel.state.gov/en/international-travel/travel-advisories/portugal.html ; https://travel-europe.europa.eu/etias ; https://travel-europe.europa.eu/en/etias/not-operational . Verify changing travel requirements with official authorities before travel.
+
+Next: validate current English/Portuguese hreflang reciprocity and sitemap parity; assess UK/Canada/Australia separately using comparable periods. No automatic translation or new country-specific duplicates. Validate CI and production before claiming publication.
