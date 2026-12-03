@@ -9285,6 +9285,14 @@ html[data-cookie-consent-open="true"] .home-energy > .hero-cinematic {
   margin-block: 0;
   padding-block: 12px;
 }
+@media (min-width: 768px) {
+  /* Desktop consent card sits 16px above the viewport bottom. Preserve
+     the approved resting composition when closed and clear the entire
+     measured card (including its bottom inset) while it is open. */
+  html[data-cookie-consent-open="true"] .home-energy > .hero-cinematic .hero-cinematic-layout {
+    padding-bottom: max(3.5rem, calc(var(--cookie-banner-lift, 136px) + 1rem), calc(env(safe-area-inset-bottom) + 2.5rem));
+  }
+}
 @media (max-width: 767px) {
   .home-energy > .hero-cinematic {
     height: 100vh;
