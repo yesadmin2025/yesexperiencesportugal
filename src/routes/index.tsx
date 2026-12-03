@@ -9,6 +9,7 @@ import { CtaPair } from "@/components/ui/CtaPair";
 import { SectionTitle } from "@/components/ui/SectionTitle";
 import { EditorialChapterIntro } from "@/components/ui/EditorialChapterIntro";
 import { buildResponsiveSrc } from "@/lib/responsive-image";
+import { bundledTourCardImage } from "@/content/tour-card-images";
 
 import heroImg from "@/assets/hero-coast.jpg";
 
@@ -629,7 +630,8 @@ function HomePage() {
                         aria-label={`Open ${t.title}`}
                       >
                         {(() => {
-                          const r = buildResponsiveSrc(t.img, { sizes: "card" });
+                          const bundled = bundledTourCardImage(t.img);
+                          const r = bundled.srcSet ? bundled : buildResponsiveSrc(t.img, { sizes: "card" });
                           return (
                             <img
                               src={r.src}
@@ -638,6 +640,13 @@ function HomePage() {
                               alt={`${t.title} — private day tour in ${t.region}, Portugal`}
                               loading="lazy"
                               fetchPriority="low"
+                              onError={(event) => {
+                                const image = event.currentTarget;
+                                if (image.hasAttribute("srcset")) {
+                                  image.removeAttribute("srcset");
+                                  image.removeAttribute("sizes");
+                                }
+                              }}
                               decoding="async"
                               className="relative z-[1] w-full h-full object-cover transition-transform duration-[700ms] ease-out group-hover:scale-[1.05]"
                             />

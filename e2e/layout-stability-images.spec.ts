@@ -120,6 +120,29 @@ for (const route of ROUTES) {
       await expect.poll(() => covers.first().evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0), { timeout: 15_000 }).toBe(true);
     }
 
+    if (route.name === "home" || route.name === "experiences") {
+      const selector = route.name === "home"
+        ? "#signatures a.he-image-cinema > img"
+        : ".experience-card-image img";
+      const responsive = page.locator(selector + '[srcset*="/tour-card-variants/"]');
+      expect(await responsive.count()).toBeGreaterThanOrEqual(route.name === "home" ? 4 : 9);
+      const html = await page.request.get(route.path);
+      expect(html.ok()).toBe(true);
+      const initialHtml = await html.text();
+      expect(initialHtml).toMatch(/<img[^>]+srcset="[^"]*\/tour-card-variants\//i);
+      const first = responsive.first();
+      await first.scrollIntoViewIfNeeded();
+      await expect.poll(() => first.evaluate((img: HTMLImageElement) =>
+        img.complete && img.naturalWidth > 0 && img.currentSrc.includes("/tour-card-variants/")
+      ), { timeout: 15_000 }).toBe(true);
+      const candidates = (await first.getAttribute("srcset"))!.split(", ").map(item => item.split(" ")[0]);
+      for (const candidate of candidates) {
+        const response = await page.request.get(candidate);
+        expect(response.status(), candidate).toBe(200);
+        expect(response.headers()["content-type"], candidate).toContain("image/webp");
+      }
+    }
+
     await scrollThroughPage(page);
 
     // ── 1. Cumulative layout shift budget ───────────────────────────────
