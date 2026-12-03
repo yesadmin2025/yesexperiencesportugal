@@ -1,0 +1,64 @@
+{
+  "widths": [
+    480,
+    800,
+    1200
+  ],
+  "sources": [
+    {
+      "id": "arrabida-wine-allinclusive",
+      "path": "src/assets/tours/arrabida-wine-allinclusive/hero.jpg",
+      "sha": "b72c4df30b2e594f2132f0372c200b181e00a0da"
+    },
+    {
+      "id": "arrabida-boat",
+      "path": "src/assets/tours/arrabida-boat/hero.jpg",
+      "sha": "550734a683b501df00666ed50c0a71b7383d03b0"
+    },
+    {
+      "id": "azeitao-cheese",
+      "path": "src/assets/tours/azeitao-cheese/hero.jpg",
+      "sha": "2db4161b8d352b1ffbef25e21c7b5a9c3b77060b"
+    },
+    {
+      "id": "sintra-cascais",
+      "path": "src/assets/tours/sintra-cascais/hero.jpg",
+      "sha": "bde99939e9ac7ccedbff04cba10edbc945f29f62"
+    },
+    {
+      "id": "troia-comporta",
+      "path": "src/assets/tours/troia-comporta/hero.jpg",
+      "sha": "38ef2ce48ff08d590a9115b1e2e5046465c38ef1"
+    },
+    {
+      "id": "tomar-coimbra",
+      "path": "src/assets/tours/tomar-coimbra/hero.jpg",
+      "sha": "963e55c10154d1d40e443b4425deb733f681cd88"
+    },
+    {
+      "id": "fatima-nazare-obidos",
+      "path": "src/assets/tours/fatima-nazare-obidos/hero.jpg",
+      "sha": "db1fca1e6afb864e9bfd8e2b7427872a1836b59f"
+    },
+    {
+      "id": "evora-alentejo",
+      "path": "src/assets/tours/evora-alentejo.jpg",
+      "sha": "ff51c6d6371c777ac16aad4db8803fdd8b21eecf"
+    },
+    {
+      "id": "tiles-workshop",
+      "path": "src/assets/tours/tiles-workshop.jpg",
+      "sha": "dff990331dd6d81953d693b71244d3018c4bda5e"
+    },
+    {
+      "id": "wild-beaches-picnic",
+      "path": "src/assets/tours/wild-beaches-picnic.jpg",
+      "sha": "7faf3cbedf17135366a33124504a74f726ed0ec3"
+    },
+    {
+      "id": "roman-heritage-alentejo",
+      "path": "src/assets/tours/roman-heritage-alentejo/hero.jpg",
+      "sha": "b2b06b1402df461d02ee30f687a0b9f9fe4a2d83"
+    }
+  ]
+}
