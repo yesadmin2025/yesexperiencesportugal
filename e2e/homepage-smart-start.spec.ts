@@ -100,6 +100,33 @@ test.describe("homepage conversion paths", () => {
     }
   });
 
+  test("keeps both hero actions above desktop cookie consent", async ({ page }, testInfo) => {
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    for (const [width, height] of [[768, 1024], [1024, 768], [1440, 900]]) {
+      await page.setViewportSize({ width, height });
+      await page.goto("/", { waitUntil: "domcontentloaded" });
+      await page.waitForFunction(() => (window as Window & { __APP_READY__?: boolean }).__APP_READY__ === true, undefined, { timeout: 30_000 });
+      const consent = page.getByRole("button", { name: "Essential only", exact: true });
+      const card = page.locator("[data-cookie-card]");
+      await expect(consent).toBeVisible({ timeout: 20_000 });
+      await expect.poll(() => page.evaluate(() => document.documentElement.dataset.cookieConsentOpen)).toBe("true");
+      for (const field of ["primaryCta", "secondaryCta"]) {
+        const cta = page.locator(`[data-hero-field="${field}"]`);
+        await expect(cta).toBeVisible();
+        await expect.poll(async () => (await card.boundingBox())!.y - ((await cta.boundingBox())!.y + (await cta.boundingBox())!.height)).toBeGreaterThanOrEqual(4);
+        await cta.click({ trial: true });
+      }
+      await testInfo.attach("desktop-consent-open-" + width, { body: await page.screenshot({fullPage:false, animations:"disabled"}), contentType:"image/png" });
+    }
+    await page.getByRole("button", { name: "Essential only", exact: true }).click();
+    await expect(page.locator("[data-cookie-consent-dialog]")).toHaveCount(0);
+    await expect.poll(() => page.evaluate(() => document.documentElement.dataset.cookieConsentOpen ?? "")).toBe("");
+    for (const field of ["primaryCta", "secondaryCta"]) {
+      await page.locator(`[data-hero-field="${field}"]`).click({ trial: true });
+    }
+    await testInfo.attach("desktop-consent-closed", { body: await page.screenshot({fullPage:false, animations:"disabled"}), contentType:"image/png" });
+  });
+
   test("settles animated editorial introductions to their resting geometry", async ({ page }) => {
     await page.setViewportSize({ width: 393, height: 852 });
     await page.emulateMedia({ reducedMotion: "no-preference" });
