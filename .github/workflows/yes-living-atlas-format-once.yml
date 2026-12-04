@@ -1,0 +1,58 @@
+name: YES Living Atlas formatter verification
+on:
+  push:
+    branches:
+      - perf/bundle-audit-20261204
+    paths:
+      - .github/workflows/yes-living-atlas-format-once.yml
+permissions:
+  contents: read
+jobs:
+  format:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 120c8b7334292d86e86c5c357a50159b1e3540aa
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - run: bun install --frozen-lockfile
+      - name: Apply exact formatter used by Living Atlas gate
+        run: |
+          bunx prettier --write src/components/studio-v3/LivingAtlas*.tsx src/components/studio-v3/MapAwakens.tsx src/components/studio-v3/dateGuards.ts src/components/studio-v3/livingAtlas*.ts src/components/studio-v3/__tests__/living-atlas-*.test.ts src/components/studio-v3/__tests__/living-atlas-*.test.tsx src/routes/studio-living-atlas-preview.tsx
+          bunx prettier --check src/components/studio-v3/LivingAtlas*.tsx src/components/studio-v3/MapAwakens.tsx src/components/studio-v3/dateGuards.ts src/components/studio-v3/livingAtlas*.ts src/components/studio-v3/__tests__/living-atlas-*.test.ts src/components/studio-v3/__tests__/living-atlas-*.test.tsx src/routes/studio-living-atlas-preview.tsx
+          git diff --stat
+      - name: Record verified formatted source without updating any Git refs
+        run: |
+          node --input-type=module <<'JS'
+          import {execFileSync} from 'node:child_process';
+          import {readFileSync} from 'node:fs';
+          import {createHash} from 'node:crypto';
+          import ts from 'typescript';
+          const files=execFileSync('git',['diff','--name-only','-z']).toString().split('\0').filter(Boolean);
+          function ast(source,path) {
+            const sf=ts.createSourceFile(path,source,ts.ScriptTarget.Latest,true,path.endsWith('.tsx')?ts.ScriptKind.TSX:ts.ScriptKind.TS);
+            if(sf.parseDiagnostics.length)throw Error('Parse error '+path);
+            function visit(n) {
+              const children=[];
+              ts.forEachChild(n,c=>{if(c.kind!==ts.SyntaxKind.EndOfFileToken)children.push(visit(c));});
+              if(n.kind===ts.SyntaxKind.ParenthesizedExpression)return visit(n.expression);
+              if(ts.isStringLiteralLike(n)||ts.isIdentifier(n)||ts.isNumericLiteral(n))return [n.kind,n.text];
+              if(ts.isJsxText(n))return [n.kind,n.getText(sf).replace(/\s+/g,' ').trim()];
+              return [n.kind,children];
+            }
+            return JSON.stringify(visit(sf));
+          }
+          for(const path of files) {
+            if(!/^src\/(components\/studio-v3\/|routes\/studio-living-atlas-preview\.tsx$)/.test(path))throw Error('Unexpected change '+path);
+            const bytes=readFileSync(path),before=execFileSync('git',['show','HEAD:'+path]);
+            const sha=b=>createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
+            console.log('YES_FORMAT_FILE '+JSON.stringify({path,before:sha(before),after:sha(bytes),bytes:bytes.length,astSame:ast(before.toString(),path)===ast(bytes.toString(),path)}));
+            const encoded=bytes.toString('base64');
+            for(let i=0;i<encoded.length;i+=4000)console.log('YES_FORMAT_DATA '+JSON.stringify({path,offset:i,data:encoded.slice(i,i+4000)}));
+          }
+          console.log('YES_FORMAT_COUNT '+files.length);
+          JS
