@@ -367,6 +367,42 @@ export const Route = createFileRoute("/")({
  * Hero → compact trust strip → Signatures → Studio → Travel Designer → guest proof →
  * special occasions → seasonal guide → Portugal map → Local Stories → FAQ.
  * ════════════════════════════════════════════════════════════ */
+/** Keep SSR responsive candidates without losing the original on an early
+ * load error. A browser may finish a below-fold request before React's
+ * error handler is attached during hydration. Inspect the completed image
+ * once mounted as well as handling subsequent failures. Do not decode()
+ * here: it would turn native lazy loading into an eager request.
+ */
+function HomeSignatureCover({ src, alt }: { src: string; alt: string }) {
+  const bundled = bundledTourCardImage(src);
+  const responsive = bundled.srcSet ? bundled : buildResponsiveSrc(src, { sizes: "card" });
+  const imageRef = useRef<HTMLImageElement>(null);
+  const [failedSrcSet, setFailedSrcSet] = useState<string | undefined>();
+  const activeSrcSet = failedSrcSet === responsive.srcSet ? undefined : responsive.srcSet;
+  useEffect(() => {
+    const image = imageRef.current;
+    if (activeSrcSet && image?.complete && image.naturalWidth === 0 && image.currentSrc) {
+      setFailedSrcSet(activeSrcSet);
+    }
+  }, [src, activeSrcSet]);
+  return (
+    <img
+      ref={imageRef}
+      src={responsive.src}
+      srcSet={activeSrcSet}
+      sizes={activeSrcSet ? responsive.sizes : undefined}
+      alt={alt}
+      loading="lazy"
+      fetchPriority="low"
+      onError={() => {
+        if (activeSrcSet) setFailedSrcSet(activeSrcSet);
+      }}
+      decoding="async"
+      className="relative z-[1] w-full h-full object-cover transition-transform duration-[700ms] ease-out group-hover:scale-[1.05]"
+    />
+  );
+}
+
 function HomePage() {
   const { contentOverrides } = Route.useLoaderData();
   const signatures = useMemo(() => {
@@ -629,29 +665,10 @@ function HomePage() {
                         className="he-image-cinema he-image-rise relative block aspect-[4/3] overflow-hidden bg-[color:var(--sand)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--teal)] focus-visible:ring-offset-2"
                         aria-label={`Open ${t.title}`}
                       >
-                        {(() => {
-                          const bundled = bundledTourCardImage(t.img);
-                          const r = bundled.srcSet ? bundled : buildResponsiveSrc(t.img, { sizes: "card" });
-                          return (
-                            <img
-                              src={r.src}
-                              srcSet={r.srcSet}
-                              sizes={r.sizes}
-                              alt={`${t.title} — private day tour in ${t.region}, Portugal`}
-                              loading="lazy"
-                              fetchPriority="low"
-                              onError={(event) => {
-                                const image = event.currentTarget;
-                                if (image.hasAttribute("srcset")) {
-                                  image.removeAttribute("srcset");
-                                  image.removeAttribute("sizes");
-                                }
-                              }}
-                              decoding="async"
-                              className="relative z-[1] w-full h-full object-cover transition-transform duration-[700ms] ease-out group-hover:scale-[1.05]"
-                            />
-                          );
-                        })()}
+                        <HomeSignatureCover
+                          src={t.img}
+                          alt={`${t.title} — private day tour in ${t.region}, Portugal`}
+                        />
                         {/* Two-sided gradient — protects pills (top) and title (bottom) on both
                           bright skies and dark hero shots. Tuned to clear WCAG AA over Viator imagery. */}
                         <div
