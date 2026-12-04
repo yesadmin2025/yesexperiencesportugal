@@ -1,0 +1,75 @@
+name: YES public release verification
+on:
+  push:
+    branches:
+      - perf/bundle-audit-20261204
+    paths:
+      - .github/workflows/yes-public-release-check-once.yml
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify all public responsive candidates and initial HTML
+        shell: bash
+        run: |
+          mkdir -p .yes-release-check
+          python3 - <<'PY'
+          import json, urllib.request, urllib.parse, concurrent.futures, re
+          from html.parser import HTMLParser
+          from pathlib import Path
+          origin = 'https://yesexperiencesportugal.com'
+          manifest = json.loads(Path('src/content/tour-card-variants.json').read_text())
+          expected = {f"/tour-card-variants/{s['id']}-{s['sha'][:10]}-{w}.webp" for s in manifest['sources'] for w in manifest['widths']}
+          class Images(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.candidates = set()
+                  self.covers = []
+              def handle_starttag(self, tag, attrs):
+                  if tag != 'img': return
+                  a = dict(attrs)
+                  urls = re.findall(r'/tour-card-variants/[a-z0-9-]+\.webp', a.get('srcset') or '')
+                  if urls:
+                      self.candidates.update(urls)
+                      self.covers.append({'src': a.get('src'), 'candidates': urls, 'loading': a.get('loading'), 'fetchpriority': a.get('fetchpriority')})
+          def request(path, partial=False):
+              headers = {'User-Agent':'YES-release-integrity-audit/1.0','Cache-Control':'no-cache','Pragma':'no-cache'}
+              if partial: headers['Range']='bytes=0-63'
+              return urllib.request.urlopen(urllib.request.Request(origin+path, headers=headers),timeout=15)
+          def page(path):
+              try:
+                  with request(path) as r:
+                      html = r.read(5_000_000).decode('utf-8','replace')
+                      parser=Images();parser.feed(html)
+                      return {'path':path,'status':r.status,'candidates':sorted(parser.candidates),'covers':parser.covers,'cache':{k:r.headers.get(k) for k in ['Age','CF-Cache-Status','Cache-Control','ETag']},'unexpected':sorted(parser.candidates-expected)}
+              except Exception as e: return {'path':path,'error':str(e)}
+          def image(path):
+              try:
+                  with request(path,True) as r:
+                      b=r.read(64)
+                      return {'path':path,'status':r.status,'mime':r.headers.get_content_type(),'valid':r.status in (200,206) and r.headers.get_content_type()=='image/webp' and b[:4]==b'RIFF' and b[8:12]==b'WEBP' and urllib.parse.urlsplit(r.url).netloc=='yesexperiencesportugal.com'}
+              except Exception as e: return {'path':path,'valid':False,'error':str(e)}
+          pages=[page('/'),page('/experiences'),page('/pt'),page('/pt/experiences')]
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+              images=list(pool.map(image,sorted(expected)))
+          report={'pages':pages,'images':images,'valid':sum(x['valid'] for x in images),'expected':len(expected)}
+          Path('.yes-release-check/report.json').write_text(json.dumps(report,indent=2))
+          print('YES_RELEASE_SUMMARY',json.dumps({'expected':len(expected),'valid':report['valid'],'pages':[{k:v for k,v in p.items() if k not in ('covers','candidates')}|{'covers':len(p.get('covers',[])),'candidates':len(p.get('candidates',[]))} for p in pages]}))
+          for p in pages:
+              print('YES_RELEASE_PAGE',json.dumps(p))
+          for image in images:
+              if not image['valid']:print('YES_RELEASE_FAILURE',json.dumps(image))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: yes-public-release-check
+          path: .yes-release-check/
+          include-hidden-files: true
+          retention-days: 7
