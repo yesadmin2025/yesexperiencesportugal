@@ -659,7 +659,7 @@ function HomePage() {
                       we can expose two distinct CTAs — Book + Tailor — and
                       a short list of REAL highlights pulled from the
                       Viator-sourced catalog. No invented copy. */}
-                    <article className="he-card-lift group relative flex flex-col h-full overflow-hidden rounded-[4px] border border-[color:var(--border)] bg-[color:var(--ivory)] transition-colors duration-300 hover:border-[color:var(--charcoal)]/30">
+                    <article className="he-card-lift group relative flex flex-col h-full overflow-hidden rounded-[4px] border border-[color:var(--border)] bg-[color:var(--ivory)] transition-colors duration-300 hover:border-[color:var(--charcoal)]/30 shadow-[0_12px_28px_-22px_rgba(46,46,46,0.18)]">
                       {/* Cover — clickable to detail page */}
                       <Link
                         to="/tours/$tourId"

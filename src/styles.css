@@ -6770,6 +6770,14 @@ html[data-cookie-consent-open="true"] [data-testid="floating-actions"] {
   --premium-action-hover-shadow: none;
   --premium-action-sheen-display: none;
 }
+/* Matte surfaces must not suppress the keyboard focus indicator. */
+:where(main[data-editorial-page], header) a.premium-cta:not(:where(form *, #book *, #reserve *, [role=dialog] *, [data-testid^="studio-v3"] *)):focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 3px;
+}
+:where(main[data-editorial-page], header) a.premium-cta:not(:where(form *, #book *, #reserve *, [role=dialog] *, [data-testid^="studio-v3"] *)).premium-cta--dark:focus-visible {
+  outline-color: var(--gold-soft);
+}
 .premium-cta {
   border: 1px solid color-mix(in oklab, var(--gold) 62%, transparent);
   box-shadow: var(--premium-action-shadow,
