@@ -225,7 +225,7 @@ function Page() {
           </SectionTitle>
           <div className="mt-10 grid md:grid-cols-2 gap-5">
             <div className="bg-[color:var(--ivory)] p-6 sm:p-8">
-              <h3 className="font-display text-lg font-medium text-[color:var(--charcoal)]">
+              <h3 className="font-serif text-[length:var(--editorial-card-heading-size)] leading-[var(--editorial-card-heading-leading)] font-medium text-[color:var(--charcoal)]">
                 Signature Experiences
               </h3>
               <p className="mt-2 text-[color:var(--charcoal-soft)] leading-relaxed">
@@ -234,7 +234,7 @@ function Page() {
               </p>
             </div>
             <div className="bg-[color:var(--ivory)] p-6 sm:p-8">
-              <h3 className="font-display text-lg font-medium text-[color:var(--charcoal)]">
+              <h3 className="font-serif text-[length:var(--editorial-card-heading-size)] leading-[var(--editorial-card-heading-leading)] font-medium text-[color:var(--charcoal)]">
                 Experience Studio
               </h3>
               <p className="mt-2 text-[color:var(--charcoal-soft)] leading-relaxed">
@@ -243,7 +243,7 @@ function Page() {
               </p>
             </div>
             <div className="bg-[color:var(--ivory)] p-6 sm:p-8">
-              <h3 className="font-display text-lg font-medium text-[color:var(--charcoal)]">
+              <h3 className="font-serif text-[length:var(--editorial-card-heading-size)] leading-[var(--editorial-card-heading-leading)] font-medium text-[color:var(--charcoal)]">
                 Travel Designer
               </h3>
               <p className="mt-2 text-[color:var(--charcoal-soft)] leading-relaxed">
@@ -252,7 +252,7 @@ function Page() {
               </p>
             </div>
             <div className="bg-[color:var(--ivory)] p-6 sm:p-8">
-              <h3 className="font-display text-lg font-medium text-[color:var(--charcoal)]">
+              <h3 className="font-serif text-[length:var(--editorial-card-heading-size)] leading-[var(--editorial-card-heading-leading)] font-medium text-[color:var(--charcoal)]">
                 Momentos e Corporate
               </h3>
               <p className="mt-2 text-[color:var(--charcoal-soft)] leading-relaxed">
@@ -323,7 +323,7 @@ function Page() {
         <div className="container-x grid lg:grid-cols-2 gap-14">
           <div>
             <Eyebrow>Como trabalhamos</Eyebrow>
-            <h2 className="mt-3 font-display text-2xl md:text-3xl font-semibold tracking-tight">
+            <h2 className="mt-3 font-serif text-[length:var(--editorial-compact-size)] leading-[var(--editorial-compact-leading)] font-medium tracking-normal">
               Privado, local e responsável do princípio ao fim.
             </h2>
             <ul className="mt-6 space-y-4 text-[color:var(--charcoal-soft)] leading-relaxed">
@@ -356,7 +356,7 @@ function Page() {
 
           <div>
             <Eyebrow>Políticas, em resumo</Eyebrow>
-            <h2 className="mt-3 font-display text-2xl md:text-3xl font-semibold tracking-tight">
+            <h2 className="mt-3 font-serif text-[length:var(--editorial-compact-size)] leading-[var(--editorial-compact-leading)] font-medium tracking-normal">
               Claras, justas, por escrito.
             </h2>
             <ul className="mt-6 space-y-4 text-[color:var(--charcoal-soft)] leading-relaxed">

@@ -333,7 +333,7 @@ function StaticArticleView({ article }: { article: LocalStoryArticle }) {
             <span className="block font-sans text-[12px] uppercase tracking-[0.28em] text-[color:var(--gold-ink)] mb-5">
               {article.eyebrow}
             </span>
-            <h1 className="font-serif font-medium text-[32px] leading-[1.08] tracking-normal text-[color:var(--charcoal)] md:text-[60px] md:leading-[1.02]">
+            <h1 className="font-serif font-medium text-[length:var(--editorial-anchor-size)] leading-[var(--editorial-anchor-leading)] tracking-normal text-[color:var(--charcoal)]">
               {article.h1}
             </h1>
             {article.standfirst && (
@@ -364,7 +364,7 @@ function StaticArticleView({ article }: { article: LocalStoryArticle }) {
             <div className="prose-yes">
               {article.sections.map((section, index) => (
                 <div key={index} className="mb-12">
-                  <h2 className="mb-5 font-serif font-medium text-[29px] leading-[1.18] text-[color:var(--charcoal)] md:text-[36px] md:leading-[1.1]">
+                  <h2 className="mb-5 font-serif font-medium text-[length:var(--editorial-heading-size)] leading-[var(--editorial-heading-leading)] text-[color:var(--charcoal)]">
                     {section.heading}
                   </h2>
                   <p className="text-[16px] md:text-[17px] text-[color:var(--charcoal)] leading-[1.85]">
@@ -660,7 +660,7 @@ function DbPostView({ post }: { post: NonNullable<LoaderData["dbPost"]> }) {
                 {post.region}
               </span>
             )}
-            <h1 className="font-serif text-[32px] font-medium leading-[1.08] tracking-normal text-[color:var(--charcoal)] md:text-[60px] md:leading-[1.02]">
+            <h1 className="font-serif text-[length:var(--editorial-anchor-size)] font-medium leading-[var(--editorial-anchor-leading)] tracking-normal text-[color:var(--charcoal)]">
               {post.title}
             </h1>
             {post.authorName && (

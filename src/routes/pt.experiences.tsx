@@ -7,7 +7,7 @@ import { Clock, MapPin } from "lucide-react";
 import { signatureTours, publicSignatureTours } from "@/data/signatureTours";
 import { VIATOR_META } from "@/data/signatureToursViator";
 import { signatureDurationLabel } from "@/lib/tourContent";
-import { getSignatureCardHighlights, getSignatureCardPromise } from "@/lib/signatureCardHighlights";
+import { getSignatureCardHighlights, getSignatureCardPromise, getSignaturePickupLabel } from "@/lib/signatureCardHighlights";
 import { useImportedTourImages } from "@/hooks/use-imported-tour-images";
 import { TourImage } from "@/components/tours/TourImage";
 import ogImg from "@/assets/hero-coast.jpg";
@@ -110,6 +110,7 @@ function ExperiencesPage() {
               const meta = VIATOR_META[tour.id];
               const cardTitle = ptSignatureCardTitle(tour.id, tour.title);
                const topHighlights = getSignatureCardHighlights(tour.id, "pt");
+               const pickup = getSignaturePickupLabel(tour.id, "pt");
 
               return (
                 <article key={tour.id} className="group flex min-w-0 flex-col text-left" aria-label={cardTitle}>
@@ -132,7 +133,7 @@ function ExperiencesPage() {
                   <Link
                     to="/tours/$tourId"
                     params={{ tourId: tour.id }}
-                    className="serif text-2xl text-[color:var(--charcoal)] hover:text-[color:var(--teal)] transition-colors focus-visible:outline-none focus-visible:underline"
+                    className="serif text-[length:var(--editorial-product-heading-size)] leading-[var(--editorial-card-heading-leading)] text-[color:var(--charcoal)] hover:text-[color:var(--teal)] transition-colors focus-visible:outline-none focus-visible:underline"
                   >
                     {cardTitle}
                   </Link>
@@ -140,6 +141,7 @@ function ExperiencesPage() {
                      {getSignatureCardPromise(tour.id, "pt")}
                   </p>
 
+                  {pickup && <p data-testid="signature-pickup" className="mt-3 font-sans text-[length:var(--editorial-secondary-size)] text-[color:var(--charcoal)]">{pickup}</p>}
                   {topHighlights.length > 0 && (
                     <ul className="mt-4 flex flex-col gap-1.5 text-[13px] leading-[1.55] text-[color:var(--charcoal)]">
                       {topHighlights.map((highlight: string) => (

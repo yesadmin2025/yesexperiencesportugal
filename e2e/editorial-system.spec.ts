@@ -127,8 +127,9 @@ for (const path of routes) {
           await expect(action).toHaveCSS("letter-spacing", "1.44px");
         }
         await expect(page.locator("#special-occasions .editorial-card-label").first()).toHaveCSS("font-size", "12px");
-        await expect(page.locator("#special-occasions article h3").first()).toHaveCSS("font-size", width < 768 ? "24px" : "26px");
-        await expect(page.locator("#multi-day .home-pillars h3").first()).toHaveCSS("font-size", width < 768 ? "24px" : "26px");
+        // Dec 4 owner review: editorial and product card headings share the 22/26px ramp.
+        await expect(page.locator("#special-occasions article h3").first()).toHaveCSS("font-size", width < 768 ? "22px" : "26px");
+        await expect(page.locator("#multi-day .home-pillars h3").first()).toHaveCSS("font-size", width < 768 ? "22px" : "26px");
         for (const id of ["signatures", "builder", "multi-day", "reviews", "special-occasions", "why-yes", "plan-map", "journal"]) {
           const section = page.locator("#" + id);
           const chapterPadding = width < 768 ? "64px" : "96px";

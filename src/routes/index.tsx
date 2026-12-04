@@ -38,12 +38,12 @@ import {
 } from "@/lib/jsonld";
 import { signatureTours, publicSignatureTours, isValidTourId, findTour } from "@/data/signatureTours";
 import { getViatorMeta } from "@/data/signatureToursViator";
-import { getTourContent, signatureDurationLabel } from "@/lib/tourContent";
+import { signatureDurationLabel } from "@/lib/tourContent";
 import { LOCAL_STORIES_ARTICLES } from "@/content/local-stories-index";
 import { PortugalPlannerMap } from "@/components/home/PortugalPlannerMap";
 import { RouteThread } from "@/components/motion/RouteThread";
 import { CTA_LABELS } from "@/content/cta-vocabulary";
-import { getSignatureCardHighlights, getSignatureCardPromise } from "@/lib/signatureCardHighlights";
+import { getSignatureCardHighlights, getSignatureCardPromise, getSignaturePickupLabel } from "@/lib/signatureCardHighlights";
 import { Scene } from "@/components/motion/Scene";
 
 /**
@@ -251,7 +251,7 @@ const baseSignatures = FEATURED_TOUR_IDS.filter((id) => isValidTourId(id))
       img: t.img,
       focal: t.focal ?? "50% 50%",
       line: t.blurb,
-      pickup: getTourContent(t.id).sot?.pickupZone ?? null,
+      pickup: getSignaturePickupLabel(t.id),
       pace: t.pace,
       region: t.region,
       priceFrom: t.priceFrom,
@@ -677,7 +677,7 @@ function HomePage() {
                       {/* A clean photograph and one quiet editorial folio line.
                           Preserve the verified rating, count and region below the image. */}
                       <div className="home-signature-content editorial-product-card-body flex flex-1 flex-col">
-                        <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                        <div className="grid gap-1">
                           <span className="min-w-0 text-[11px] uppercase leading-[1.4] tracking-[0.12em] font-medium text-[color:var(--teal)]">
                             {t.region}
                           </span>
@@ -700,7 +700,7 @@ function HomePage() {
                         </h3>
                         <div className="home-signature-meta flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-[color:var(--charcoal-soft)]"><span className="inline-flex items-center gap-1"><Clock size={15} aria-hidden="true" />{signatureDurationLabel(t.id, t.durationHours)}</span><span className="inline-flex items-center gap-1"><Users size={15} aria-hidden="true" />Private</span></div>
                         <p className="home-signature-promise editorial-product-card-copy text-[color:var(--charcoal-soft)]">{getSignatureCardPromise(t.id) ?? t.line}</p>
-                        {t.pickup && <p data-testid="signature-pickup" className="flex items-start gap-1.5 text-[13px] leading-[1.45] text-[color:var(--charcoal)]"><MapPin size={15} className="mt-0.5 shrink-0 text-[color:var(--teal)]" aria-hidden="true" />{t.pickup.includes("Lisbon, Setúbal, Sesimbra or Almada") ? "Pickup: Lisbon, Setúbal, Sesimbra or Almada" : t.pickup.includes("small-group meeting point") ? "Private hotel pickup & drop-off (service areas apply)" : "Private pickup & drop-off"}</p>}
+                        {t.pickup && <p data-testid="signature-pickup" className="flex items-start gap-1.5 text-[13px] leading-[1.45] text-[color:var(--charcoal)]"><MapPin size={15} className="mt-0.5 shrink-0 text-[color:var(--teal)]" aria-hidden="true" />{t.pickup}</p>}
                         {t.highlights.length > 0 ? (
                           <ul className="signature-card-highlights home-signature-highlights m-0 list-none space-y-2 p-0 text-[13px] leading-[1.45] text-[color:var(--charcoal)]">
                             {t.highlights.map((highlight) => (
@@ -717,7 +717,7 @@ function HomePage() {
                         )}
 
                         <div className="home-signature-actions mt-auto flex flex-col gap-2.5 border-t border-[color:var(--border)] pt-3">
-                          <p data-testid="signature-card-price" className="text-[13px] text-[color:var(--charcoal-soft)]">From <strong className="text-[22px] font-semibold text-[color:var(--teal)]">€{t.priceFrom}</strong> / person</p>
+                          <p data-testid="signature-card-price" data-floating-quiet className="text-[13px] text-[color:var(--charcoal-soft)]">From <strong className="text-[22px] font-semibold text-[color:var(--teal)]">€{t.priceFrom}</strong> / person</p>
                           <CtaButton
                             to="/tours/$tourId"
                             params={{ tourId: t.id }}
@@ -1087,7 +1087,7 @@ function HomePage() {
             <div aria-hidden="true" className="home-final-rule" />
             <SectionTitle id="home-final-title">Ready to <SectionTitle.Em>experience Portugal?</SectionTitle.Em></SectionTitle>
             <p className="mx-auto max-w-[42ch] text-[15px] leading-relaxed text-[color:var(--charcoal-soft)]">Choose a private day, design your own, or speak to a local travel designer.</p>
-            <div className="home-final-actions mx-auto max-w-xl">
+            <div className="home-final-actions mx-auto max-w-xl" data-floating-quiet>
               <CtaButton to="/experiences" variant="primary" aria-label={CTA_LABELS.signatureDiscovery}>Explore Signatures</CtaButton>
               <CtaButton to="/studio" variant="ghost">{CTA_LABELS.studio}</CtaButton>
               <CtaButton to="/portugal-travel-designer" variant="hairline">{CTA_LABELS.travelDesigner}</CtaButton>

@@ -26,7 +26,7 @@ import {
   type ExperienceContentOverride,
 } from "@/lib/experienceContent.functions";
 import { CompareControl, ExperienceCompare } from "@/components/experiences/ExperienceCompare";
-import { getSignatureCardHighlights, getSignatureCardPromise } from "@/lib/signatureCardHighlights";
+import { getSignatureCardHighlights, getSignatureCardPromise, getSignaturePickupLabel } from "@/lib/signatureCardHighlights";
 
 const EXPERIENCE_FILTERS = [
   { id: "all", label: "All" },
@@ -149,7 +149,7 @@ function ExperiencesPage() {
             ]}
           />
           <Eyebrow flank>Signature Collection</Eyebrow>
-          <SectionTitle as="h1" size="anchor" spacing="loose" className="signature-collection-heading text-[clamp(1.5rem,7vw,2rem)] sm:text-[2rem] md:text-[3.75rem] [&>span]:block">
+          <SectionTitle as="h1" size="anchor" spacing="loose" className="signature-collection-heading [&>span]:block">
             Designed by us. <SectionTitle.Em>Made personal by you.</SectionTitle.Em>
           </SectionTitle>
           <p className="mt-3 max-w-[52ch] mx-auto sm:min-h-[calc(3*1.65em)] text-[15px] md:text-[16px] leading-[1.65] text-[color:var(--charcoal-soft)]">
@@ -235,6 +235,7 @@ function TourCard({
   const verifiedRating = meta?.rating;
   const verifiedReviewCount = meta?.reviewCount;
   const highlights = getSignatureCardHighlights(tour.id);
+  const pickup = getSignaturePickupLabel(tour.id);
   return (
     <article
       className="experience-editorial-card scene-item group flex min-w-0 flex-col overflow-hidden rounded-[4px] border border-[color:var(--border)] bg-[color:var(--ivory)] text-left"
@@ -281,6 +282,8 @@ function TourCard({
           {teaser}
         </p>
 
+        {pickup && <p data-testid="signature-pickup" className="mt-3 font-sans text-[length:var(--editorial-secondary-size)] text-[color:var(--charcoal)]">{pickup}</p>}
+
         {highlights.length > 0 && (
           <ul className="experience-card-highlights mt-3 space-y-2 text-[13px] leading-[1.5] text-[color:var(--charcoal)]">
             {highlights.map((highlight) => (
@@ -295,7 +298,7 @@ function TourCard({
           </ul>
         )}
 
-        <div className="experience-card-action mt-auto pt-4 md:pt-5">
+        <div className="experience-card-action mt-auto pt-4 md:pt-5" data-floating-quiet>
           <div className="experience-card-price mb-3">
             <span className="font-sans text-[13px] font-normal text-[color:var(--charcoal-soft)]">
               From <strong className="text-[22px] font-semibold text-[color:var(--teal)]"><PriceEur amountEur={tour.priceFrom} role="from" /></strong> <span className="text-[13px] font-normal">per person</span> <PriceQualifier concise />

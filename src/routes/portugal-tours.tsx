@@ -129,7 +129,7 @@ function Page() {
               Portugal tours,{" "}
               <SectionTitle.Em>shown the way a local shows a friend.</SectionTitle.Em>
             </h1>
-            <p className="page-header-support mt-6 max-w-2xl mx-auto font-serif italic text-[1.1rem] md:text-[1.25rem] leading-[1.55] text-[color:var(--charcoal-soft)]">
+            <p className="page-header-support mt-6 max-w-2xl mx-auto font-sans text-[length:var(--editorial-body-size)] leading-[1.65] text-[color:var(--charcoal-soft)]">
               Private, paced, and designed by the operator on the ground — not a reseller in another
               country.
             </p>
@@ -168,7 +168,7 @@ function Page() {
               {REGIONS.map((r, i) => (
                 <div key={i} className="mt-16 md:mt-20">
                   <Eyebrow className="mb-4">{r.eyebrow}</Eyebrow>
-                  <h2 className="font-display font-semibold text-[1.4rem] md:text-[1.7rem] leading-[1.25] text-[color:var(--charcoal)] mb-5">
+                  <h2 className="font-serif font-medium text-[length:var(--editorial-compact-size)] leading-[var(--editorial-compact-leading)] text-[color:var(--charcoal)] mb-5">
                     {r.title}
                   </h2>
                   <p className="editorial-body">{r.body}</p>

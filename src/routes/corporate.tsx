@@ -199,13 +199,13 @@ function CorporatePage() {
   return (
     <SiteLayout>
       {/* ── Hero ─────────────────────────────────────────── */}
-      <section className="page-hero public-page-header reveal">
+      <section className="page-hero public-page-header reveal" data-floating-quiet>
         <div className="container-x max-w-3xl text-center header-seq">
-          <h1 className={sectionTitleClassName("anchor", "loose", "text-[32px] leading-[1.08] md:text-[60px] md:leading-[1.02]")}>
+          <h1 className={sectionTitleClassName("anchor", "loose")}>
             Corporate experiences in Portugal,{" "}
             <SectionTitle.Em>designed by locals.</SectionTitle.Em>
           </h1>
-          <p className="page-header-support mt-6 mx-auto max-w-[46ch] md:max-w-[62ch] text-[1rem] md:text-[1.1rem] text-[color:var(--charcoal-soft)]">
+          <p className="page-header-support mt-[var(--editorial-title-copy-gap)] mx-auto max-w-[46ch] md:max-w-[62ch] text-[length:var(--editorial-body-size)] leading-[1.65] text-[color:var(--charcoal-soft)]">
             Private team days, corporate retreats, incentives and company celebrations{" "}
             <strong className="font-medium text-[color:var(--charcoal)]">across Portugal</strong> —
             coordinated from brief to delivery.
@@ -214,7 +214,7 @@ function CorporatePage() {
             Your local team handles the event end to end, with no fixed packages: each programme
             follows your group's needs, and every brief receives a personal reply.
           </DirectAnswer>
-          <div className="mt-9 flex flex-col sm:flex-row gap-3 justify-center max-sm:pr-[72px]">
+          <div className="mt-[var(--editorial-copy-gap)] flex flex-col sm:flex-row gap-3 justify-center">
             <CtaButton
               to="/contact"
               search={{ type: "corporate" }}
@@ -246,7 +246,7 @@ function CorporatePage() {
               Talk to a local
             </CtaButton>
           </div>
-          <p className="mt-4 max-sm:pr-[72px] text-sm leading-relaxed text-[color:var(--charcoal-soft)]">
+          <p className="mt-4 text-[length:var(--editorial-secondary-size)] leading-relaxed text-[color:var(--charcoal-soft)]">
             Share a planning enquiry. Your local team will shape a proposal before any booking is confirmed.
           </p>
           <a href="#group-formats" className="mt-5 inline-flex min-h-11 items-center text-sm text-[color:var(--teal)] underline underline-offset-4">
@@ -426,10 +426,10 @@ function CorporatePage() {
                   value={`corporate-faq-${i}`}
                   className="reveal-stagger border border-[color:var(--border)] bg-[color:var(--ivory)]/80 transition-colors duration-200 hover:border-[color:var(--teal)]/40 [&[data-state=open]]:border-[color:var(--teal)]/55"
                 >
-                  <AccordionTrigger className="px-5 md:px-6 py-5 min-h-[56px] text-left font-sans text-[15.5px] md:text-[17px] leading-snug text-[color:var(--charcoal)] hover:no-underline hover:text-[color:var(--teal)] [&[data-state=open]]:text-[color:var(--teal)]">
+                  <AccordionTrigger className="px-5 md:px-6 py-5 min-h-[56px] text-left font-sans text-[length:var(--editorial-faq-size)] leading-snug text-[color:var(--charcoal)] hover:no-underline hover:text-[color:var(--teal)] [&[data-state=open]]:text-[color:var(--teal)]">
                     {f.q}
                   </AccordionTrigger>
-                  <AccordionContent className="px-5 md:px-6 pt-1 pb-7 text-[15px] leading-[1.75] text-[color:var(--charcoal-soft)]">
+                  <AccordionContent className="px-5 md:px-6 pt-1 pb-7 text-[length:var(--editorial-faq-size)] leading-[1.75] text-[color:var(--charcoal-soft)]">
                     {f.a}
                   </AccordionContent>
                 </AccordionItem>

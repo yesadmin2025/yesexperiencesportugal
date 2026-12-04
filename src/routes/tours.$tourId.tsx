@@ -455,7 +455,7 @@ function TourHero({
 
           <div className="mt-5 flex flex-col sm:mt-8 sm:block lg:mt-0">
             <Eyebrow>Private Signature Experience</Eyebrow>
-            <h1 className="serif mt-3 max-w-3xl text-[32px] font-medium leading-[1.08] tracking-normal text-[color:var(--charcoal)] md:text-[60px] md:leading-[1.02]">
+            <h1 className="serif mt-3 max-w-3xl text-[length:var(--editorial-anchor-size)] font-medium leading-[var(--editorial-anchor-leading)] tracking-normal text-[color:var(--charcoal)]">
               {getSignatureSeo(tour.id)?.h1 ?? tour.title}
             </h1>
             <p className="serif font-normal not-italic mt-4 text-[16px] sm:text-lg md:text-xl text-[color:var(--teal)] max-w-2xl leading-snug">
@@ -1069,7 +1069,7 @@ function RelatedTours({ currentId }: { currentId: string }) {
                 className="mb-3"
                 imgClassName="transition-transform duration-700 group-hover:scale-105"
               />
-              <h3 className="serif text-[24px] leading-[1.08] md:text-[26px]">{t.title}</h3>
+              <h3 className="serif text-[length:var(--editorial-card-heading-size)] leading-[var(--editorial-card-heading-leading)]">{t.title}</h3>
               <p className="text-xs uppercase tracking-[0.12em] text-[color:var(--charcoal-soft)] mt-1">
                 {t.region}
               </p>

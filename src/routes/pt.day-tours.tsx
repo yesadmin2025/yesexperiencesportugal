@@ -75,7 +75,7 @@ function DayToursPage() {
             <SectionTitle as="h1" size="anchor" spacing="loose">
               Experiências <SectionTitle.Em>de um dia</SectionTitle.Em>
             </SectionTitle>
-            <p className="page-header-support mt-5 max-w-xl mx-auto text-[color:var(--charcoal-soft)]">
+            <p className="page-header-support mt-[var(--editorial-title-copy-gap)] max-w-xl mx-auto text-[color:var(--charcoal-soft)] text-[length:var(--editorial-body-size)] leading-[1.65]">
               Guias privados, ritmo cuidado e as partes de Portugal que se recordam melhor. Reserve
               em tempo real — ou ajuste alguns detalhes dentro da experiência para se adaptar ao seu
               ritmo.
