@@ -17,9 +17,12 @@ test.describe("cinematic opening art direction", () => {
       const b = getComputedStyle(phrase("headlineLine2"));
       return {firstDelay:a.animationDelay, secondDelay:b.animationDelay, duration:a.animationDuration,
         parentAnimation:getComputedStyle(el.querySelector("h1")!).animationName,
-        primaryFill:getComputedStyle(el.querySelector(".hero-cta--primary")!, "::before").backgroundColor};
+        primaryFill:getComputedStyle(el.querySelector(".hero-cta--primary")!, "::before").backgroundColor,
+        expectedGold: (() => { const probe = document.createElement("span"); probe.style.backgroundColor = "color-mix(in oklab, var(--gold) 70%, var(--gold-soft))"; el.appendChild(probe); const fill = getComputedStyle(probe).backgroundColor; probe.remove(); return fill; })()};
     });
-    expect(opening).toEqual({firstDelay:"0.8s",secondDelay:"2.8s",duration:"1.4s",parentAnimation:"none",primaryFill:"rgb(41, 91, 97)"});
+    expect(opening).toMatchObject({firstDelay:"0.8s",secondDelay:"2.8s",duration:"1.4s",parentAnimation:"none"});
+    expect(opening.primaryFill).toBe(opening.expectedGold);
+    expect(opening.primaryFill).not.toBe("rgb(41, 91, 97)");
     // Seek the real CSS animations, preserving film, gradients, typography and all
     // other styles. This records the actual rendered opening frames, not a mockup.
     for (const [at, expectedFirst, expectedSecond] of [[200,0,0],[1500,0.5,0],[2500,1,0],[4200,1,1]] as const) {
