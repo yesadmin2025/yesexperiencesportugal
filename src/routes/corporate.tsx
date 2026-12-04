@@ -201,6 +201,7 @@ function CorporatePage() {
       {/* ── Hero ─────────────────────────────────────────── */}
       <section className="page-hero public-page-header reveal" data-floating-quiet>
         <div className="container-x max-w-3xl text-center header-seq">
+          <Eyebrow flank>Corporate &amp; Groups</Eyebrow>
           <h1 className={sectionTitleClassName("anchor", "loose")}>
             Corporate experiences in Portugal,{" "}
             <SectionTitle.Em>designed by locals.</SectionTitle.Em>

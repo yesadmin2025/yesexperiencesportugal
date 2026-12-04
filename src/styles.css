@@ -6502,17 +6502,20 @@ html {
   transform: translateX(4px);
 }
 
-/* The hero uses the same matte brand material as editorial conversion links. */
+/* Hero exception: a muted champagne material rather than the site-wide teal
+   action fill. It echoes the film's sunset tones without reading yellow. */
 .hero-cta--primary {
-  color: var(--ivory);
+  color: var(--charcoal-deep);
 }
 .hero-cta--primary::before {
-  background: var(--teal);
-  border-color: var(--teal);
-  box-shadow: none;
+  background: color-mix(in oklab, var(--gold) 70%, var(--gold-soft));
+  border-color: color-mix(in oklab, var(--gold-soft) 76%, var(--gold));
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, var(--ivory) 42%, transparent),
+    0 12px 28px -24px color-mix(in oklab, var(--charcoal-deep) 68%, transparent);
 }
 .hero-cta--primary .hero-cta__arrow {
-  color: var(--gold-soft);
+  color: color-mix(in oklab, var(--charcoal) 72%, var(--gold-deep));
 }
 .hero-cta--primary:hover,
 .hero-cta--primary:focus-visible {
@@ -6520,9 +6523,11 @@ html {
 }
 .hero-cta--primary:hover::before,
 .hero-cta--primary:focus-visible::before {
-  border-color: var(--teal);
-  background: color-mix(in oklab, var(--teal) 88%, var(--charcoal-deep));
-  box-shadow: none;
+  border-color: var(--gold-soft);
+  background: color-mix(in oklab, var(--gold) 68%, var(--gold-soft));
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, var(--ivory) 48%, transparent),
+    0 14px 30px -24px color-mix(in oklab, var(--charcoal-deep) 68%, transparent);
 }
 
 .hero-cta--primary:active {

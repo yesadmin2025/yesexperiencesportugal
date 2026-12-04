@@ -108,7 +108,8 @@ function PortugalTravelDesignerPage() {
     <SiteLayout>
       <section className="page-hero public-page-header reveal">
         <div className="container-x max-w-3xl text-center header-seq">
-           <SectionTitle as="h1" size="anchor" spacing="loose">
+          <Eyebrow flank>Travel Designer</Eyebrow>
+          <SectionTitle as="h1" size="anchor" spacing="loose">
             Your <SectionTitle.Em>Portugal Travel Designer</SectionTitle.Em>
           </SectionTitle>
           <p className="page-header-support mt-[var(--editorial-title-copy-gap)] mx-auto max-w-2xl  text-[color:var(--charcoal-soft)] text-[length:var(--editorial-body-size)] leading-[1.65]">
