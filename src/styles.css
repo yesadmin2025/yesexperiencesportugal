@@ -915,8 +915,16 @@
   .home-energy :is(h1, h2) .italic,
   .home-energy .hero-title-line {
     font-family: var(--font-editorial);
-    font-style: italic;
     font-weight: 400;
+  }
+  .home-energy :is(h1, h2) .italic {
+    font-style: italic;
+  }
+  .home-energy .hero-title-line[data-hero-field="headlineLine1"] {
+    font-style: normal;
+  }
+  .home-energy .hero-title-line[data-hero-field="headlineLine2"] {
+    font-style: italic;
   }
 
   /* ─────────────────────────────────────────────────────────────
