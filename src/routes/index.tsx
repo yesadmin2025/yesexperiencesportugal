@@ -38,7 +38,7 @@ import {
 } from "@/lib/jsonld";
 import { signatureTours, publicSignatureTours, isValidTourId, findTour } from "@/data/signatureTours";
 import { getViatorMeta } from "@/data/signatureToursViator";
-import { getTourContent, signatureDurationLabel } from "@/lib/tourContent";
+import { signatureDurationLabel } from "@/lib/tourContent";
 import { LOCAL_STORIES_ARTICLES } from "@/content/local-stories-articles";
 import { PortugalPlannerMap } from "@/components/home/PortugalPlannerMap";
 import { RouteThread } from "@/components/motion/RouteThread";

@@ -426,10 +426,10 @@ function CorporatePage() {
                   value={`corporate-faq-${i}`}
                   className="reveal-stagger border border-[color:var(--border)] bg-[color:var(--ivory)]/80 transition-colors duration-200 hover:border-[color:var(--teal)]/40 [&[data-state=open]]:border-[color:var(--teal)]/55"
                 >
-                  <AccordionTrigger className="px-5 md:px-6 py-5 min-h-[56px] text-left font-sans text-[15.5px] md:text-[17px] leading-snug text-[color:var(--charcoal)] hover:no-underline hover:text-[color:var(--teal)] [&[data-state=open]]:text-[color:var(--teal)]">
+                  <AccordionTrigger className="px-5 md:px-6 py-5 min-h-[56px] text-left font-sans text-[length:var(--editorial-faq-size)] leading-snug text-[color:var(--charcoal)] hover:no-underline hover:text-[color:var(--teal)] [&[data-state=open]]:text-[color:var(--teal)]">
                     {f.q}
                   </AccordionTrigger>
-                  <AccordionContent className="px-5 md:px-6 pt-1 pb-7 text-[15px] leading-[1.75] text-[color:var(--charcoal-soft)]">
+                  <AccordionContent className="px-5 md:px-6 pt-1 pb-7 text-[length:var(--editorial-faq-size)] leading-[1.75] text-[color:var(--charcoal-soft)]">
                     {f.a}
                   </AccordionContent>
                 </AccordionItem>

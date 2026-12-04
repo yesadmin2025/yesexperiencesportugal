@@ -86,12 +86,12 @@ function FaqPage() {
                     value={`${group.id}-${i}`}
                     className="group relative border border-[color:var(--border)] bg-[color:var(--ivory)]/80 transition-colors duration-200 hover:border-[color:var(--teal)]/40 [&[data-state=open]]:border-[color:var(--teal)]/55 [&[data-state=open]]:shadow-[var(--shadow-card)]"
                   >
-                    <AccordionTrigger className="px-5 md:px-6 py-4 md:py-5 text-left text-[15px] md:text-[17px] serif text-[color:var(--charcoal)] hover:no-underline hover:text-[color:var(--teal)] transition-colors duration-200 [&[data-state=open]]:text-[color:var(--teal)]">
+                    <AccordionTrigger className="px-5 md:px-6 py-4 md:py-5 text-left text-[length:var(--editorial-faq-size)] font-sans text-[color:var(--charcoal)] hover:no-underline hover:text-[color:var(--teal)] transition-colors duration-200 [&[data-state=open]]:text-[color:var(--teal)]">
                       {item.q}
                     </AccordionTrigger>
                     <AccordionContent
                       forceMount
-                      className="group-data-[state=closed]:hidden px-5 md:px-6 pb-5 md:pb-6 pt-0 text-[14.5px] md:text-[15px] leading-[1.65] text-[color:var(--charcoal)]"
+                      className="group-data-[state=closed]:hidden px-5 md:px-6 pb-5 md:pb-6 pt-0 text-[length:var(--editorial-faq-size)] leading-[1.65] text-[color:var(--charcoal)]"
                     >
                       {item.a}
                     </AccordionContent>

@@ -214,8 +214,8 @@
   --editorial-grid-gap: 20px;
   --editorial-card-padding: 20px;
   --editorial-card-gap: var(--space-3);
-  --editorial-card-heading-size: 1.5rem;
-  --editorial-product-heading-size: 1.375rem;
+  --editorial-card-heading-size: 1.375rem;
+  --editorial-product-heading-size: var(--editorial-card-heading-size);
   --editorial-card-heading-leading: 1.2;
   --editorial-body-large-size: 1.125rem;
   --editorial-secondary-size: .875rem;
