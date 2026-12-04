@@ -11,7 +11,7 @@
  *   - guides are DERIVED from `LOCAL_STORIES_ARTICLES` via `signatureSlug`
  */
 
-import { LOCAL_STORIES_ARTICLES, type LocalStoryArticle } from "@/content/local-stories-articles";
+import { LOCAL_STORIES_ARTICLES, type LocalStorySummary } from "@/content/local-stories-index";
 import { findTour, type SignatureTour } from "@/data/signatureTours";
 import { STOP_LATLNG } from "@/data/stopGeo";
 
@@ -393,7 +393,7 @@ export const PLANNER_ISLAND_REGIONS = PLANNER_REGIONS.filter((r) => r.area === "
 
 export type PlannerRegionResolved = PlannerRegion & {
   tours: SignatureTour[];
-  guides: LocalStoryArticle[];
+  guides: LocalStorySummary[];
 };
 
 /** Resolve a place to its real tours + the guides that point at those tours. */

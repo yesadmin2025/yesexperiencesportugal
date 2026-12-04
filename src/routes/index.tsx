@@ -39,7 +39,7 @@ import {
 import { signatureTours, publicSignatureTours, isValidTourId, findTour } from "@/data/signatureTours";
 import { getViatorMeta } from "@/data/signatureToursViator";
 import { signatureDurationLabel } from "@/lib/tourContent";
-import { LOCAL_STORIES_ARTICLES } from "@/content/local-stories-articles";
+import { LOCAL_STORIES_ARTICLES } from "@/content/local-stories-index";
 import { PortugalPlannerMap } from "@/components/home/PortugalPlannerMap";
 import { RouteThread } from "@/components/motion/RouteThread";
 import { CTA_LABELS } from "@/content/cta-vocabulary";

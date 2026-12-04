@@ -12,8 +12,8 @@
 
 import {
   PUBLISHED_LOCAL_STORIES_ARTICLES,
-  type LocalStoryArticle,
-} from "@/content/local-stories-articles";
+  type LocalStorySummary,
+} from "@/content/local-stories-index";
 
 export type GuideCluster = "arrabida-wine" | "lisbon-day-trips" | "sintra" | "alentejo" | "coast";
 
@@ -82,12 +82,12 @@ const STUDIO_LEAD: Record<GuideCluster, string> = {
   coast: "Design a coastal day around the beaches and viewpoints you choose",
 };
 
-function byPath(path: string): LocalStoryArticle | undefined {
+function byPath(path: string): LocalStorySummary | undefined {
   const slug = path.replace("/local-stories/", "");
   return PUBLISHED_LOCAL_STORIES_ARTICLES.find((a) => a.slug === slug);
 }
 
-function target(article: LocalStoryArticle): GuideLinkTarget {
+function target(article: LocalStorySummary): GuideLinkTarget {
   return { path: `/local-stories/${article.slug}`, label: article.h1 || article.title };
 }
 
@@ -95,7 +95,7 @@ function target(article: LocalStoryArticle): GuideLinkTarget {
  * Resolve the onward links for one guide: hub first, then hand-authored
  * related reads, then same-cluster siblings to fill up to three.
  */
-export function resolveGuideNextSteps(article: LocalStoryArticle): GuideNextSteps {
+export function resolveGuideNextSteps(article: LocalStorySummary): GuideNextSteps {
   const cluster = clusterForSlug(article.slug);
   const hubSlug = CLUSTER_HUBS[cluster];
   const hubArticle = PUBLISHED_LOCAL_STORIES_ARTICLES.find((a) => a.slug === hubSlug);
@@ -105,7 +105,7 @@ export function resolveGuideNextSteps(article: LocalStoryArticle): GuideNextStep
   const seen = new Set<string>([article.slug, ...(isHub ? [] : [hubSlug])]);
   const siblings: GuideLinkTarget[] = [];
 
-  const push = (candidate?: LocalStoryArticle) => {
+  const push = (candidate?: LocalStorySummary) => {
     if (!candidate || seen.has(candidate.slug) || siblings.length >= 3) return;
     seen.add(candidate.slug);
     siblings.push(target(candidate));

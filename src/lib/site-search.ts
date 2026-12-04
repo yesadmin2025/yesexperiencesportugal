@@ -13,7 +13,7 @@
  * server during SSR.
  */
 import { signatureTours } from "@/data/signatureTours";
-import { LOCAL_STORIES_ARTICLES } from "@/content/local-stories-articles";
+import { LOCAL_STORIES_ARTICLES } from "@/content/local-stories-index";
 import { getTourContent } from "@/lib/tourContent";
 
 export type SearchKind = "experience" | "story" | "page";
