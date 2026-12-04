@@ -1,0 +1,115 @@
+name: YES quiet luxury hero candidate
+on:
+  push:
+    branches:
+      - perf/bundle-audit-20261204
+    paths:
+      - .github/workflows/yes-hero-candidate-once.yml
+permissions:
+  contents: read
+jobs:
+  visual:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 9a37d1742d57a59cab31e96186d1b2bb22468e92
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - run: bun install --frozen-lockfile
+      - run: bunx playwright install --with-deps chromium webkit
+      - name: Typography and brand preflight
+        run: |
+          bunx vitest run src/__tests__/typography-regression.test.ts src/__tests__/hero-a11y-axe.test.tsx src/content/hero-copy.spec.ts
+          node scripts/check-css-braces.mjs
+          node scripts/check-motion-budget.mjs
+      - name: Render real browser viewports and exercise the new hero
+        env:
+          CI: "true"
+        run: |
+          mkdir -p .yes-hero-candidate
+          bun run dev --host 127.0.0.1 --port 8080 > /tmp/yes-hero-vite.log 2>&1 &
+          trap 'kill $! 2>/dev/null || true' EXIT
+          for i in $(seq 1 90); do
+            if curl -fsS http://127.0.0.1:8080/ -o /dev/null; then break; fi
+            sleep 2
+          done
+          curl -fsS http://127.0.0.1:8080/ -o /dev/null
+          cat > .yes-hero-capture.mjs <<'JS'
+          import { chromium, webkit } from 'playwright';
+          import { writeFileSync } from 'node:fs';
+          const sizes=[[320,568],[375,667],[393,852],[430,932],[768,1024],[1024,768],[1440,900]];
+          const reports=[];
+          for (const [engine,launcher] of [['chromium',chromium],['webkit',webkit]]) {
+            const browser=await launcher.launch({headless:true});
+            for(const [width,height] of sizes) {
+              if(engine==='webkit' && ![320,393,430,768,1440].includes(width))continue;
+              const ctx=await browser.newContext({viewport:{width,height},deviceScaleFactor:1});
+              const page=await ctx.newPage();
+              try {
+                await page.goto('http://127.0.0.1:8080/',{waitUntil:'domcontentloaded',timeout:60000});
+                await page.locator('[data-hero-cinematic="true"]').waitFor({state:'visible'});
+                await page.evaluate(async()=>{await document.fonts.ready});
+                await page.waitForTimeout(3300);
+                for(const state of ['first-visit','consent-closed']) {
+                  if(state==='consent-closed'){
+                    const button=page.getByRole('button',{name:/essential only/i}).first();
+                    if(await button.isVisible()){await button.click();await page.waitForTimeout(450)}
+                  }
+                  await page.screenshot({path:'.yes-hero-candidate/'+engine+'-'+width+'-'+height+'-'+state+'.png'});
+                  const m=await page.evaluate(()=>{
+                    const box=e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,right:r.right,bottom:r.bottom}};
+                    const hero=document.querySelector('[data-hero-cinematic="true"]');
+                    const title=hero.querySelector('[data-hero-stanza]');
+                    const lines=[...title.querySelectorAll('[data-hero-field]')].map(e=>({text:e.textContent,box:box(e),style:getComputedStyle(e).fontStyle,color:getComputedStyle(e).color,font:getComputedStyle(e).fontFamily}));
+                    const actions=[...hero.querySelectorAll('.hero-cta-pair a')].map(e=>{const r=box(e),hit=document.elementFromPoint(r.x+r.w/2,r.y+r.h/2);return {href:e.getAttribute('href'),box:r,hit:!!hit&&e.contains(hit),font:getComputedStyle(e).fontSize}});
+                    const card=document.querySelector('[data-cookie-card]');
+                    return {viewport:[innerWidth,innerHeight],hero:box(hero),title:box(title),lines,actions,cookie:card&&box(card),consent:document.documentElement.dataset.cookieConsentOpen,documentWidth:document.documentElement.scrollWidth,video:{src:hero.querySelector('video')?.currentSrc,ready:hero.querySelector('video')?.readyState}};
+                  });
+                  const issues=[];
+                  if(m.actions.length!==2)issues.push('not exactly two actions');
+                  for(const a of m.actions){if(a.box.h<47.9)issues.push('tap target below 48px');if(a.box.x<0||a.box.right>width+1||a.box.bottom>height+1)issues.push('CTA outside viewport');if(!a.hit)issues.push('CTA obstructed');}
+                  if(m.title.y<0||m.title.bottom>m.actions[0]?.box.y)issues.push('title geometry');
+                  if(m.lines[0]?.style!=='normal'||m.lines[1]?.style!=='italic')issues.push('stanza hierarchy');
+                  if(m.documentWidth>width+1)issues.push('horizontal overflow');
+                  reports.push({engine,width,height,state,issues,...m});
+                }
+                if(width===393||width===1440){
+                  await page.evaluate(()=>window.scrollTo(0,innerHeight-100));
+                  await page.waitForTimeout(1000);
+                  await page.screenshot({path:'.yes-hero-candidate/'+engine+'-'+width+'-handoff.png'});
+                }
+              }catch(e){reports.push({engine,width,height,error:String(e)})}
+              await ctx.close();
+            }
+            await browser.close();
+          }
+          writeFileSync('.yes-hero-candidate/geometry.json',JSON.stringify(reports,null,2));
+          for(const row of reports)console.log('YES_HERO_GEOMETRY '+JSON.stringify(row));
+          const bad=reports.filter(r=>r.error||r.issues?.length);
+          console.log('YES_HERO_MATRIX '+JSON.stringify({states:reports.length,failed:bad.length}));
+          if(bad.length)process.exitCode=1;
+          JS
+          node .yes-hero-capture.mjs
+          PLAYWRIGHT_BASE_URL=http://127.0.0.1:8080 bunx playwright test e2e/hero-v4-reveal.spec.ts e2e/hero-cta-parity.spec.ts e2e/hero-cta-parity-tablet.spec.ts e2e/hero-fields-visibility.spec.ts
+      - name: Export candidate snapshots for deliberate visual review only
+        if: success()
+        env:
+          CI: "true"
+        run: |
+          bunx playwright test e2e/hero-visual-regression.spec.ts --update-snapshots
+          git diff --name-only
+          git diff --name-only -z | xargs -0 -r -I '{}' sh -c 'if [ "$(printf "%s" "$1" | grep -c "hero-visual-regression.spec.ts-snapshots/.*\.png$")" = 1 ]; then mkdir -p ".yes-hero-candidate/reviewed-snapshot-candidates/$(dirname "$1")"; cp "$1" ".yes-hero-candidate/reviewed-snapshot-candidates/$1"; fi' sh '{}'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: yes-quiet-luxury-hero-candidate
+          path: |
+            .yes-hero-candidate/
+            playwright-report/
+            test-results/
+          include-hidden-files: true
+          retention-days: 7
