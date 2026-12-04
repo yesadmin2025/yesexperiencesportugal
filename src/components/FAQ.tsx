@@ -6,6 +6,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Eyebrow } from "@/components/ui/Eyebrow";
+import { SectionTitle } from "@/components/ui/SectionTitle";
 
 /**
  * FAQ — conversion support.
@@ -135,17 +136,12 @@ export function FAQ({ anchorId = "faq" }: { anchorId?: string } = {}) {
       <div className="container-x">
         <div className="reveal max-w-3xl mx-auto text-center">
           <Eyebrow flank>Before you book</Eyebrow>
-          <h2
-            id="faq-title"
-            className="editorial-title-safe font-serif mt-5 text-[1.8125rem] md:text-[2.25rem] leading-[1.18] md:leading-[1.1] tracking-normal text-[color:var(--charcoal)] font-medium text-balance"
-          >
-            A few things before you decide.
-          </h2>
+          <SectionTitle id="faq-title">A few things before you decide.</SectionTitle>
         </div>
 
         {/* ── Questions ─────────────────────────────────────── */}
         <div className="reveal mt-8 md:mt-10 max-w-3xl mx-auto">
-          <Accordion type="single" collapsible defaultValue={DEFAULT_OPEN} className="space-y-3">
+          <Accordion type="single" collapsible defaultValue={DEFAULT_OPEN} className="border-t border-[color:var(--border)]">
             {FAQS.slice(0, 5).map((item, i) => renderFaqItem(item, i))}
 
           </Accordion>
@@ -153,7 +149,7 @@ export function FAQ({ anchorId = "faq" }: { anchorId?: string } = {}) {
             <summary className="flex min-h-11 w-fit mx-auto cursor-pointer items-center rounded-sm px-3 text-sm font-medium text-[color:var(--teal)] underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--gold)]">
               More questions
             </summary>
-            <Accordion type="single" collapsible className="mt-3 space-y-3">
+            <Accordion type="single" collapsible className="mt-3 border-t border-[color:var(--border)]">
               {FAQS.slice(5).map((item, i) => renderFaqItem(item, i + 5))}
             </Accordion>
           </details>
@@ -168,12 +164,12 @@ function renderFaqItem(item: (typeof FAQS)[number], i: number) {
     <AccordionItem
                 key={i}
                 value={`item-${i}`}
-                className="reveal-stagger group relative border border-[color:var(--border)] hover:border-[color:var(--teal)]/40 bg-[color:var(--ivory)]/80 transition-colors duration-200 [&[data-state=open]]:border-[color:var(--teal)]/55 [&[data-state=open]]:shadow-[var(--shadow-card)] [&[data-state=open]]:before:content-[''] [&[data-state=open]]:before:absolute [&[data-state=open]]:before:left-0 [&[data-state=open]]:before:top-3 [&[data-state=open]]:before:bottom-3 [&[data-state=open]]:before:w-[2px] [&[data-state=open]]:before:bg-[color:var(--gold)]"
+                className="reveal-stagger group border-b border-[color:var(--border)]"
               >
-                <AccordionTrigger className="homepage-faq-trigger px-5 md:px-6 py-4 md:py-5 text-left font-sans text-[15px] font-medium md:text-[17px] text-[color:var(--charcoal)] hover:no-underline hover:text-[color:var(--teal)] transition-colors duration-200 [&[data-state=open]]:text-[color:var(--teal)]">
+                <AccordionTrigger className="homepage-faq-trigger min-h-[48px] px-0 py-4 md:py-5 text-left font-sans text-[length:var(--editorial-faq-size)] font-medium text-[color:var(--charcoal)] hover:no-underline hover:text-[color:var(--teal)] transition-colors duration-200 [&[data-state=open]]:text-[color:var(--teal)]">
                   {item.q}
                 </AccordionTrigger>
-                <AccordionContent className="px-5 md:px-6 pb-5 md:pb-6 pt-0 text-[14.5px] md:text-[15px] leading-[1.65] text-[color:var(--charcoal)]">
+                <AccordionContent className="editorial-faq-answer px-0 pb-5 md:pb-6 pt-0 text-[length:var(--editorial-faq-size)] leading-[1.65] text-[color:var(--charcoal)]">
                   {item.a}
                 </AccordionContent>
               </AccordionItem>

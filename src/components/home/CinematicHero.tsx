@@ -18,8 +18,7 @@ import { HERO_COPY, HERO_COPY_VERSION, HERO_PHRASES } from "@/content/hero-copy"
 import { HERO_FILM } from "@/content/hero-scenes-manifest";
 
 /** The film and the restrained two-line statement own the opening. */
-const CTA_FADE_MS = 400;
-const EASE = "cubic-bezier(0.22,1,0.36,1)";
+
 
 const ARROW = (
   <svg
@@ -216,7 +215,7 @@ export function CinematicHero() {
                 {HERO_PHRASES[0]}
               </span>
             </span>{" "}
-            <span className="hero-title-mask mt-1 block px-[0.08em] pb-[0.16em] sm:mt-1.5">
+            <span className="hero-title-mask hero-title-mask--second block px-[0.08em] pb-[0.16em]">
               <span
                 className="hero-title-line block font-serif italic font-normal text-[color:var(--gold-soft)]"
                 data-hero-field="headlineLine2"
@@ -236,8 +235,7 @@ export function CinematicHero() {
         data-hero-composed="true"
         style={{
           opacity: 1,
-          // Actions are tappable at once on mobile; only a short fade remains.
-          animation: `heroApprovedReveal ${CTA_FADE_MS}ms ${EASE} 0ms both`,
+          // Actions remain interactive throughout the cinematic reveal.
           pointerEvents: "auto",
         }}
       >

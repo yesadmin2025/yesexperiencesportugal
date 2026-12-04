@@ -228,7 +228,7 @@ function AboutPage() {
 
       <section className="reveal about-story section-y-major chapter-flow bg-teal text-ivory [&_h2]:!text-ivory [&_p]:!text-ivory">
         <div className="container-x max-w-3xl">
-          <h2 className="font-[family-name:var(--font-editorial)] text-[1.8125rem] font-medium leading-[1.18] md:text-[2.25rem] md:leading-[1.1]">The Portugal that feels right for you</h2>
+          <h2 className={sectionTitleClassName("default", "tight", "mt-0")}>The Portugal that feels right for you</h2>
           <div className="mt-8 max-w-[66ch] space-y-5 leading-[1.75] text-ivory">
             <p>There are countless ways to discover this country.</p>
             <p>Ours begins by asking who you are.</p>
