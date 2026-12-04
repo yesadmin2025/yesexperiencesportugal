@@ -87,7 +87,7 @@ jobs:
       - name: Install WebKit + system deps
         run: bunx playwright install --with-deps webkit
       - name: Run active-motion mobile audit
-        run: bunx playwright test e2e/editorial-system.spec.ts --project=editorial-webkit --grep "active-motion production composition"
+        run: bunx playwright test e2e/editorial-system.spec.ts e2e/cinematic-art-direction.spec.ts --project=editorial-webkit --grep "active-motion production composition|cinematic opening art direction"
         env:
           CI: "true"
           YES_EDITORIAL_WEBKIT: "1"
