@@ -31,11 +31,10 @@ describe("decorative gold ornament removed", () => {
     expect(block).not.toMatch(/--gold/);
   });
 
-  it("proposal hero uses the shared Moments label and local notes use a neutral border", () => {
+  it("proposal hero avoids a redundant eyebrow and local notes use a neutral border", () => {
     const hero = proposal.slice(proposal.indexOf('className="page-hero'), proposal.indexOf("{/* Service blocks */}"));
     expect(hero).toMatch(/A proposal in Portugal,/);
-    expect(hero).toContain("<Eyebrow flank>Moments &amp; Celebrations</Eyebrow>");
-    expect(hero.match(/<Eyebrow\b/g)).toHaveLength(1);
+    expect(hero).not.toMatch(/<Eyebrow\b/);
     expect(proposal).not.toMatch(/border-l-2 border-\[color:var\(--gold\)\]/);
   });
 
