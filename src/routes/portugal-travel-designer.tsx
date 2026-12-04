@@ -111,7 +111,7 @@ function PortugalTravelDesignerPage() {
            <SectionTitle as="h1" size="anchor" spacing="loose">
             Your <SectionTitle.Em>Portugal Travel Designer</SectionTitle.Em>
           </SectionTitle>
-          <p className="page-header-support mt-6 mx-auto max-w-2xl text-[16px] md:text-[17px] text-[color:var(--charcoal-soft)]">
+          <p className="page-header-support mt-[var(--editorial-title-copy-gap)] mx-auto max-w-2xl  text-[color:var(--charcoal-soft)] text-[length:var(--editorial-body-size)] leading-[1.65]">
             Shape a multi-day journey around your interests and pace, with a local designer
             connecting the route, handpicked stays, private aviation, chauffeur services and distinctive local experiences.
           </p>
@@ -165,8 +165,8 @@ function PortugalTravelDesignerPage() {
 
       <div className="container-x max-w-4xl pb-12">
         <div className="grid gap-6 border-y border-[color:var(--border)] py-8 md:grid-cols-2 md:gap-10">
-          <div><h2 className="font-serif text-xl text-[color:var(--teal)]">Private Aviation <span className="italic font-normal text-[color:var(--teal)]">&amp; Jet Charters</span></h2><p className="mt-3 text-[15px] leading-relaxed text-[color:var(--charcoal-soft)]">Your journey begins before you land. We arrange private jet charters through specialist aviation partners, coordinated with transfers and your itinerary. Individually quoted on request.</p></div>
-          <div><h2 className="font-serif text-xl text-[color:var(--teal)]">Handpicked Stays <span className="italic font-normal text-[color:var(--teal)]">&amp; Experiences</span></h2><p className="mt-3 text-[15px] leading-relaxed text-[color:var(--charcoal-soft)]">Boutique hotels, private villas, chauffeur services and memorable local encounters, selected to suit your interests and preferences. All arrangements are subject to availability.</p></div>
+          <div><h2 className="font-serif text-[length:var(--editorial-card-heading-size)] leading-[var(--editorial-card-heading-leading)] text-[color:var(--teal)]">Private Aviation <span className="italic font-normal text-[color:var(--teal)]">&amp; Jet Charters</span></h2><p className="mt-3 text-[15px] leading-relaxed text-[color:var(--charcoal-soft)]">Your journey begins before you land. We arrange private jet charters through specialist aviation partners, coordinated with transfers and your itinerary. Individually quoted on request.</p></div>
+          <div><h2 className="font-serif text-[length:var(--editorial-card-heading-size)] leading-[var(--editorial-card-heading-leading)] text-[color:var(--teal)]">Handpicked Stays <span className="italic font-normal text-[color:var(--teal)]">&amp; Experiences</span></h2><p className="mt-3 text-[15px] leading-relaxed text-[color:var(--charcoal-soft)]">Boutique hotels, private villas, chauffeur services and memorable local encounters, selected to suit your interests and preferences. All arrangements are subject to availability.</p></div>
         </div>
       </div>
       <section id="sample-file" aria-label="Private travel file sample" className="reveal section-y chapter-flow scroll-mt-24 border-y border-[color:var(--border)] bg-[color:var(--ivory)]">

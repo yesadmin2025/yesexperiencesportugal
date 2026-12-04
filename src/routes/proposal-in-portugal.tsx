@@ -115,7 +115,7 @@ export function ProposalInPortugalPage() {
            <SectionTitle as="h1" size="anchor" spacing="loose">
             A proposal in Portugal, <SectionTitle.Em>planned discreetly.</SectionTitle.Em>
           </SectionTitle>
-          <p className="page-header-support mt-6 text-[1rem] md:text-[1.1rem] text-[color:var(--charcoal-soft)]">
+          <p className="page-header-support mt-[var(--editorial-title-copy-gap)]  text-[color:var(--charcoal-soft)] text-[length:var(--editorial-body-size)] leading-[1.65]">
             The setting, timing and surprise, handled quietly by a local team.
           </p>
           <DirectAnswer>

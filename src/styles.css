@@ -8718,6 +8718,9 @@ html.reveal-ready .about-story.is-visible .about-copy-sequence p:nth-child(4) { 
 }
 .public-page-header .page-header-support {
   max-width: 34rem;
+  font-family: var(--font-sans);
+  font-size: var(--editorial-body-size);
+  line-height: 1.65;
 }
 /* Left-aligned editorial openings share one reading axis. The default
    centred header remains unchanged on the other service pages. */

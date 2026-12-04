@@ -58,7 +58,7 @@ function FaqPage() {
           <h1 className={sectionTitleClassName("anchor", "loose")}>
             Private tour questions, <SectionTitle.Em>answered honestly.</SectionTitle.Em>
           </h1>
-          <p className="page-header-support mt-6 text-[15.5px] md:text-[17px] text-[color:var(--charcoal-soft)]">
+          <p className="page-header-support mt-[var(--editorial-title-copy-gap)]  text-[color:var(--charcoal-soft)] text-[length:var(--editorial-body-size)] leading-[1.65]">
             Design, prices, changes and booking. Anything else, a local answers personally.
           </p>
         </div>

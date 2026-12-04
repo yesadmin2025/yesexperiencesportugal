@@ -118,7 +118,7 @@ function CorporatePage() {
           <SectionTitle as="h1" size="anchor" spacing="loose">
             Team building em Portugal, <SectionTitle.Em>desenhado por locais.</SectionTitle.Em>
           </SectionTitle>
-          <p className="page-header-support mt-6 text-[1rem] md:text-[1.1rem] text-[color:var(--charcoal-soft)] leading-relaxed">
+          <p className="page-header-support mt-[var(--editorial-title-copy-gap)]  text-[color:var(--charcoal-soft)] text-[length:var(--editorial-body-size)] leading-[1.65]">
             Retiros corporativos privados, dias de team building, incentivos e off-sites executivos
             por Portugal — de Lisboa e Sintra à costa da Arrábida, ao Alentejo, ao Douro e além, com
             transporte, guias e locais coordenados de ponta a ponta para que o dia pareça{" "}
@@ -183,7 +183,7 @@ function CorporatePage() {
       <section className="py-16 md:py-20 bg-[color:var(--ivory)] reveal">
         <div className="container-x max-w-2xl">
           <Eyebrow className="mb-4">Perguntas dos organizadores</Eyebrow>
-          <h2 className="font-display font-semibold text-[1.4rem] md:text-[1.7rem] leading-[1.25] text-[color:var(--charcoal)] mb-8">
+          <h2 className="font-serif font-medium text-[length:var(--editorial-compact-size)] leading-[var(--editorial-compact-leading)] text-[color:var(--charcoal)] mb-8">
             Antes da proposta.
           </h2>
           <dl className="space-y-8">
