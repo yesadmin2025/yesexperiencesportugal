@@ -40,7 +40,6 @@ describe("Living Atlas live projection", () => {
     );
   });
 
-
   it("exposes an internal Living Atlas block without breaking the public shape", () => {
     const resolved = resolve();
     const live = resolved.livingAtlasLive;

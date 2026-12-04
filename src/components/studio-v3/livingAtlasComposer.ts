@@ -135,7 +135,6 @@ export type LivingAtlasCompositionRequest = {
   commercialContainment?: boolean;
 };
 
-
 export type LivingAtlasComposedMoment = {
   stopId: string;
   label: string;
@@ -325,15 +324,11 @@ function candidatePool(request: LivingAtlasCompositionRequest): {
   // Declared corridor is the highest authority; the anchor's own stops are the
   // fallback evidence when a scaffold is not mapped yet.
   const corridor = corridorForSignature(request.anchorSignatureId);
-  const anchorRegions = new Set(
-    corridor ? [corridor.region] : anchors.map((stop) => stop.region),
-  );
+  const anchorRegions = new Set(corridor ? [corridor.region] : anchors.map((stop) => stop.region));
   const anchorClusters = new Set(
     corridor
       ? [corridor.routeCluster as string]
-      : anchors
-          .map((stop) => stop.routeCluster)
-          .filter((value): value is string => Boolean(value)),
+      : anchors.map((stop) => stop.routeCluster).filter((value): value is string => Boolean(value)),
   );
 
   const mustIncludeIds = new Set(request.mustIncludeStopIds ?? []);
@@ -348,7 +343,6 @@ function candidatePool(request: LivingAtlasCompositionRequest): {
     if ((request.excludedStopIds ?? []).includes(stop.id) && !mustIncludeIds.has(stop.id))
       return false;
     if (!anchorRegions.has(stop.region)) return false;
-
 
     // STRICT corridor containment whenever a corridor is known.
     if (anchorClusters.size > 0) {
@@ -430,7 +424,6 @@ type TimeBlockedObligation = {
   /** Structural nature of the obligation, for conflict classification. */
   origin: "must-include" | "required-type" | "dimension";
 };
-
 
 /**
  * Compose a region-contained set of real moments before route ordering.
@@ -552,7 +545,8 @@ export function composeLivingAtlasDay(
     const bpId = anchorBlueprintIdOf(stop);
     return Boolean(bpId && anchorChoiceIds.has(bpId));
   };
-  const selectedChoiceCount = (): number => selected.filter((item) => isAnchorChoice(item.stop)).length;
+  const selectedChoiceCount = (): number =>
+    selected.filter((item) => isAnchorChoice(item.stop)).length;
   const anchorIncludedIds = new Set(
     blueprint
       ? [
@@ -638,7 +632,6 @@ export function composeLivingAtlasDay(
     return null;
   };
 
-
   const projectedMinutesWith = (candidate: ScoredStop): number =>
     projectSelection([...selected, candidate], budget, rhythm).totalMinutes;
 
@@ -688,7 +681,6 @@ export function composeLivingAtlasDay(
     }
     return { added: null, eligible, costs: sortCosts(costs) };
   };
-
 
   let hardRequirementFailed = false;
 
@@ -798,10 +790,6 @@ export function composeLivingAtlasDay(
     }
   }
 
-
-
-
-
   // 5 · Discretionary scored filler. No count target, and no early break — a
   //     later, shorter candidate may still fit after a longer one did not.
   for (const candidate of scored) {
@@ -838,7 +826,6 @@ export function composeLivingAtlasDay(
     timeBlocked,
     budget,
   });
-
 
   const status: LivingAtlasComposition["status"] = hardRequirementFailed
     ? "impossible"
@@ -911,8 +898,7 @@ function buildTimingConflict(input: {
     coverageByStopId,
   });
 
-  const fallbackDimension =
-    request.profile.leads[0] ?? request.profile.selected[0] ?? null;
+  const fallbackDimension = request.profile.leads[0] ?? request.profile.selected[0] ?? null;
 
   const unfittedRequests: UnfittedRequest[] = [];
   for (const blocked of timeBlocked) {
@@ -929,7 +915,6 @@ function buildTimingConflict(input: {
       minimumExtraMinutesNeeded: costs[0]!.totalCostMinutes,
     });
   }
-
 
   if (unfittedRequests.length === 0) return null;
 
