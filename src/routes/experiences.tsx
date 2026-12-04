@@ -149,7 +149,7 @@ function ExperiencesPage() {
             ]}
           />
           <Eyebrow flank>Signature Collection</Eyebrow>
-          <SectionTitle as="h1" size="anchor" spacing="loose" className="signature-collection-heading text-[clamp(1.5rem,7vw,2rem)] sm:text-[2rem] md:text-[3.75rem] [&>span]:block">
+          <SectionTitle as="h1" size="anchor" spacing="loose" className="signature-collection-heading [&>span]:block">
             Designed by us. <SectionTitle.Em>Made personal by you.</SectionTitle.Em>
           </SectionTitle>
           <p className="mt-3 max-w-[52ch] mx-auto sm:min-h-[calc(3*1.65em)] text-[15px] md:text-[16px] leading-[1.65] text-[color:var(--charcoal-soft)]">
