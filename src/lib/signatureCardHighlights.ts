@@ -147,3 +147,15 @@ export function getSignatureCardHighlights(tourId: string, locale: "en" | "pt" =
   const translated = CARD_HIGHLIGHTS_PT[tourId];
   return locale === "pt" && translated && verified.length === 3 ? [...translated] : verified;
 }
+
+/** A concise card-only transport cue. Preserve exact areas, meeting points
+ * and supplements in the tour details and booking flow. "Offered" alone
+ * is not a verified inclusion. */
+export function getSignaturePickupLabel(tourId: string, locale: "en" | "pt" = "en"): string | null {
+  const content = getTourContent(tourId);
+  const zone = content.sot?.pickupZone ?? "";
+  const included = content.included.some((item) => /\bpickup\b/i.test(item)) || /\bprivate (?:accommodation )?pickup and drop-off\b/i.test(zone);
+  if (included) return locale === "pt" ? "Recolha incluída" : "Pickup included";
+  if (/pickup offered/i.test(zone)) return locale === "pt" ? "Recolha disponível" : "Pickup available";
+  return null;
+}

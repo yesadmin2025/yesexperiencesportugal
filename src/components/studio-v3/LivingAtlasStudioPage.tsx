@@ -122,10 +122,10 @@ export function LivingAtlasStudioPage() {
           <dl className="mt-8 divide-y divide-[color:var(--border)]">
             {STUDIO_FAQ.map((item) => (
               <div key={item.q} className="py-5">
-                <dt className="font-sans text-[15px] font-medium text-[color:var(--charcoal)]">
+                <dt className="font-sans text-[length:var(--editorial-faq-size)] font-medium text-[color:var(--charcoal)]">
                   {item.q}
                 </dt>
-                <dd className="mt-2 text-[15px] leading-[1.65] text-[color:var(--charcoal-soft)]">
+                <dd className="mt-2 text-[length:var(--editorial-faq-size)] leading-[1.65] text-[color:var(--charcoal-soft)]">
                   {item.a}
                 </dd>
               </div>

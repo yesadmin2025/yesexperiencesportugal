@@ -265,7 +265,7 @@ function TradePage() {
             <Eyebrow flank>For travel advisors &amp; designers</Eyebrow>
           </div>
           <div className="w-full min-w-0 mt-5 md:mt-6">
-            <SectionTitle as="h1" size="anchor" spacing="loose" className="mt-0 min-h-[4.76em] min-[380px]:min-h-[3.62em] md:min-h-[4.6em] lg:min-h-[3.45em]">
+            <SectionTitle as="h1" size="anchor" spacing="loose" className="mt-0">
               Your clients&rsquo; Portugal,{" "}
               <SectionTitle.Em>designed and delivered locally.</SectionTitle.Em>
             </SectionTitle>
@@ -308,7 +308,7 @@ function TradePage() {
           <div className="mt-9 md:mt-14 grid md:grid-cols-3 gap-8 md:gap-12 items-start divide-y divide-[color:var(--charcoal)]/10 md:divide-y-0">
             {BENEFITS.map((b) => (
               <div key={b.title} className="reveal-stagger pt-8 first:pt-0 md:pt-0">
-                <h3 className="serif text-[1.15rem] md:text-xl leading-snug text-[color:var(--teal)]">
+                <h3 className="serif text-[length:var(--editorial-card-heading-size)] leading-[var(--editorial-card-heading-leading)] text-[color:var(--teal)]">
                   {b.title}
                 </h3>
                 <span className="gold-rule mt-3 max-w-[40px]" aria-hidden="true" />
@@ -336,7 +336,7 @@ function TradePage() {
                 className="reveal-stagger group block border-t border-[color:var(--charcoal)]/15 pt-6 hover:border-[color:var(--gold)] transition-colors"
               >
                 <div className="flex items-baseline justify-between gap-4">
-                  <h3 className="serif text-[1.15rem] md:text-xl leading-snug text-[color:var(--teal)]">
+                  <h3 className="serif text-[length:var(--editorial-card-heading-size)] leading-[var(--editorial-card-heading-leading)] text-[color:var(--teal)]">
                     {row.label}
                   </h3>
                   <ArrowRight
@@ -421,10 +421,10 @@ function TradePage() {
                   value={`trade-faq-${i}`}
                   className="reveal-stagger border border-[color:var(--border)] bg-[color:var(--ivory)]/80 transition-colors duration-200 hover:border-[color:var(--teal)]/40 [&[data-state=open]]:border-[color:var(--teal)]/55"
                 >
-                  <AccordionTrigger className="px-5 md:px-6 py-5 text-left serif text-[15.5px] md:text-[17px] leading-snug text-[color:var(--charcoal)] hover:no-underline hover:text-[color:var(--teal)] [&[data-state=open]]:text-[color:var(--teal)]">
+                  <AccordionTrigger className="px-5 md:px-6 py-5 text-left font-sans text-[length:var(--editorial-faq-size)] leading-snug text-[color:var(--charcoal)] hover:no-underline hover:text-[color:var(--teal)] [&[data-state=open]]:text-[color:var(--teal)]">
                     {f.q}
                   </AccordionTrigger>
-                  <AccordionContent className="px-5 md:px-6 pt-0 pb-6 text-[15px] leading-[1.7] text-[color:var(--charcoal-soft)]">
+                  <AccordionContent className="px-5 md:px-6 pt-0 pb-6 text-[length:var(--editorial-faq-size)] leading-[1.7] text-[color:var(--charcoal-soft)]">
                     {f.a}
                   </AccordionContent>
                 </AccordionItem>

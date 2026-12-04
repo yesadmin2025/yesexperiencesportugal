@@ -98,7 +98,7 @@ function DayToursPage() {
             <h1 className={sectionTitleClassName("anchor", "loose")}>
               Private day tours <SectionTitle.Em>in Portugal.</SectionTitle.Em>
             </h1>
-            <p className="page-header-support mt-5 max-w-xl mx-auto text-[color:var(--charcoal-soft)]">
+            <p className="page-header-support mt-[var(--editorial-title-copy-gap)] max-w-xl mx-auto text-[color:var(--charcoal-soft)] text-[length:var(--editorial-body-size)] leading-[1.65]">
               Choose your day by how much time you have. Each card shows the duration, the region
               and the price from, so you can compare a half day with a full one at a glance. These are
               the same ready-made Signature days as our Experiences collection, sorted by length; pickup

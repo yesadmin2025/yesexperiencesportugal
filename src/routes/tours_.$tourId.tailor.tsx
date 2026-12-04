@@ -1255,7 +1255,7 @@ function TailorPage() {
           <div className="grid gap-5 lg:grid-cols-[1fr_1.1fr] lg:items-end lg:gap-10">
             <div>
               <Eyebrow>Tailor this day</Eyebrow>
-              <SectionTitle as="h1" size="default" spacing="tight">
+              <SectionTitle as="h1" size="anchor" spacing="tight">
                 {tour.title.split("—")[0].trim()}, <SectionTitle.Em>your version</SectionTitle.Em>
               </SectionTitle>
               <p className="mt-4 max-w-md text-[14.5px] leading-relaxed text-[color:var(--charcoal-soft)]">

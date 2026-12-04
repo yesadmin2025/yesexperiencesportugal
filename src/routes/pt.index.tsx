@@ -15,7 +15,7 @@ import { itemListLd, jsonLdScript, studioServiceLd } from "@/lib/jsonld";
 
 import { useMarketingMotion } from "@/hooks/use-marketing-motion";
 import { signatureDurationLabel } from "@/lib/tourContent";
-import { getSignatureCardHighlights } from "@/lib/signatureCardHighlights";
+import { getSignatureCardHighlights, getSignaturePickupLabel } from "@/lib/signatureCardHighlights";
 import ogSocialImg from "@/assets/hero-coast.jpg";
 
 /**
@@ -212,7 +212,7 @@ function PtHomePage() {
               <Link
                 to="/tours/$tourId"
                 params={{ tourId: t.id }}
-                className="serif text-2xl mt-2 text-[color:var(--charcoal)] hover:text-[color:var(--teal)] transition-colors"
+                className="serif text-[length:var(--editorial-product-heading-size)] leading-[var(--editorial-card-heading-leading)] mt-2 text-[color:var(--charcoal)] hover:text-[color:var(--teal)] transition-colors"
               >
                 {t.title}
               </Link>
@@ -227,6 +227,7 @@ function PtHomePage() {
                   A partir de <PriceEur amountEur={t.priceFrom} role="from" />
                 </span>
               </div>
+              {getSignaturePickupLabel(t.id, "pt") && <p data-testid="signature-pickup" className="mt-3 font-sans text-[length:var(--editorial-secondary-size)]">{getSignaturePickupLabel(t.id, "pt")}</p>}
               <ul className="mt-4 space-y-1.5 list-disc pl-5 text-[14px] leading-relaxed text-[color:var(--charcoal-soft)]">{getSignatureCardHighlights(t.id, "pt").map((highlight) => <li key={highlight}>{highlight}</li>)}</ul>
               <div className="mt-auto flex flex-col gap-2 pt-4"><CtaButton to="/tours/$tourId" params={{ tourId: t.id }} variant="primary">Ver datas e reservar</CtaButton><Link to="/tours/$tourId/tailor" params={{ tourId: t.id }} className="min-h-11 inline-flex items-center justify-center underline text-[color:var(--teal)]">Personalizar este dia</Link></div>
             </article>

@@ -112,10 +112,10 @@ export function ProposalInPortugalPage() {
       {/* Hero */}
       <section className="page-hero public-page-header reveal">
         <div className="container-x max-w-3xl text-center header-seq">
-           <SectionTitle as="h1" size="anchor" spacing="loose" className="text-[32px] leading-[1.08] md:text-[60px] md:leading-[1.02]">
+           <SectionTitle as="h1" size="anchor" spacing="loose">
             A proposal in Portugal, <SectionTitle.Em>planned discreetly.</SectionTitle.Em>
           </SectionTitle>
-          <p className="page-header-support mt-6 text-[1rem] md:text-[1.1rem] text-[color:var(--charcoal-soft)]">
+          <p className="page-header-support mt-[var(--editorial-title-copy-gap)]  text-[color:var(--charcoal-soft)] text-[length:var(--editorial-body-size)] leading-[1.65]">
             The setting, timing and surprise, handled quietly by a local team.
           </p>
           <DirectAnswer>

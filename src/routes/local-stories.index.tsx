@@ -106,7 +106,7 @@ function Page() {
             <span className="block font-sans text-[11px] uppercase tracking-[0.17em] text-[color:var(--gold-ink)] mb-4">
               {lead.eyebrow}
             </span>
-            <h3 className="mb-4 font-serif text-[26px] leading-[1.22] text-[color:var(--charcoal)] transition-colors duration-300 group-hover:text-[color:var(--teal)] md:text-[28px]">
+            <h3 className="mb-4 font-serif text-[length:var(--editorial-card-heading-size)] leading-[var(--editorial-card-heading-leading)] text-[color:var(--charcoal)] transition-colors duration-300 group-hover:text-[color:var(--teal)]">
               {lead.h1}
             </h3>
             <p className="text-[16px] text-[color:var(--charcoal-soft)] leading-[1.7] max-w-[52ch]">
@@ -183,7 +183,7 @@ function Page() {
               <Eyebrow>Featured guide · Comporta & Tróia</Eyebrow>
               <div className="mt-5 grid gap-7 md:grid-cols-[minmax(0,1.3fr)_auto] md:items-end">
                 <div>
-                  <h2 className="font-serif text-[30px] leading-[1.18] text-[color:var(--charcoal)] md:text-[38px]">
+                  <h2 className="font-serif text-[length:var(--editorial-heading-size)] leading-[var(--editorial-heading-leading)] text-[color:var(--charcoal)]">
                     {featuredComporta.h1}
                   </h2>
                   <p className="mt-4 max-w-2xl text-[16px] leading-[1.75] text-[color:var(--charcoal-soft)]">
@@ -209,13 +209,13 @@ function Page() {
 
           <div className="mb-10 max-w-2xl md:mb-14">
             <Eyebrow>Across Portugal</Eyebrow>
-            <h2 className="mt-5 font-serif text-[29px] leading-[1.2] text-[color:var(--charcoal)] md:text-[36px]">Places worth knowing</h2>
+            <h2 className="mt-5 font-serif text-[length:var(--editorial-heading-size)] leading-[var(--editorial-heading-leading)] text-[color:var(--charcoal)]">Places worth knowing</h2>
           </div>
           {renderStories(regionalGroups)}
 
           <div className="mb-10 mt-20 max-w-2xl md:mb-14 md:mt-24">
             <Eyebrow>On the road</Eyebrow>
-            <h2 className="mt-5 font-serif text-[29px] leading-[1.2] text-[color:var(--charcoal)] md:text-[36px]">Days, details and local perspectives</h2>
+            <h2 className="mt-5 font-serif text-[length:var(--editorial-heading-size)] leading-[var(--editorial-heading-leading)] text-[color:var(--charcoal)]">Days, details and local perspectives</h2>
           </div>
           {renderStories(experienceGroups)}
           <div className="grid gap-x-16 gap-y-12 md:grid-cols-2 md:gap-y-16">
