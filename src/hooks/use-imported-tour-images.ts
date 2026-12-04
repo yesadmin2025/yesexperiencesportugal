@@ -100,14 +100,11 @@ export function useImportedTourImages() {
       size: CardSize = "md",
     ): { src: string; srcSet?: string; sizes?: string } => {
       const bundled = bundledTourCardImage(tour.img, SIZES[size]);
-      // Server and browser builds can name the generated WebP variants
-      // differently, so the srcset is only emitted after hydration; the
-      // server HTML keeps the plain bundled image, which always exists.
-      if (!hydrated) return { src: tour.img };
-      // Signature cards must prefer our durable, build-time assets. Imported
-      // marketplace URLs can expire and are only a fallback for tours without
-      // a bundled image.
+      // Committed, versioned WebP assets are stable in both server and
+      // client builds. Prefer them from the initial HTML; retain the
+      // hydration guard for remote/imported images without local variants.
       if (bundled.srcSet) return bundled;
+      if (!hydrated) return { src: tour.img };
       const live = byUrl.get(normalize(tour.bookingUrl));
       // No live imported photo → serve the bundled hero, but as build-time
       // WebP variants + srcset so phones don't download the 300 KB original.

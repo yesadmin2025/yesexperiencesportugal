@@ -16,6 +16,8 @@
  * viewport for this project.
  */
 import { test, expect, type Page } from "@playwright/test";
+import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 
 const ROUTES = [
   { name: "home", path: "/" },
@@ -120,6 +122,29 @@ for (const route of ROUTES) {
       await expect.poll(() => covers.first().evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0), { timeout: 15_000 }).toBe(true);
     }
 
+    if (route.name === "home" || route.name === "experiences") {
+      const selector = route.name === "home"
+        ? "#signatures a.he-image-cinema > img"
+        : ".experience-card-image img";
+      const responsive = page.locator(selector + '[srcset*="/tour-card-variants/"]');
+      expect(await responsive.count()).toBeGreaterThanOrEqual(route.name === "home" ? 4 : 9);
+      const html = await page.request.get(route.path);
+      expect(html.ok()).toBe(true);
+      const initialHtml = await html.text();
+      expect(initialHtml).toMatch(/<img[^>]+srcset="[^"]*\/tour-card-variants\//i);
+      const first = responsive.first();
+      await first.scrollIntoViewIfNeeded();
+      await expect.poll(() => first.evaluate((img: HTMLImageElement) =>
+        img.complete && img.naturalWidth > 0 && img.currentSrc.includes("/tour-card-variants/")
+      ), { timeout: 15_000 }).toBe(true);
+      const candidates = (await first.getAttribute("srcset"))!.split(", ").map(item => item.split(" ")[0]);
+      for (const candidate of candidates) {
+        const response = await page.request.get(candidate);
+        expect(response.status(), candidate).toBe(200);
+        expect(response.headers()["content-type"], candidate).toContain("image/webp");
+      }
+    }
+
     await scrollThroughPage(page);
 
     // ── 1. Cumulative layout shift budget ───────────────────────────────
@@ -187,5 +212,46 @@ for (const route of ROUTES) {
       `${route.name}: lazy images missing decoding="async"`,
     ).toEqual([]);
 
+  });
+}
+
+
+test("all committed Signature cover variants are valid and served as WebP", async ({ request }) => {
+  test.setTimeout(60_000);
+  const manifest = JSON.parse(readFileSync("src/content/tour-card-variants.json", "utf8")) as {
+    widths: number[];
+    sources: Array<{ id: string; path: string; sha: string }>;
+  };
+  expect(manifest.sources).toHaveLength(11);
+  expect(manifest.widths).toEqual([480, 800, 1200]);
+  for (const source of manifest.sources) {
+    const original = readFileSync(source.path);
+    const hash = createHash("sha1").update("blob " + original.length + "\0").update(original).digest("hex");
+    expect(hash, source.path).toBe(source.sha);
+    for (const width of manifest.widths) {
+      const url = "/tour-card-variants/" + source.id + "-" + source.sha.slice(0, 10) + "-" + width + ".webp";
+      const response = await request.get(url);
+      expect(response.status(), url).toBe(200);
+      expect(response.headers()["content-type"], url).toContain("image/webp");
+      const bytes = await response.body();
+      expect(bytes.equals(readFileSync("public" + url)), url).toBe(true);
+      expect(bytes.length, url).toBeLessThan(original.length);
+    }
+  }
+});
+
+for (const path of ["/", "/experiences"]) {
+  test("recovers the original cover when the responsive derivative fails: " + path, async ({ page }) => {
+    test.setTimeout(60_000);
+    await page.setViewportSize({ width: 393, height: 852 });
+    await page.route("**/tour-card-variants/arrabida-wine-allinclusive-*.webp", route => route.abort());
+    await page.goto(path, { waitUntil: "domcontentloaded" });
+    await page.waitForFunction(() => (window as Window & { __APP_READY__?: boolean }).__APP_READY__ === true, undefined, { timeout: 30_000 });
+    const first = page.locator(path === "/" ? "#signatures a.he-image-cinema > img" : ".experience-card-image img").first();
+    await first.scrollIntoViewIfNeeded();
+    await expect.poll(() => first.evaluate((img: HTMLImageElement) =>
+      img.complete && img.naturalWidth > 0 && !img.currentSrc.includes("/tour-card-variants/") &&
+      img.currentSrc === img.src
+    ), { timeout: 15_000 }).toBe(true);
   });
 }
