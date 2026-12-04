@@ -1,4 +1,4 @@
-name: YES whole site editorial acceptance candidate
+name: YES editorial measured H1 correction verification
 on:
   push:
     branches:
@@ -14,7 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: b12c85942443a9213a925948483cf3f79e858e3b
+          ref: 43e1e851ddddc6565599e84ac0dd0bb660bdba4a
           persist-credentials: false
       - uses: oven-sh/setup-bun@v2
         with:
@@ -39,63 +39,6 @@ jobs:
             sleep 2
           done
           curl -fsS http://127.0.0.1:8080/ -o /dev/null
-          cat > .yes-hero-capture.mjs <<'JS'
-          import { chromium, webkit } from 'playwright';
-          import { writeFileSync } from 'node:fs';
-          const sizes=[[320,568],[375,667],[393,852],[430,932],[768,1024],[1024,768],[1440,900]];
-          const reports=[];
-          for (const [engine,launcher] of [['chromium',chromium],['webkit',webkit]]) {
-            const browser=await launcher.launch({headless:true});
-            for(const [width,height] of sizes) {
-              if(engine==='webkit' && ![320,393,430,768,1440].includes(width))continue;
-              const ctx=await browser.newContext({viewport:{width,height},deviceScaleFactor:1});
-              const page=await ctx.newPage();
-              try {
-                await page.goto('http://127.0.0.1:8080/',{waitUntil:'domcontentloaded',timeout:60000});
-                await page.locator('[data-hero-cinematic="true"]').waitFor({state:'visible'});
-                await page.evaluate(async()=>{await document.fonts.ready});
-                await page.waitForTimeout(3650);
-                for(const state of ['first-visit','consent-closed']) {
-                  if(state==='consent-closed'){
-                    const button=page.getByRole('button',{name:/essential only/i}).first();
-                    if(await button.isVisible()){await button.click();await page.waitForTimeout(450)}
-                  }
-                  await page.screenshot({path:'.yes-hero-candidate/'+engine+'-'+width+'-'+height+'-'+state+'.png'});
-                  const m=await page.evaluate(()=>{
-                    const box=e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,right:r.right,bottom:r.bottom}};
-                    const hero=document.querySelector('[data-hero-cinematic="true"]');
-                    const title=hero.querySelector('[data-hero-stanza]');
-                    const lines=[...title.querySelectorAll('[data-hero-field]')].map(e=>({text:e.textContent,box:box(e),style:getComputedStyle(e).fontStyle,color:getComputedStyle(e).color,font:getComputedStyle(e).fontFamily}));
-                    const actions=[...hero.querySelectorAll('.hero-cta-pair a')].map(e=>{const r=box(e),hit=document.elementFromPoint(r.x+r.w/2,r.y+r.h/2);return {href:e.getAttribute('href'),box:r,hit:!!hit&&e.contains(hit),font:getComputedStyle(e).fontSize}});
-                    const card=document.querySelector('[data-cookie-card]');
-                    return {viewport:[innerWidth,innerHeight],hero:box(hero),title:box(title),lines,actions,cookie:card&&box(card),consent:document.documentElement.dataset.cookieConsentOpen,documentWidth:document.documentElement.scrollWidth,video:{src:hero.querySelector('video')?.currentSrc,ready:hero.querySelector('video')?.readyState}};
-                  });
-                  const issues=[];
-                  if(m.actions.length!==2)issues.push('not exactly two actions');
-                  for(const a of m.actions){if(a.box.h<47.9)issues.push('tap target below 48px');if(a.box.x<0||a.box.right>width+1||a.box.bottom>height+1)issues.push('CTA outside viewport');if(!a.hit)issues.push('CTA obstructed');}
-                  if(m.title.y<0||m.title.bottom>m.actions[0]?.box.y)issues.push('title geometry');
-                  if(m.lines[0]?.style!=='normal'||m.lines[1]?.style!=='italic')issues.push('stanza hierarchy');
-                  if(m.documentWidth>width+1)issues.push('horizontal overflow');
-                  reports.push({engine,width,height,state,issues,...m});
-                }
-                if(width===393||width===1440){
-                  await page.evaluate(()=>window.scrollTo(0,innerHeight-100));
-                  await page.waitForTimeout(1000);
-                  await page.screenshot({path:'.yes-hero-candidate/'+engine+'-'+width+'-handoff.png'});
-                }
-              }catch(e){reports.push({engine,width,height,error:String(e)})}
-              await ctx.close();
-            }
-            await browser.close();
-          }
-          writeFileSync('.yes-hero-candidate/geometry.json',JSON.stringify(reports,null,2));
-          for(const row of reports)console.log('YES_HERO_GEOMETRY '+JSON.stringify(row));
-          const bad=reports.filter(r=>r.error||r.issues?.length);
-          console.log('YES_HERO_MATRIX '+JSON.stringify({states:reports.length,failed:bad.length}));
-          if(bad.length)process.exitCode=1;
-          JS
-          node .yes-hero-capture.mjs || touch .yes-hero-candidate/hero-failed
-
           cat > .yes-site-audit.mjs <<'JS'
           import { chromium, webkit } from 'playwright';
           import { writeFileSync } from 'node:fs';
@@ -106,15 +49,16 @@ jobs:
           const legal=['/privacy','/terms','/cookies','/pt/privacy','/pt/terms','/pt/cookies'];
           const core=['/','/experiences','/studio','/portugal-travel-designer','/proposal-in-portugal','/corporate','/trade','/about','/contact','/faq','/reviews','/day-tours','/pt','/pt/experiences','/pt/corporate','/pt/about','/pt/contact','/pt/reviews','/pt/day-tours','/local-stories','/portugal-tours','/tours/arrabida-wine-allinclusive','/tours/arrabida-wine-allinclusive/tailor'];
           const routes=[...new Set([...canonical,...core,...legal])];
+          const changed=new Set(['/day-trips-from-lisbon','/lisbon-private-tours','/lisbon-wine-tour-pickup-and-wineries','/lisbon-wine-tour-prices-and-inclusions','/experiences','/press','/tours/arrabida-wine-allinclusive/tailor']);
           if(routes.filter(p=>/^\/tours\/[^/]+$/.test(p)).length<12)throw Error('Incomplete Signature inventory');
           const rows=[];
           const templates=new Set([...core,...legal,...routes.filter(p=>/^\/tours\/[^/]+$/.test(p)),...routes.filter(p=>p.startsWith('/local-stories/')).slice(0,2),...routes.filter(p=>p.startsWith('/wineries/')).slice(0,2),...routes.filter(p=>p.startsWith('/private-tours-')).slice(0,3)]);
           for(const [engine,launcher] of [['chromium',chromium],['webkit',webkit]]){
             const browser=await launcher.launch({headless:true});
-            const sizes=engine==='chromium'?[[393,852],[1440,900]]:[[393,852]];
+            const sizes=[[320,568],[375,667],[393,852],[430,932],[768,1024],[1024,768],[1440,900]];
             for(const [width,height] of sizes){
               const ctx=await browser.newContext({viewport:{width,height},deviceScaleFactor:1,reducedMotion:'reduce'});
-              for(const path of routes){
+              for(const path of [...changed,'/studio']){
                 const page=await ctx.newPage();
                 try{
                   const response=await page.goto(origin+path,{waitUntil:'domcontentloaded',timeout:45000});
@@ -122,8 +66,8 @@ jobs:
                   await page.evaluate(async()=>{await document.fonts.ready});
                   const essential=page.getByRole('button',{name:/essential only|apenas essenciais/i}).first();
                   if(await essential.isVisible())await essential.click();
-                  await page.waitForTimeout(200);
-                  if(templates.has(path)){
+                  await page.waitForTimeout(path==='/studio'?6500:350);
+                  if(changed.has(path)||path==='/studio'){
                     const max=await page.evaluate(()=>document.documentElement.scrollHeight);
                     for(let y=0;y<max;y+=Math.round(height*.85)){
                       await page.evaluate(y=>window.scrollTo({top:y,behavior:'instant'}),y);
@@ -155,23 +99,15 @@ jobs:
           }
           writeFileSync('.yes-hero-candidate/site-matrix.json',JSON.stringify(rows,null,2));
           const invalid=rows.filter(r=>r.error||r.status!==200||r.documentWidth>r.width+1);
-          const drift=rows.filter(r=>!r.error&&!['/','/studio'].includes(r.path)).flatMap(r=>r.headings.filter(h=>h.tag==='H1'&&Math.abs(h.size-(r.width<768?40:60))>1).map(h=>({path:r.path,width:r.width,engine:r.engine,...h})));
+          const drift=rows.filter(r=>!r.error&&!['/','/studio'].includes(r.path)).flatMap(r=>r.headings.filter(h=>h.tag==='H1'&&Math.abs(h.size-(r.width<768?40:60))>1).map(h=>({...h,path:r.path,viewportWidth:r.width,engine:r.engine})));
           console.log('YES_SITE_MATRIX '+JSON.stringify({routes:routes.length,templates:templates.size,checks:rows.length,invalid:invalid.map(({path,width,engine,status,error,documentWidth})=>({path,width,engine,status,error,documentWidth})),headingDrift:drift}));
-          if(invalid.length)process.exitCode=1;
+          if(invalid.length||drift.length)process.exitCode=1;
           JS
           node .yes-site-audit.mjs
-          test ! -f .yes-hero-candidate/hero-failed
-      - name: Hero candidate snapshots for visual approval
-        if: success() || failure()
-        env:
-          CI: "true"
-        run: |
-          bunx playwright test e2e/hero-visual-regression.spec.ts --update-snapshots
-          git diff --name-only -z | xargs -0 -r -I '{}' sh -c 'if [ "$(printf "%s" "$1" | grep -c "hero-visual-regression.spec.ts-snapshots/.*\.png$")" = 1 ]; then mkdir -p ".yes-hero-candidate/reviewed-snapshot-candidates/$(dirname "$1")"; cp "$1" ".yes-hero-candidate/reviewed-snapshot-candidates/$1"; fi' sh '{}'
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: yes-site-editorial-review
+          name: yes-editorial-h1-recheck
           path: .yes-hero-candidate/
           include-hidden-files: true
           retention-days: 7
