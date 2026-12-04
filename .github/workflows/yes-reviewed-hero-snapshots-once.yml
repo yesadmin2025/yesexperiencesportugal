@@ -1,0 +1,41 @@
+name: YES reviewed hero snapshot transfer
+on:
+  push:
+    branches:
+      - perf/bundle-audit-20261204
+    paths:
+      - .github/workflows/yes-reviewed-hero-snapshots-once.yml
+permissions:
+  actions: read
+  contents: write
+jobs:
+  transfer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47314147240
+          name: yes-quiet-luxury-hero-candidate
+          path: /tmp/yes-reviewed
+      - name: Store only the eight inspected PNGs as immutable Git blobs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          python - <<'PY'
+          import base64, hashlib, json, os, pathlib, subprocess
+          expected = json.loads('{"hero-cta-group-desktop-1440-chromium-desktop-1440-chromium-linux.png":"58237399bd4dbb7c28398e45261c08d269628ac2","hero-cta-group-desktop-chromium-desktop-chromium-linux.png":"5fb1c74cbbf1a4085c8c3727ee2a8aa8acc16cf4","hero-cta-group-mobile-chromium-mobile-chromium-linux.png":"458b2d11e78afa348c5732a37ce27ee4a20eb4bf","hero-cta-group-tablet-chromium-tablet-chromium-linux.png":"71b10ec2a1c46c9b2c42e73ea8343811d8cf6101","hero-stanza-desktop-1440-chromium-desktop-1440-chromium-linux.png":"f7afe105f59c1e0e44d467ca593f9281f8334ca9","hero-stanza-desktop-chromium-desktop-chromium-linux.png":"1423f0839c8cbb3294a26d988abae8f15eec1896","hero-stanza-mobile-chromium-mobile-chromium-linux.png":"9aaf2422b0b1f8c1b33f67485e57656f217f99f8","hero-stanza-tablet-chromium-tablet-chromium-linux.png":"b97b13bf921c9433dc59313f30d99261712d34d7"}')
+          folder = pathlib.Path('/tmp/yes-reviewed/.yes-hero-candidate/reviewed-snapshot-candidates/e2e/hero-visual-regression.spec.ts-snapshots/')
+          assert set(p.name for p in folder.glob('*.png')) == set(expected)
+          for name, sha in expected.items():
+              data = (folder / name).read_bytes()
+              assert data.startswith(b'\x89PNG\r\n\x1a\n')
+              assert hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest() == sha
+              payload = json.dumps({'content':base64.b64encode(data).decode(),'encoding':'base64'})
+              response = json.loads(subprocess.check_output(['gh','api','--method','POST','repos/'+os.environ['GH_REPO']+'/git/blobs','--input','-'],input=payload.encode()))
+              assert response['sha'] == sha
+              print('YES_REVIEWED_SNAPSHOT '+json.dumps({'path':'e2e/hero-visual-regression.spec.ts-snapshots/'+name,'sha':sha,'bytes':len(data)}),flush=True)
+          print('YES_REVIEWED_SNAPSHOT_COUNT 8',flush=True)
+          PY
