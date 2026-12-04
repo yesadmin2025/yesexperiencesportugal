@@ -1,0 +1,130 @@
+name: YES branded organic authority audit
+on:
+  push:
+    branches:
+      - perf/bundle-audit-20261204
+    paths:
+      - .github/workflows/yes-brand-authority-audit-once.yml
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Audit live redirect chains, SSR links and identity
+        shell: bash
+        run: |
+          mkdir -p .yes-brand-audit
+          python3 - <<'PY'
+          import json,re,urllib.request,urllib.error,urllib.parse,concurrent.futures
+          from html.parser import HTMLParser
+          from pathlib import Path
+          from collections import Counter
+          origin='https://yesexperiencesportugal.com'
+          legacy='https://yesexperiences.pt'
+          hosts={'yesexperiencesportugal.com','www.yesexperiencesportugal.com','yesexperiences.pt','www.yesexperiences.pt'}
+          core=['/','/pt','/experiences','/studio','/portugal-travel-designer','/corporate','/reviews','/about','/contact','/day-tours','/portugal-tours','/local-stories','/pt/experiences','/pt/about','/pt/contact','/press','/trade','/tours/arrabida-wine-allinclusive']
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl): return None
+          opener=urllib.request.build_opener(NoRedirect)
+          def fetch(url):
+              chain=[]
+              seen=set()
+              try:
+                  for _ in range(7):
+                      if url in seen or urllib.parse.urlsplit(url).hostname not in hosts: return {'chain':chain,'error':'loop or external destination'}
+                      seen.add(url)
+                      req=urllib.request.Request(url,headers={'User-Agent':'YES-site-owner-authority-audit/1.0','Cache-Control':'no-cache','Accept':'text/html,application/xhtml+xml'})
+                      try: r=opener.open(req,timeout=12)
+                      except urllib.error.HTTPError as e: r=e
+                      with r:
+                          step={'url':url,'status':r.code,'location':r.headers.get('Location'),'robots':r.headers.get('X-Robots-Tag'),'mime':r.headers.get_content_type()}
+                          chain.append(step)
+                          if r.code in (301,302,303,307,308) and step['location']:
+                              url=urllib.parse.urljoin(url,step['location']);continue
+                          return {'chain':chain,'html':r.read(5_000_000).decode('utf-8','replace') if r.code==200 and step['mime']=='text/html' else ''}
+                  return {'chain':chain,'error':'too many redirects'}
+              except Exception as e: return {'chain':chain,'error':str(e)}
+          class Parse(HTMLParser):
+              def __init__(self):
+                  super().__init__(convert_charrefs=True)
+                  self.title='';self.h1=[];self.meta={};self.canon=[];self.lang=[];self.anchors=[];self.zone=[];self.current=None;self.capture=None;self.ld=[];self.js=None
+              def handle_starttag(self,tag,attrs):
+                  a=dict(attrs)
+                  if tag in ('header','nav','main','footer'):self.zone.append(tag)
+                  if tag=='title':self.capture='title'
+                  if tag=='h1':self.h1.append('');self.capture='h1'
+                  if tag=='meta':
+                      key=a.get('name') or a.get('property')
+                      if key in ('robots','description','og:site_name','og:title','og:url','googlebot'):self.meta.setdefault(key,[]).append(a.get('content'))
+                  if tag=='link':
+                      rel=a.get('rel','')
+                      if rel=='canonical':self.canon.append(a.get('href'))
+                      if rel=='alternate' and a.get('hreflang'):self.lang.append([a.get('hreflang'),a.get('href')])
+                  if tag=='a' and a.get('href'):self.current={'href':a['href'],'zone':self.zone[-1] if self.zone else 'body','text':'','rel':a.get('rel',''),'aria':a.get('aria-label','')}
+                  if tag=='script' and a.get('type')=='application/ld+json':self.js=''
+              def handle_data(self,data):
+                  if self.capture=='title':self.title+=data
+                  if self.capture=='h1':self.h1[-1]+=data
+                  if self.current is not None:self.current['text']+=data
+                  if self.js is not None:self.js+=data
+              def handle_endtag(self,tag):
+                  if tag in ('header','nav','main','footer') and tag in self.zone:self.zone=self.zone[:len(self.zone)-1-self.zone[::-1].index(tag)]
+                  if tag in ('title','h1'):self.capture=None
+                  if tag=='a' and self.current is not None:self.anchors.append(self.current);self.current=None
+                  if tag=='script' and self.js is not None:
+                      try:self.ld.append(json.loads(self.js))
+                      except Exception:self.ld.append({'parseError':True})
+                      self.js=None
+          def norm(s):return ' '.join(s.split())
+          def schema_nodes(x):
+              if isinstance(x,list):
+                  for v in x:yield from schema_nodes(v)
+              elif isinstance(x,dict):
+                  if '@type' in x:
+                      typ=x['@type'];types=[typ] if isinstance(typ,str) else typ
+                      if any(t in types for t in ['Organization','TravelAgency','LocalBusiness','WebSite','WebPage','Service','BreadcrumbList','CollectionPage','ItemList']):
+                          yield {k:x[k] for k in ('@type','@id','name','url','provider','isPartOf','sameAs') if k in x}
+                  for k,v in x.items():
+                      if k!='sameAs':yield from schema_nodes(v)
+          def page(path):
+              r=fetch(origin+path);html=r.pop('html','');p=Parse();p.feed(html)
+              links=[]
+              for a in p.anchors:
+                  u=urllib.parse.urlsplit(urllib.parse.urljoin(origin+path,a['href']))
+                  if u.hostname=='yesexperiencesportugal.com':
+                      target=u.path.rstrip('/') or '/'
+                      links.append({'target':target,'query':bool(u.query),'zone':a['zone'],'text':norm(a['text']) or a['aria'],'nofollow':'nofollow' in a['rel'].lower().split()})
+              return {'path':path,**r,'title':norm(p.title),'h1':[norm(x) for x in p.h1],'meta':p.meta,'canonical':p.canon,'hreflang':p.lang,'links':links,'schema':list(schema_nodes(p.ld))}
+          mapped=dict(re.findall(r'^\s*"(/[^"]*)":\s*"(/[^"]*)",',Path('src/lib/legacy-domain-redirect.ts').read_text(),re.M))
+          tasks=[(legacy+p,t) for p,t in mapped.items()]
+          tasks.extend([('http://yesexperiences.pt/','/'),('https://www.yesexperiences.pt/','/'),('https://www.yesexperiences.pt/experiences','/experiences'),('https://www.yesexperiencesportugal.com/','/'),(legacy+'/studio','/studio'),(legacy+'/reviews','/reviews'),(legacy+'/studio-v3','/studio'),(legacy+'/wp-admin',None),(legacy+'/tour/nonexistent-legacy-audit',None)])
+          def redirect(task):
+              url,target=task;r=fetch(url);r.pop('html',None);chain=r.get('chain',[]);last=chain[-1] if chain else {}
+              return {'start':url,'expected':target,**r,'permanent':all(x['status'] in (301,308) for x in chain[:-1]) and len(chain)>1,'ok':last.get('status')==200 and last.get('url')==origin+target if target is not None else last.get('status') in (404,410)}
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+              pages=list(pool.map(page,core));redirects=list(pool.map(redirect,tasks))
+          Path('.yes-brand-audit/report.json').write_text(json.dumps({'pages':pages,'redirects':redirects},indent=2))
+          print('YES_BRAND_REDIRECT_SUMMARY',json.dumps({'tested':len(redirects),'correct':sum(x['ok'] for x in redirects),'permanent':sum(x['permanent'] for x in redirects),'first_status':dict(Counter(str(x['chain'][0]['status']) if x['chain'] else 'error' for x in redirects))}))
+          for x in redirects: print('YES_BRAND_REDIRECT',json.dumps(x))
+          for p in pages:
+              print('YES_BRAND_PAGE',json.dumps({k:p[k] for k in ('path','title','h1','meta','canonical','hreflang','chain')}))
+              print('YES_BRAND_SCHEMA',p['path'],json.dumps(p['schema'])[:5000])
+          for target in core:
+              rows=[]
+              for p in pages:
+                  a=[x for x in p['links'] if x['target']==target and not x['nofollow'] and not x['query']]
+                  if a: rows.append({'source':p['path'],'zones':dict(Counter(x['zone'] for x in a)),'anchors':sorted(set(x['text'] for x in a))[:10]})
+              print('YES_BRAND_INLINKS',target,json.dumps(rows))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: yes-brand-authority-audit
+          path: .yes-brand-audit/
+          include-hidden-files: true
+          retention-days: 7
