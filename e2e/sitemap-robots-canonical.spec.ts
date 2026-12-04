@@ -236,3 +236,40 @@ test.describe("robots.txt + sitemap.xml canonical guardrails", () => {
     }
   });
 });
+
+
+
+test.describe("branded service identity in initial HTML", () => {
+  const pages = [
+    ["/experiences", "Signature Experiences in Portugal | YES Experiences Portugal"],
+    ["/studio", "YES Experience Studio | Design Your Private Portugal Day"],
+    ["/portugal-travel-designer", "Portugal Travel Designer | YES Experiences Portugal"],
+    ["/portugal-tours", "Private Tours in Portugal | YES Experiences Portugal"],
+  ] as const;
+
+  for (const [path, title] of pages) {
+    test(path + " has a distinct branded title and self canonical", async () => {
+      const html = await fetchText(path);
+      expect(html).toContain("<title>" + title + "</title>");
+      expect(html).toMatch(new RegExp('<link\\b(?=[^>]*\\brel="canonical")(?=[^>]*\\bhref="' + CANONICAL_ORIGIN.replace(/\./g, "\\.") + path + '")[^>]*>'));
+      const robots = html.match(/<meta\b(?=[^>]*\bname="robots")[^>]*>/gi) ?? [];
+      expect(robots.join(" ")).not.toMatch(/noindex/i);
+    });
+  }
+
+  test("Studio offers real onward service links in its visible FAQ, not only SSR-only content", async () => {
+    const html = await fetchText("/studio");
+    const faq = html.match(/<section\b(?=[^>]*data-testid="studio-visible-faq")[\s\S]*?<\/section>/i)?.[0];
+    expect(faq).toBeTruthy();
+    expect(faq).toContain("About the YES Experience Studio");
+    expect(faq).toMatch(/<a\b[^>]*href="\/experiences"[^>]*>Explore Signature Experiences<\/a>/);
+    expect(faq).toMatch(/<a\b[^>]*href="\/portugal-travel-designer"[^>]*>Work with our Portugal Travel Designer<\/a>/);
+  });
+
+  test("homepage emits direct commercial links without requiring menu interaction", async () => {
+    const html = await fetchText("/");
+    for (const path of ["/experiences", "/studio", "/portugal-travel-designer", "/corporate"]) {
+      expect(html).toMatch(new RegExp('<a\\b[^>]*\\bhref="' + path + '"[^>]*>'));
+    }
+  });
+});

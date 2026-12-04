@@ -153,7 +153,7 @@ function ExperiencesPage() {
             Designed by us. <SectionTitle.Em>Made personal by you.</SectionTitle.Em>
           </SectionTitle>
           <p className="mt-3 max-w-[52ch] mx-auto sm:min-h-[calc(3*1.65em)] text-[15px] md:text-[16px] leading-[1.65] text-[color:var(--charcoal-soft)]">
-            Private experiences designed by our local team. Choose the original itinerary or tailor selected details to make it yours.
+            Our private Signature Experiences are designed locally. Choose the original itinerary or tailor selected details to make it yours.
           </p>
           <div className="mt-4 flex justify-center">
             <PriceCurrencyChip />
@@ -383,7 +383,7 @@ function CtaStrip() {
               <SectionTitle.Em>quite right?</SectionTitle.Em>
             </SectionTitle>
             <p className="mt-3 text-[15px] md:text-[16px] leading-[1.65] text-[color:var(--charcoal-soft)] max-w-lg">
-              Design your own private day in the Studio and confirm it instantly.
+              Design your own private day in the YES Experience Studio and confirm it instantly.
             </p>
             <p className="mt-3 text-[13px] leading-relaxed text-[color:var(--charcoal-soft)]">
               Traveling for several days?{" "}

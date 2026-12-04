@@ -416,109 +416,106 @@ export function MapAwakens({
         className={`relative w-full z-10 px-3 pb-3 pt-4 ${
           showGeographicMap ? "h-[300px] sm:h-[52dvh]" : ""
         }`}
-
       >
         {showGeographicMap ? (
           <>
-          {/* Anticipation layer — Portugal silhouette + gold pulse holds the
+            {/* Anticipation layer — Portugal silhouette + gold pulse holds the
               stage while the real map silently boots underneath. Fades out
               as the map fades in: the two never visually overlap. */}
-          <div
-            aria-hidden="true"
-            data-testid="studio-v3-map-anticipation"
-            // Same insets as the map wrapper: a mismatched top pad made the
-            // anticipation caption and the map caption cross during the
-            // crossfade, which read as overlapping labels on 393px.
-            className={`pointer-events-none absolute inset-0 px-3 pt-4 pb-3 z-20 transition-opacity duration-[420ms] ease-out ${
-              anticipating ? "opacity-100" : "opacity-0"
-            }`}
-          >
             <div
-              className="relative w-full h-full overflow-hidden rounded-[4px]"
-              style={{
-                background: "var(--ivory)",
-                animation: anticipating
-                  ? "studioV3AnticipationBreath 1400ms ease-out both"
-                  : undefined,
-              }}
+              aria-hidden="true"
+              data-testid="studio-v3-map-anticipation"
+              // Same insets as the map wrapper: a mismatched top pad made the
+              // anticipation caption and the map caption cross during the
+              // crossfade, which read as overlapping labels on 393px.
+              className={`pointer-events-none absolute inset-0 px-3 pt-4 pb-3 z-20 transition-opacity duration-[420ms] ease-out ${
+                anticipating ? "opacity-100" : "opacity-0"
+              }`}
             >
-              <PortugalSilhouette fill={1} region={silhouetteRegion} />
               <div
-                className="absolute inset-x-0 bottom-5 text-center text-[11px] uppercase tracking-[0.32em] font-semibold"
-                style={{ color: "color-mix(in oklab, var(--charcoal) 55%, transparent)" }}
+                className="relative w-full h-full overflow-hidden rounded-[4px]"
+                style={{
+                  background: "var(--ivory)",
+                  animation: anticipating
+                    ? "studioV3AnticipationBreath 1400ms ease-out both"
+                    : undefined,
+                }}
               >
-                <span style={{ color: "var(--gold)" }}>—</span>{" "}
-                {silhouetteRegion ? "The day takes shape" : "Composing your route"}
+                <PortugalSilhouette fill={1} region={silhouetteRegion} />
+                <div
+                  className="absolute inset-x-0 bottom-5 text-center text-[11px] uppercase tracking-[0.32em] font-semibold"
+                  style={{ color: "color-mix(in oklab, var(--charcoal) 55%, transparent)" }}
+                >
+                  <span style={{ color: "var(--gold)" }}>—</span>{" "}
+                  {silhouetteRegion ? "The day takes shape" : "Composing your route"}
+                </div>
               </div>
             </div>
-          </div>
 
-          {/* Map wrapper — hidden from AT and tab order while anticipating
+            {/* Map wrapper — hidden from AT and tab order while anticipating
               so screen readers and keyboard users never land on an empty
               invisible map. `inert` removes focusability entirely on
               supported browsers; `tabIndex={-1}` is the safe fallback. */}
-          <div
-            className={`relative w-full h-full overflow-hidden rounded-[4px] border border-[color:var(--charcoal)]/15 shadow-[0_24px_60px_-32px_rgba(46,46,46,0.45)] transition-opacity duration-[700ms] ${
-              mounted ? "opacity-100" : "opacity-0"
-            }`}
-            aria-hidden={anticipating}
-            inert={anticipating}
-            tabIndex={anticipating ? -1 : undefined}
-          >
-            <EditorialMap
-              stops={mapStops}
-              activeCount={revealed}
-              tone="dark"
-              // No routed polyline is available, so no line is drawn: pins
-              // in real order, and nothing that implies a driven path we
-              // have not actually routed.
-              showRoute={false}
-              eyebrow="Your day"
-              meta={journey.tour.region ?? "Portugal"}
-              caption={current?.label}
-              // Portrait viewBox inside a short, wide Studio frame: fit the
-              // whole country instead of cropping it (pins would fall out).
-              preserveAspectRatio="xMidYMid meet"
-              footerRight={`${journey.moments.length} stop${journey.moments.length === 1 ? "" : "s"} · 1 day`}
+            <div
+              className={`relative w-full h-full overflow-hidden rounded-[4px] border border-[color:var(--charcoal)]/15 shadow-[0_24px_60px_-32px_rgba(46,46,46,0.45)] transition-opacity duration-[700ms] ${
+                mounted ? "opacity-100" : "opacity-0"
+              }`}
+              aria-hidden={anticipating}
+              inert={anticipating}
+              tabIndex={anticipating ? -1 : undefined}
+            >
+              <EditorialMap
+                stops={mapStops}
+                activeCount={revealed}
+                tone="dark"
+                // No routed polyline is available, so no line is drawn: pins
+                // in real order, and nothing that implies a driven path we
+                // have not actually routed.
+                showRoute={false}
+                eyebrow="Your day"
+                meta={journey.tour.region ?? "Portugal"}
+                caption={current?.label}
+                // Portrait viewBox inside a short, wide Studio frame: fit the
+                // whole country instead of cropping it (pins would fall out).
+                preserveAspectRatio="xMidYMid meet"
+                footerRight={`${journey.moments.length} stop${journey.moments.length === 1 ? "" : "s"} · 1 day`}
+                ariaLabel={`Suggested route ${journey.tour.region ? `in ${journey.tour.region}` : ""} with ${journey.moments.length} moments.`}
+                className="w-full h-full"
+                aspectRatio="auto"
+                showLabels={false}
+              />
 
-
-              ariaLabel={`Suggested route ${journey.tour.region ? `in ${journey.tour.region}` : ""} with ${journey.moments.length} moments.`}
-              className="w-full h-full"
-              aspectRatio="auto"
-              showLabels={false}
-            />
-
-            {/* Cinematic vignette — soft dark wash at top + bottom for a
+              {/* Cinematic vignette — soft dark wash at top + bottom for a
                 premium, Homepage-Studio-Preview feel. Pins and route stay
                 fully legible because the center stays untouched. */}
-            <div
-              aria-hidden
-              className="pointer-events-none absolute inset-0"
-              style={{
-                background:
-                  "linear-gradient(180deg, rgba(46,46,46,0.32) 0%, rgba(46,46,46,0) 22%, rgba(46,46,46,0) 70%, rgba(46,46,46,0.38) 100%)",
-              }}
-            />
+              <div
+                aria-hidden
+                className="pointer-events-none absolute inset-0"
+                style={{
+                  background:
+                    "linear-gradient(180deg, rgba(46,46,46,0.32) 0%, rgba(46,46,46,0) 22%, rgba(46,46,46,0) 70%, rgba(46,46,46,0.38) 100%)",
+                }}
+              />
 
-            {/* Top-left "Suggested route" chip removed — EditorialMap already
+              {/* Top-left "Suggested route" chip removed — EditorialMap already
                 renders that eyebrow inside the canvas at the same position,
                 so the two literally overlapped on ≥sm (Studio audit). */}
 
-            {/* Bottom-right footnote — clarifies status without alarming */}
-            {revealed >= journey.moments.length ? (
-              <div
-                className="absolute right-3 bottom-3 z-10 px-2.5 py-1 text-[11px] uppercase tracking-[0.22em] font-semibold"
-                style={{
-                  background: "color-mix(in oklab, var(--charcoal) 80%, transparent)",
-                  color: "var(--ivory)",
-                  borderRadius: "2px",
-                  animation: "studioV3RiseIn 520ms ease-out both",
-                }}
-              >
-                Your Signature route
-              </div>
-            ) : null}
-          </div>
+              {/* Bottom-right footnote — clarifies status without alarming */}
+              {revealed >= journey.moments.length ? (
+                <div
+                  className="absolute right-3 bottom-3 z-10 px-2.5 py-1 text-[11px] uppercase tracking-[0.22em] font-semibold"
+                  style={{
+                    background: "color-mix(in oklab, var(--charcoal) 80%, transparent)",
+                    color: "var(--ivory)",
+                    borderRadius: "2px",
+                    animation: "studioV3RiseIn 520ms ease-out both",
+                  }}
+                >
+                  Your Signature route
+                </div>
+              ) : null}
+            </div>
           </>
         ) : (
           /* Editorial fallback — no coordinates, so no map. A numbered
@@ -542,10 +539,7 @@ export function MapAwakens({
       {/* Editorial moment card — normal flow on mobile (below the map so it
           never overlaps while the route composes); anchored to the lower
           portion on ≥sm as before. */}
-      <div
-        data-testid="studio-v3-moments-card"
-        className="relative inset-x-0 z-20 px-4 pb-6 pt-4"
-      >
+      <div data-testid="studio-v3-moments-card" className="relative inset-x-0 z-20 px-4 pb-6 pt-4">
         <div className="mx-auto max-w-[560px]">
           {/* Progress dots */}
           <div className="flex items-center justify-center gap-1.5 mb-3" aria-hidden>
@@ -715,7 +709,6 @@ export function MapAwakens({
             >
               Personalise a few details <ArrowRight size={14} aria-hidden />
             </button>
-
 
             {/* Reshape / secondary CTAs intentionally removed here per the
                 approved flow plan — this screen is the silent cinematic

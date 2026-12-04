@@ -149,13 +149,16 @@ describe("Block A · structural resolution gate", () => {
     expect(complete.routePlan).not.toBeNull();
     expect(complete.validation).not.toBeNull();
     expect(complete.identity).not.toBeNull();
-
   });
 
   it("certifies the production gate for every composition status", () => {
     const moment = { stopId: "azeitao-village" };
     const cases: Array<
-      [string, LivingAtlasCompositionResolutionInput, ReturnType<typeof resolveLivingAtlasCompositionResolution>]
+      [
+        string,
+        LivingAtlasCompositionResolutionInput,
+        ReturnType<typeof resolveLivingAtlasCompositionResolution>,
+      ]
     > = [
       ["complete + moments", { status: "complete", moments: [moment] }, "complete"],
       ["complete + zero moments", { status: "complete", moments: [] }, "unresolved"],
@@ -264,9 +267,7 @@ describe("Block A · review signals flow through the single validator", () => {
       composition: { status: "complete", moments },
       routePlan: plan,
       selectedDate: TUESDAY,
-      preValidationIssues: [
-        { code: "connector-unverified", detail: "no verified duration" },
-      ],
+      preValidationIssues: [{ code: "connector-unverified", detail: "no verified duration" }],
     });
     expect(result.status).toBe("route-review");
     expect(result.reasons.map((r) => r.code)).toEqual(["connector-unverified"]);

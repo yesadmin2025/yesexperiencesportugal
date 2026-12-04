@@ -117,18 +117,36 @@ export function LivingAtlasStudioPage() {
       >
         <div className="container-x max-w-[720px]">
           <h2 id="studio-faq-title" className="t-h2 text-[color:var(--charcoal)]">
-            About the Studio
+            About the YES Experience Studio
           </h2>
           <dl className="mt-8 divide-y divide-[color:var(--border)]">
             {STUDIO_FAQ.map((item) => (
               <div key={item.q} className="py-5">
-                <dt className="font-sans text-[15px] font-medium text-[color:var(--charcoal)]">{item.q}</dt>
-                <dd className="mt-2 text-[15px] leading-[1.65] text-[color:var(--charcoal-soft)]">{item.a}</dd>
+                <dt className="font-sans text-[15px] font-medium text-[color:var(--charcoal)]">
+                  {item.q}
+                </dt>
+                <dd className="mt-2 text-[15px] leading-[1.65] text-[color:var(--charcoal-soft)]">
+                  {item.a}
+                </dd>
               </div>
             ))}
           </dl>
           <p className="mt-6 text-[15px] leading-[1.65] text-[color:var(--charcoal-soft)]">
-            Planning several days? <a className="underline underline-offset-4 text-[color:var(--teal)]" href="/portugal-travel-designer">Work with our Portugal Travel Designer</a>.
+            Prefer a day already designed by our local team?{" "}
+            <a
+              className="underline underline-offset-4 text-[color:var(--teal)]"
+              href="/experiences"
+            >
+              Explore Signature Experiences
+            </a>
+            . Planning several days?{" "}
+            <a
+              className="underline underline-offset-4 text-[color:var(--teal)]"
+              href="/portugal-travel-designer"
+            >
+              Work with our Portugal Travel Designer
+            </a>
+            .
           </p>
         </div>
       </section>

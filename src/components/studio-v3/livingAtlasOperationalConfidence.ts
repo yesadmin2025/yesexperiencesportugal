@@ -372,7 +372,6 @@ export type LivingAtlasPreValidationIssue = {
   stopIds?: string[];
 };
 
-
 export type LivingAtlasValidationReason = {
   code: LivingAtlasValidationReasonCode;
   detail: string;
@@ -493,7 +492,6 @@ export function validateLivingAtlasOperations(input: {
     });
   }
 
-
   if (effective.locatedMomentCount < effective.totalMomentCount) {
     routeReview = true;
     reasons.push({
@@ -508,7 +506,6 @@ export function validateLivingAtlasOperations(input: {
       detail: "Not enough verified coordinates to certify the internal route.",
     });
   }
-
 
   // Schedule-only concerns.
   let scheduleReview = false;

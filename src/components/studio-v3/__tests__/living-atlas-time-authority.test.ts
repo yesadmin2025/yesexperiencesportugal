@@ -10,10 +10,7 @@ import { certifyDoorToDoor } from "@/lib/studio-v3/doorToDoorAuthority";
 import { describe, expect, it } from "vitest";
 
 import { REGION_STOP_POOL, type OptionalStop } from "@/data/regionStopPool";
-import {
-  composeLivingAtlasDay,
-  type LivingAtlasCompositionRequest,
-} from "../livingAtlasComposer";
+import { composeLivingAtlasDay, type LivingAtlasCompositionRequest } from "../livingAtlasComposer";
 import { planLivingAtlasRoute } from "../livingAtlasRoutePlanner";
 import { deriveLivingAtlasDimensions } from "../livingAtlasInventory";
 import type { LivingAtlasResolvedComposition } from "../livingAtlasAlternatives";
@@ -30,7 +27,9 @@ import { projectPlanningTiming } from "@/lib/studio-v3/timingProjection";
 
 const ANCHOR = "arrabida-boat" as const;
 
-function fixtureStop(overrides: Partial<OptionalStop> & Pick<OptionalStop, "id" | "type">): OptionalStop {
+function fixtureStop(
+  overrides: Partial<OptionalStop> & Pick<OptionalStop, "id" | "type">,
+): OptionalStop {
   return {
     region: "arrabida-setubal",
     routeCluster: "arrabida-azeitao-sesimbra",
@@ -86,9 +85,7 @@ describe("Pass 2 — count is non-binding", () => {
     // The legacy target survives only as a diagnostic field.
     expect(result.targetMomentCount).toBeLessThan(result.moments.length);
     expect(result.moments.length).toBeGreaterThan(5);
-    expect(result.planningTiming.totalMinutes).toBeLessThanOrEqual(
-      FULL.availableExperienceMinutes,
-    );
+    expect(result.planningTiming.totalMinutes).toBeLessThanOrEqual(FULL.availableExperienceMinutes);
   });
 
   it("ignores the deprecated maxStopMinutes entirely", () => {
@@ -178,9 +175,9 @@ describe("Pass 2 — half day with competing required experiences", () => {
     const options = conflict.options.map((option) => option.option);
     expect(options.length).toBeGreaterThan(0);
     expect(options).not.toContain("shorten-dwell");
-    expect(
-      options.includes("extend-duration") || options.includes("choose-between-anchors"),
-    ).toBe(true);
+    expect(options.includes("extend-duration") || options.includes("choose-between-anchors")).toBe(
+      true,
+    );
   });
 });
 
@@ -262,9 +259,7 @@ describe("Pass 2 — real inventory protections", () => {
   });
 
   it("derives `hands-on-traditions` semantically from verified participatory capability", () => {
-    const cheese = REGION_STOP_POOL.find(
-      (stop) => stop.id === "quinta-velha-cheese-workshop",
-    );
+    const cheese = REGION_STOP_POOL.find((stop) => stop.id === "quinta-velha-cheese-workshop");
     expect(cheese?.capabilities).toContain("participatory");
     expect(
       deriveLivingAtlasDimensions({
@@ -274,8 +269,6 @@ describe("Pass 2 — real inventory protections", () => {
       }),
     ).toContain("hands-on-traditions");
   });
-
-
 
   it("keeps the verified 600-minute Evora experience separate from transfers", () => {
     // OWNER RULE: a legacy Signature duration is historical metadata, never
@@ -389,8 +382,18 @@ describe("Pass 2 — structural failure versus time tradeoff", () => {
 
   it("turns a real but unfittable obligation into a tradeoff", () => {
     const pool = [
-      fixtureStop({ id: "huge-anchor", type: "boat", durationMin: 400, coords: { lat: 38.4, lng: -9.2 } }),
-      fixtureStop({ id: "filler", type: "viewpoint", durationMin: 20, coords: { lat: 38.41, lng: -9.19 } }),
+      fixtureStop({
+        id: "huge-anchor",
+        type: "boat",
+        durationMin: 400,
+        coords: { lat: 38.4, lng: -9.2 },
+      }),
+      fixtureStop({
+        id: "filler",
+        type: "viewpoint",
+        durationMin: 20,
+        coords: { lat: 38.41, lng: -9.19 },
+      }),
     ];
     const result = composeLivingAtlasDay(
       baseRequest({ pool, timeBudget: HALF, mustIncludeStopIds: ["huge-anchor"] }),

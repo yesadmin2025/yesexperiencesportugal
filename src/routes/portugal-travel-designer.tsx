@@ -17,7 +17,7 @@ import imgAlentejo from "@/assets/tours/evora-alentejo.jpg";
 import imgTiles from "@/assets/tours/tiles-workshop.jpg";
 
 const CANONICAL = "https://yesexperiencesportugal.com/portugal-travel-designer";
-const TITLE = "Portugal Travel Designer | Custom Private Journeys | YES";
+const TITLE = "Portugal Travel Designer | YES Experiences Portugal";
 const DESC =
   "Plan a custom private Portugal itinerary with a local Travel Designer: tailored routes, handpicked stays and private experiences, quoted before you commit.";
 const OG_IMAGE = `https://yesexperiencesportugal.com${ogImg}`;
@@ -143,14 +143,14 @@ function PortugalTravelDesignerPage() {
             to="/experiences"
             className="text-[color:var(--teal)] underline underline-offset-4 decoration-[color:var(--gold)]/60 hover:decoration-[color:var(--gold)]"
           >
-            Signatures
+            Signature Experiences
           </Link>
           . For a single day, you can also tailor a Signature or use the{" "}
           <Link
             to="/studio"
             className="text-[color:var(--teal)] underline underline-offset-4 decoration-[color:var(--gold)]/60 hover:decoration-[color:var(--gold)]"
           >
-            Studio
+            YES Experience Studio
           </Link>{" "}
           to create a private day with live pricing.{" "}
           <Link

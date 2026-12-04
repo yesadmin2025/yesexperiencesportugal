@@ -144,7 +144,6 @@ export function validateDecisionProfile(profile: ExperienceProfile): DecisionPro
   return { ok: true, profile };
 }
 
-
 export const LIVING_ATLAS_SIGNATURE_IDS = [
   "arrabida-wine-allinclusive",
   "arrabida-boat",

@@ -87,7 +87,6 @@ export function livingAtlasCandidatesForDestination(
   return DESTINATION_CANDIDATES[intent] ?? LIVING_ATLAS_SIGNATURE_IDS;
 }
 
-
 export type LivingAtlasDecisionInput = {
   profile: ExperienceProfile;
   /** Explicit destination acts as a hard filter. */
@@ -107,7 +106,6 @@ export type LivingAtlasDecisionInput = {
    */
   profileContract?: "legacy" | "full-decision";
 };
-
 
 export type LivingAtlasCandidateReport = {
   signatureId: LivingAtlasSignatureId;
@@ -153,7 +151,6 @@ export type LivingAtlasDecision = {
     resolvedBy: "explicit-destination" | "score-margin" | null;
   };
 };
-
 
 function leadPoints(strength: 0 | 1 | 2 | 3): number {
   if (strength === 3) return 40;
@@ -217,7 +214,6 @@ function reportFor(
     evidence,
   };
 }
-
 
 const EMPTY_AMBIGUITY: LivingAtlasDecision["ambiguity"] = {
   epsilon: LIVING_ATLAS_TIE_EPSILON,
@@ -323,8 +319,8 @@ export function decideLivingAtlasSignature(input: LivingAtlasDecisionInput): Liv
     forkCandidates: [],
     ambiguity: {
       ...ambiguity,
-      resolvedBy: directDestination && nearTied.length > 1 ? "explicit-destination" : "score-margin",
+      resolvedBy:
+        directDestination && nearTied.length > 1 ? "explicit-destination" : "score-margin",
     },
   };
 }
-

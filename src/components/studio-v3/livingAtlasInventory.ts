@@ -4,7 +4,6 @@ import type {
   LivingAtlasSignatureId,
 } from "@/components/studio-v3/livingAtlasTaxonomy";
 
-
 export const LIVING_ATLAS_BUILDER_REGION_KEYS = [
   "arrabida-setubal",
   "sintra-cascais",
@@ -59,7 +58,6 @@ export type LivingAtlasStopEvidenceInput = {
    */
   capabilities?: readonly StopCapability[];
 };
-
 
 const LABEL_RULES: ReadonlyArray<{
   dimension: ExperienceDimensionId;
@@ -172,7 +170,6 @@ export function deriveLivingAtlasDimensions(
 
   return [...dimensions];
 }
-
 
 export function signatureBuilderRegion(
   signatureId: LivingAtlasSignatureId,

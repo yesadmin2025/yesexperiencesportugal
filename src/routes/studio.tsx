@@ -20,14 +20,14 @@ const CANONICAL_URL = "https://yesexperiencesportugal.com/studio";
 export const Route = createFileRoute("/studio")({
   head: () => ({
     meta: [
-      { title: "Design Your Portugal Experience | YES Experiences Portugal" },
+      { title: "YES Experience Studio | Design Your Private Portugal Day" },
       {
         name: "description",
         content:
-          "Build your private Portugal day in real time. Choose wineries, hidden coast and your rhythm with live pricing. Instant confirmation or refine with a designer.",
+          "Design your own private day in the YES Experience Studio. Choose wineries, hidden coast and your rhythm, with live pricing and local designer support.",
       },
 
-      { property: "og:title", content: "Design your Portugal day." },
+      { property: "og:title", content: "YES Experience Studio | Design Your Private Portugal Day" },
       {
         property: "og:description",
         content: "Design your own private day and confirm it instantly. See your route and live price as you choose.",

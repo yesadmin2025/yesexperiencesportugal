@@ -12,7 +12,7 @@ const BASE_URL = "https://yesexperiencesportugal.com";
 const PAGE_PATH = "/portugal-tours";
 const PAGE_URL = `${BASE_URL}${PAGE_PATH}`;
 
-const TITLE = "Private Tours in Portugal | Local Guides & Experiences";
+const TITLE = "Private Tours in Portugal | YES Experiences Portugal";
 const DESCRIPTION =
   "Explore private day tours in Lisbon, Sintra, Arrábida and Alentejo, or plan a custom multi-day Portugal journey with a local Travel Designer.";
 
@@ -158,7 +158,7 @@ function Page() {
                 Choose a private Portugal day: {" "}
                 <Link to="/experiences" className="text-[color:var(--teal)] underline underline-offset-4 decoration-[color:var(--gold)]/60 hover:decoration-[color:var(--gold)]">explore Signature Experiences</Link>{" "}
                 and reserve a day as designed, or {" "}
-                <Link to="/studio" className="text-[color:var(--teal)] underline underline-offset-4 decoration-[color:var(--gold)]/60 hover:decoration-[color:var(--gold)]">design your day in the Studio</Link>{" "}
+                <Link to="/studio" className="text-[color:var(--teal)] underline underline-offset-4 decoration-[color:var(--gold)]/60 hover:decoration-[color:var(--gold)]">design your day in the YES Experience Studio</Link>{" "}
                 and confirm it online. For a multi-day journey, {" "}
                 <Link to="/portugal-travel-designer" className="text-[color:var(--teal)] underline underline-offset-4 decoration-[color:var(--gold)]/60 hover:decoration-[color:var(--gold)]">work with a Portugal Travel Designer</Link>.
                 Each experience is for your party only, at your pace, with a local on the ground. For wine lovers, compare our{" "}
