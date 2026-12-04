@@ -1,34 +1,8 @@
 /**
- * FAQ typography lock — Phase 3 (Nov 2026 refinement).
- *
- * Reads className strings from stable selectors in FAQ.tsx, tokenizes
- * them into a Set, and asserts on individual Tailwind utilities. This
- * is order-independent: reshuffling classes will not cause failures,
- * but any *value* drift (e.g. text-[2rem] → text-[1.9rem], leading-[1.12]
- * → leading-[1.1], py-4 → py-3) will fail loudly.
- *
- * Locked values (post Dec 2026 — FAQ reduced to a quiet operational
- * footer, NOT a closing anchor; the Final CTA closes the homepage):
- *
- *   #faq-title h2 — calmer scale, matching other section H2s.
- *     · text-[1.8rem]  sm:text-[2.1rem]  md:text-[2.6rem]
- *     · leading-[1.1]  md:leading-[1.02]  tracking-[-0.018em]
- *     · text-[color:var(--charcoal)]  font-medium
- *
- *   AccordionTrigger
- *     · text-[15px]  md:text-[17px]
- *     · px-5  md:px-6   py-4  md:py-5
- *
- *   AccordionContent
- *     · text-[14.5px]  md:text-[15px]
- *     · leading-[1.65]
- *     · px-5  md:px-6   pb-5  md:pb-6
- *
- *   FAQ labelled section — tightened
- *     · py-12  md:py-14
- *
- * If you intentionally change FAQ typography, update this test in the
- * SAME commit and document the new values in the header above.
+ * FAQ editorial contract (December 4 owner review).
+ * Standard H2 via SectionTitle, shared 1rem question/answer token,
+ * flush divider-list padding, 48px minimum controls and compact section.
+ * Preserve semantic heading, the common design tokens and accessible rhythm.
  */
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
@@ -62,37 +36,26 @@ function expectAllTokens(actual: Set<string>, expected: string[], context: strin
 }
 
 // Stable selectors — keyed off element IDs / component names, not class order.
-const FAQ_TITLE = classSet(/id="faq-title"\s+className="([^"]+)"/, "h2#faq-title");
+const titleComponent = readFileSync(resolve(__dirname, "../components/ui/SectionTitle.tsx"), "utf8");
+const styles = readFileSync(resolve(__dirname, "../styles.css"), "utf8");
 const TRIGGER = classSet(/<AccordionTrigger\s+className="([^"]+)"/, "<AccordionTrigger>");
 const CONTENT = classSet(/<AccordionContent\s+className="([^"]+)"/, "<AccordionContent>");
 const SECTION = classSet(/<section\b(?=[^>]*\baria-labelledby="faq-title")[^>]*?\bclassName="([^"]+)"/, 'section[aria-labelledby="faq-title"]');
 
-describe("FAQ #faq-title — locked typography (order-independent)", () => {
-  it("locks size, line-height, tracking and color tokens", () => {
-    expectAllTokens(
-      FAQ_TITLE,
-      [
-        "text-[1.8125rem]",
-        "md:text-[2.25rem]",
-        "leading-[1.18]",
-        "md:leading-[1.1]",
-        "tracking-normal",
-        "text-[color:var(--charcoal)]",
-        "font-medium",
-      ],
-      "h2#faq-title",
-    );
+describe("FAQ #faq-title — shared editorial heading", () => {
+  it("uses the semantic default H2 and common editorial title ramp", () => {
+    expect(src).toMatch(/<SectionTitle id="faq-title">/);
+    expect(titleComponent).toContain('as: Tag = "h2"');
+    expect(titleComponent).toContain('size = "default"');
+    expect(titleComponent).toContain("text-[length:var(--editorial-heading-size)] leading-[var(--editorial-heading-leading)]");
+    expect(titleComponent).toContain("font-serif text-[color:var(--charcoal)] font-medium tracking-normal");
+    expect(styles).toMatch(/--editorial-heading-size:\s*1\.875rem;/);
+    expect(styles).toMatch(/--editorial-heading-size:\s*2\.5rem;/);
   });
-
-  it("does NOT silently regress to the pre-Phase-3 4xl/5xl ramp", () => {
-    expect(FAQ_TITLE.has("text-4xl")).toBe(false);
-    expect(FAQ_TITLE.has("md:text-5xl")).toBe(false);
-  });
-
-  it("FAQ headline stays calm — no longer the homepage's closing anchor", () => {
-    // FAQ was deliberately downsized; the Final CTA now closes the page.
-    expect(FAQ_TITLE.has("md:text-[4rem]")).toBe(false);
-    expect(FAQ_TITLE.has("md:text-[2.25rem]")).toBe(true);
+  it("uses the shared FAQ text size and removes the ornate open-state rail", () => {
+    expect(styles).toMatch(/--editorial-faq-size:\s*1rem;/);
+    expect(src).not.toContain("[&[data-state=open]]:before:");
+    expect(src).toContain("group border-b border-[color:var(--border)]");
   });
 });
 
@@ -100,7 +63,7 @@ describe("AccordionTrigger — locked typography (order-independent)", () => {
   it("locks size and padding tokens", () => {
     expectAllTokens(
       TRIGGER,
-      ["text-[15px]", "md:text-[17px]", "px-5", "md:px-6", "py-4", "md:py-5"],
+      ["text-[length:var(--editorial-faq-size)]", "min-h-[48px]", "px-0", "py-4", "md:py-5"],
       "<AccordionTrigger>",
     );
   });
@@ -116,11 +79,9 @@ describe("AccordionContent — locked typography (order-independent)", () => {
     expectAllTokens(
       CONTENT,
       [
-        "text-[14.5px]",
-        "md:text-[15px]",
+        "text-[length:var(--editorial-faq-size)]",
         "leading-[1.65]",
-        "px-5",
-        "md:px-6",
+        "px-0",
         "pb-5",
         "md:pb-6",
         "pt-0",
