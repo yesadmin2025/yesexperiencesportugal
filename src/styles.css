@@ -9320,10 +9320,10 @@ html[data-cookie-consent-open="true"] .home-energy > .hero-cinematic {
   height: auto;
   min-height: 0;
   margin-block: 0;
-  padding-block: 24px;
+  padding-block: 20px;
 }
 @media (min-width: 768px) {
-  .home-energy > #five-paths { padding-block: 28px; }
+  .home-energy > #five-paths { padding-block: 24px; }
   /* Desktop consent card sits 16px above the viewport bottom. Preserve
      the approved resting composition when closed and clear the entire
      measured card (including its bottom inset) while it is open. */
