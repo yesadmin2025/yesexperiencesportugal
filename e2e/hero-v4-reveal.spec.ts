@@ -33,6 +33,18 @@ test.describe("Hero v4 — one-breath reveal", () => {
     }
   });
 
+  test("one editorial stanza preserves hierarchy and copy", async ({ page }) => {
+    const stanza = page.locator('[data-hero-stanza="true"]');
+    const first = stanza.locator('[data-hero-field="headlineLine1"]');
+    const second = stanza.locator('[data-hero-field="headlineLine2"]');
+    await expect(first).toHaveCSS("font-style", "normal");
+    await expect(second).toHaveCSS("font-style", "italic");
+    await expect(stanza).toHaveText(/Portugal is the stage\.\s+You write the story\./);
+    await expect(page.locator('.hero-cta-pair a')).toHaveCount(2);
+    await expect(page.locator('a[data-hero-field="primaryCta"]')).toHaveAttribute("href", "/experiences");
+    await expect(page.locator('a[data-hero-field="secondaryCta"]')).toHaveAttribute("href", "/studio");
+  });
+
   test("CTA block composes in and becomes interactive", async ({ page }) => {
     const block = page.locator("[data-hero-composed]");
     await expect
@@ -43,7 +55,7 @@ test.describe("Hero v4 — one-breath reveal", () => {
       .toBe("auto");
   });
 
-  test("both CTAs clear a 44px tap target", async ({ page }) => {
+  test("both CTAs clear a 48px tap target", async ({ page }) => {
     for (const field of ["primaryCta", "secondaryCta"]) {
       const cta = page.locator(`a[data-hero-field="${field}"]`);
       await expect(cta).toBeVisible();
@@ -52,7 +64,7 @@ test.describe("Hero v4 — one-breath reveal", () => {
       expect(
         Math.round(box!.height),
         `${field} tap target height (got ${box!.height.toFixed(1)}px)`,
-      ).toBeGreaterThanOrEqual(44);
+      ).toBeGreaterThanOrEqual(48);
     }
   });
 });

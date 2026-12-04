@@ -249,6 +249,7 @@ const baseSignatures = FEATURED_TOUR_IDS.filter((id) => isValidTourId(id))
       id: t.id,
       title: t.title,
       img: t.img,
+      focal: t.focal ?? "50% 50%",
       line: t.blurb,
       pickup: getTourContent(t.id).sot?.pickupZone ?? null,
       pace: t.pace,
@@ -373,7 +374,7 @@ export const Route = createFileRoute("/")({
  * once mounted as well as handling subsequent failures. Do not decode()
  * here: it would turn native lazy loading into an eager request.
  */
-function HomeSignatureCover({ src, alt }: { src: string; alt: string }) {
+function HomeSignatureCover({ src, alt, focal }: { src: string; alt: string; focal: string }) {
   const bundled = bundledTourCardImage(src);
   const responsive = bundled.srcSet ? bundled : buildResponsiveSrc(src, { sizes: "card" });
   const imageRef = useRef<HTMLImageElement>(null);
@@ -398,7 +399,8 @@ function HomeSignatureCover({ src, alt }: { src: string; alt: string }) {
         if (activeSrcSet) setFailedSrcSet(activeSrcSet);
       }}
       decoding="async"
-      className="relative z-[1] w-full h-full object-cover transition-transform duration-[700ms] ease-out group-hover:scale-[1.05]"
+      style={{ objectPosition: focal }}
+      className="relative z-[1] w-full h-full object-cover transition-transform duration-[700ms] ease-out group-hover:scale-[1.02]"
     />
   );
 }
@@ -657,56 +659,36 @@ function HomePage() {
                       we can expose two distinct CTAs — Book + Tailor — and
                       a short list of REAL highlights pulled from the
                       Viator-sourced catalog. No invented copy. */}
-                    <article className="he-card-lift group relative flex flex-col h-full overflow-hidden rounded-[6px] border border-[color:var(--border)] bg-[color:var(--ivory)] transition-all duration-300 ease-[cubic-bezier(0.22,0.61,0.36,1)] hover:border-[color:var(--charcoal)]/30 hover:shadow-[0_18px_40px_-22px_rgba(46,46,46,0.32)]">
+                    <article className="he-card-lift group relative flex flex-col h-full overflow-hidden rounded-[4px] border border-[color:var(--border)] bg-[color:var(--ivory)] transition-colors duration-300 hover:border-[color:var(--charcoal)]/30 shadow-[0_12px_28px_-22px_rgba(46,46,46,0.18)]">
                       {/* Cover — clickable to detail page */}
                       <Link
                         to="/tours/$tourId"
                         params={{ tourId: t.id }}
-                        className="he-image-cinema he-image-rise relative block aspect-[4/3] overflow-hidden bg-[color:var(--sand)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--teal)] focus-visible:ring-offset-2"
+                        className="he-image-cinema he-image-rise relative block aspect-[3/2] overflow-hidden bg-[color:var(--sand)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--teal)] focus-visible:ring-offset-2"
                         aria-label={`Open ${t.title}`}
                       >
                         <HomeSignatureCover
                           src={t.img}
+                          focal={t.focal}
                           alt={`${t.title} — private day tour in ${t.region}, Portugal`}
                         />
-                        {/* Two-sided gradient — protects pills (top) and title (bottom) on both
-                          bright skies and dark hero shots. Tuned to clear WCAG AA over Viator imagery. */}
-                        <div
-                          aria-hidden="true"
-                          className="absolute inset-0 z-[2] bg-[linear-gradient(to_bottom,rgba(0,0,0,0.42)_0%,rgba(0,0,0,0.08)_22%,rgba(0,0,0,0)_45%,rgba(0,0,0,0)_100%)]"
-                        />
-                        {/* Top row: region + rating + price — social proof and value signal above the fold */}
-                        <div className="absolute inset-x-0 top-0 z-[3] p-4 md:p-5 flex items-start justify-between gap-2">
-                          <span className="min-w-0 max-w-[62%] whitespace-normal break-words text-[11px] uppercase leading-[1.35] tracking-[0.16em] font-medium text-white [text-shadow:0_1px_3px_rgba(0,0,0,0.55)]">
-                            {t.region}
-                          </span>
-                          <div className="flex items-center gap-1.5 shrink-0">
-                            {t.rating && t.reviewCount > 0 && (
-                              <span className="inline-flex items-center gap-1 bg-white text-[color:var(--charcoal)] px-2 py-1 text-[11px] rounded-full shadow-[0_2px_8px_rgba(0,0,0,0.22)]">
-                                <Star
-                                  size={10}
-                                  fill="currentColor"
-                                  strokeWidth={0}
-                                  className="text-[color:var(--gold)]"
-                                />
-                                <span className="font-semibold tracking-tight leading-none">
-                                  {t.rating.toFixed(1)}
-                                </span>
-                                <span className="text-[color:var(--charcoal-soft)] leading-none">
-                                  ({t.reviewCount})
-                                </span>
-                              </span>
-                            )}
-                            
-                          </div>
-                        </div>
-                        {/* Bottom: title + meta — full factual titles remain readable rather than
-                          being clipped to fit the photographic card. */}
                       </Link>
 
-                      {/* Aman-style editorial body: the title reads on ivory
-                        below a clean photograph, never over it. */}
+                      {/* A clean photograph and one quiet editorial folio line.
+                          Preserve the verified rating, count and region below the image. */}
                       <div className="home-signature-content editorial-product-card-body flex flex-1 flex-col">
+                        <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                          <span className="min-w-0 text-[11px] uppercase leading-[1.4] tracking-[0.12em] font-medium text-[color:var(--teal)]">
+                            {t.region}
+                          </span>
+                          {t.rating && t.reviewCount > 0 && (
+                            <span className="inline-flex items-center gap-1 text-[11px] text-[color:var(--charcoal)]" aria-label={`${t.rating.toFixed(1)} out of 5, ${t.reviewCount} reviews`}>
+                              <Star size={12} fill="currentColor" strokeWidth={0} className="text-[color:var(--gold)]" aria-hidden="true" />
+                              <span className="font-semibold">{t.rating.toFixed(1)}</span>
+                              <span className="text-[color:var(--charcoal-soft)]">({t.reviewCount})</span>
+                            </span>
+                          )}
+                        </div>
                         <h3 className="text-[color:var(--charcoal)] text-pretty">
                           <Link
                             to="/tours/$tourId"

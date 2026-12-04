@@ -17,24 +17,9 @@ import { Link } from "@tanstack/react-router";
 import { HERO_COPY, HERO_COPY_VERSION, HERO_PHRASES } from "@/content/hero-copy";
 import { HERO_FILM } from "@/content/hero-scenes-manifest";
 
-/** Cinematic pace: opposing phrases cross the frame, then copy and actions settle. */
-const TEXT_FADE_MS = 1450;
+/** The film and the restrained two-line statement own the opening. */
 const CTA_FADE_MS = 400;
 const EASE = "cubic-bezier(0.22,1,0.36,1)";
-
-function storyLineStyle(delayMs: number): React.CSSProperties {
-  return {
-    ...stanzaStyle,
-    animation: `heroApprovedReveal ${TEXT_FADE_MS}ms ${EASE} ${delayMs}ms both`,
-  };
-}
-
-/** The approved stanza treatment — Fraunces 400 with italic reserved for gold emphasis. */
-const stanzaStyle: React.CSSProperties = {
-  fontWeight: 400,
-  lineHeight: 1.12,
-  letterSpacing: "0",
-};
 
 const ARROW = (
   <svg
@@ -144,6 +129,7 @@ export function CinematicHero() {
     <section
       data-section="hero"
       data-hero-cinematic="true"
+      data-floating-quiet
       aria-label="YES Experiences Portugal"
       className="hero-cinematic relative w-full overflow-hidden bg-[color:var(--charcoal-deep,#1a1816)] md:mt-[84px] md:min-h-[calc(100svh-84px)] lg:mt-[96px] lg:min-h-[calc(100svh-96px)]"
     >
@@ -200,10 +186,10 @@ export function CinematicHero() {
         />
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 top-[30%] h-[40%] md:hidden pointer-events-none"
+          className="absolute inset-0 pointer-events-none"
           style={{
             background:
-              "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.18) 50%, transparent 100%)",
+              "radial-gradient(ellipse 82% 36% at 50% 40%, rgba(12,18,17,0.34) 0%, rgba(12,18,17,0.12) 65%, transparent 100%)",
           }}
         />
       </div>
@@ -224,18 +210,16 @@ export function CinematicHero() {
             <span className="sr-only">Private tours &amp; travel design in Portugal: </span>
             <span className="hero-title-mask block px-[0.08em] pb-[0.12em]">
               <span
-                className="hero-title-line block font-serif italic font-normal m-0 text-[color:var(--gold-soft)]"
+                className="hero-title-line block font-serif font-normal m-0 text-[color:var(--ivory)]"
                 data-hero-field="headlineLine1"
-                style={storyLineStyle(500)}
               >
                 {HERO_PHRASES[0]}
               </span>
-            </span>
+            </span>{" "}
             <span className="hero-title-mask mt-1 block px-[0.08em] pb-[0.16em] sm:mt-1.5">
               <span
                 className="hero-title-line block font-serif italic font-normal text-[color:var(--gold-soft)]"
                 data-hero-field="headlineLine2"
-                style={storyLineStyle(1700)}
               >
                 {HERO_PHRASES[1]}
               </span>
@@ -257,13 +241,13 @@ export function CinematicHero() {
           pointerEvents: "auto",
         }}
       >
-        <div className="hero-cta-pair grid w-full max-w-[232px] grid-cols-1 gap-3 sm:max-w-[480px] sm:grid-cols-2 sm:gap-4">
+        <div className="hero-cta-pair grid w-full max-w-[280px] grid-cols-1 gap-3 sm:max-w-[576px] sm:grid-cols-2 sm:gap-4">
         <Link
           to="/experiences"
           data-hero-field="primaryCta"
           data-analytics="hero_choose_experience"
           data-analytics-placement="hero"
-        className="hero-cta hero-cta--primary group inline-flex min-h-[44px] min-w-0 items-center justify-center px-4 text-[11px] uppercase tracking-[0.18em] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--gold)] focus-visible:ring-offset-4 focus-visible:ring-offset-transparent sm:text-[11px]"
+        className="hero-cta hero-cta--primary group inline-flex min-h-[48px] min-w-0 items-center justify-center px-4 text-[12px] uppercase tracking-[0.14em] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--gold)] focus-visible:ring-offset-4 focus-visible:ring-offset-transparent sm:text-[12px]"
         >
           <span className="hero-cta__sheen" aria-hidden="true" />
           <span className="relative z-10 inline-flex min-w-0 items-center justify-center gap-2.5 text-center">
@@ -276,7 +260,7 @@ export function CinematicHero() {
           data-hero-field="secondaryCta"
           data-analytics="hero_open_studio"
           data-analytics-placement="hero"
-          className="hero-cta hero-cta--ghost group inline-flex min-h-[44px] min-w-0 items-center justify-center px-4 text-[11px] uppercase tracking-[0.18em] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--gold)] focus-visible:ring-offset-4 focus-visible:ring-offset-transparent sm:text-[11px]"
+          className="hero-cta hero-cta--ghost group inline-flex min-h-[48px] min-w-0 items-center justify-center px-4 text-[12px] uppercase tracking-[0.14em] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--gold)] focus-visible:ring-offset-4 focus-visible:ring-offset-transparent sm:text-[12px]"
         >
           <span className="hero-cta__sheen" aria-hidden="true" />
           <span className="relative z-10 inline-flex min-w-0 items-center justify-center gap-2.5 text-center">{HERO_COPY.secondaryCta}{ARROW}</span>

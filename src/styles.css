@@ -915,8 +915,16 @@
   .home-energy :is(h1, h2) .italic,
   .home-energy .hero-title-line {
     font-family: var(--font-editorial);
-    font-style: italic;
     font-weight: 400;
+  }
+  .home-energy :is(h1, h2) .italic {
+    font-style: italic;
+  }
+  .home-energy .hero-title-line[data-hero-field="headlineLine1"] {
+    font-style: normal;
+  }
+  .home-energy .hero-title-line[data-hero-field="headlineLine2"] {
+    font-style: italic;
   }
 
   /* ─────────────────────────────────────────────────────────────
@@ -2187,23 +2195,15 @@
 .hero-cinematic .hero-title-line {
   font-family: var(--font-editorial);
 }
-/* Stanza line gap — restored "One Breath" cadence (was mt-3 / sm:mt-4). */
-.hero-cinematic [data-hero-field="headlineLine2"] {
-  margin-top: 0.75rem;
-}
+/* The two phrases are one stanza; the wrapper owns their only gap. */
 .hero-cinematic [data-hero-field="subheadline"] {
   opacity: 1;
   animation: heroApprovedReveal 1000ms cubic-bezier(0.22, 1, 0.36, 1) 820ms both !important;
 }
-@media (min-width: 640px) {
-  .hero-cinematic [data-hero-field="headlineLine2"] {
-    margin-top: 1rem;
-  }
-}
 
 .hero-cinematic .hero-title-mask {
   overflow: visible;
-  padding: 0.08em 0.08em 0.18em;
+  padding: 0.04em 0.08em 0.08em;
 }
 
 /* Short phone viewports (iPhone with browser chrome visible): tighten the
@@ -6428,7 +6428,7 @@ html {
   background: transparent;
   font-family: var(--font-body);
   font-weight: 600;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.14em;
   transition:
     transform 360ms cubic-bezier(0.22, 0.61, 0.36, 1),
     box-shadow 360ms cubic-bezier(0.22, 0.61, 0.36, 1),
@@ -6476,15 +6476,8 @@ html {
   100% { opacity: 0; transform: translateX(120%); }
 }
 
-.hero-cta-group[data-hero-composed="true"] .hero-cta--primary .hero-cta__sheen {
-  animation: heroCtaSheenOnce 1050ms var(--ease-scene) 520ms 1;
-}
-.hero-cta-group[data-hero-composed="true"] .hero-cta--ghost .hero-cta__sheen {
-  animation: heroCtaSheenOnce 1050ms var(--ease-scene) 760ms 1;
-}
-.hero-cta-group[data-hero-composed="true"] .hero-cta--primary .hero-cta__arrow {
-  animation: heroArrowSettle 460ms var(--ease-scene) 980ms both;
-}
+/* The film is the opening motion. CTA sheen and arrow remain user-triggered
+   hover/focus feedback, not competing automatic animations. */
 @keyframes heroArrowSettle {
   from { transform: translateX(0); }
   to { transform: translateX(5px); }
@@ -6590,6 +6583,7 @@ html {
    Temporarily remove competing fixed controls rather than stacking them behind
    the dialog or obscuring conversion details. */
 html[data-cookie-consent-open="true"] [data-testid="mobile-reserve-bar"],
+html[data-cookie-consent-open="true"] [data-testid="whatsapp-support-button"],
 html[data-cookie-consent-open="true"] [data-testid="floating-actions"] {
   visibility: hidden;
   pointer-events: none;
@@ -6616,16 +6610,16 @@ html[data-cookie-consent-open="true"] [data-testid="floating-actions"] {
 /* Final Hero composition. These rules intentionally sit after the historical
    Hero generations above, making this the single active visual contract. */
 @keyframes heroApprovedReveal {
-  from { opacity: 0; transform: translateY(12px); filter: blur(2px); }
-  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 .hero-cinematic [data-hero-field="headlineLine1"] {
   opacity: 1;
-  animation: heroApprovedReveal 1450ms cubic-bezier(0.22, 1, 0.36, 1) 500ms both !important;
+  animation: heroApprovedReveal 1100ms cubic-bezier(0.22, 1, 0.36, 1) 180ms both !important;
 }
 .hero-cinematic [data-hero-field="headlineLine2"] {
   opacity: 1;
-  animation: heroApprovedReveal 1450ms cubic-bezier(0.22, 1, 0.36, 1) 1700ms both !important;
+  animation: heroApprovedReveal 1100ms cubic-bezier(0.22, 1, 0.36, 1) 720ms both !important;
 }
 .hero-cinematic .hero-cinematic-content {
   height: calc(100svh - 64px);
@@ -6640,8 +6634,8 @@ html[data-cookie-consent-open="true"] [data-testid="floating-actions"] {
 .hero-cinematic .hero-h1 {
   font-weight: 400;
   color: var(--gold-soft);
-  text-shadow: 0 1px 2px color-mix(in oklab, var(--charcoal-deep) 30%, transparent);
-  font-size: 2.125rem;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.42);
+  font-size: clamp(1.75rem, 8.7vw, 2.25rem);
   line-height: 1.16;
 }
 .hero-cinematic .hero-cinematic-composition {
@@ -6733,7 +6727,7 @@ html[data-cookie-consent-open="true"] [data-testid="floating-actions"] {
     transform: none;
   }
   .hero-cinematic .hero-cinematic-layout {
-    grid-template-rows: minmax(0, 1fr) auto minmax(4rem, 0.55fr) auto;
+    grid-template-rows: minmax(0, 0.85fr) auto minmax(4rem, 0.8fr) auto;
     padding-top: clamp(2.5rem, 6svh, 5rem);
     padding-bottom: max(3.5rem, calc(env(safe-area-inset-bottom) + 2.5rem));
   }
@@ -6766,21 +6760,36 @@ html[data-cookie-consent-open="true"] [data-testid="floating-actions"] {
   }
 }
 
-/* Shared public CTA family. Checkout semantics remain unchanged; this only
-   replaces the generic teal-block presentation with the editorial materials
-   used by the cinematic surfaces. */
+/* One matte material for public editorial links. Reserve the existing
+   interactive/workspace and transactional materials for their own controls.
+   The palette, contrast, gold arrow, focus and loading contracts stay intact. */
+:where(main[data-editorial-page], header) a.premium-cta:not(:where(form *, #book *, #reserve *, [role=dialog] *, [data-testid^="studio-v3"] *)) {
+  --premium-action-fill: var(--teal);
+  --premium-action-hover-fill: color-mix(in oklab, var(--teal) 88%, var(--charcoal-deep));
+  --premium-action-shadow: none;
+  --premium-action-hover-shadow: none;
+  --premium-action-sheen-display: none;
+}
+/* Matte surfaces must not suppress the keyboard focus indicator. */
+:where(main[data-editorial-page], header) a.premium-cta:not(:where(form *, #book *, #reserve *, [role=dialog] *, [data-testid^="studio-v3"] *)):focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 3px;
+}
+:where(main[data-editorial-page], header) a.premium-cta:not(:where(form *, #book *, #reserve *, [role=dialog] *, [data-testid^="studio-v3"] *)).premium-cta--dark:focus-visible {
+  outline-color: var(--gold-soft);
+}
 .premium-cta {
   border: 1px solid color-mix(in oklab, var(--gold) 62%, transparent);
-  box-shadow:
+  box-shadow: var(--premium-action-shadow,
     inset 0 1px 0 color-mix(in oklab, var(--gold-soft) 22%, transparent),
-    0 12px 30px -22px color-mix(in oklab, var(--charcoal-deep) 65%, transparent);
+    0 12px 30px -22px color-mix(in oklab, var(--charcoal-deep) 65%, transparent));
 }
 .premium-cta--primary {
-  background: linear-gradient(
+  background: var(--premium-action-fill, linear-gradient(
     180deg,
     color-mix(in oklab, var(--teal-2) 92%, var(--ivory)),
     color-mix(in oklab, var(--teal) 96%, var(--charcoal-deep))
-  );
+  ));
   color: color-mix(in oklab, var(--gold-soft) 58%, var(--ivory));
 }
 .premium-cta--ghost {
@@ -6798,15 +6807,15 @@ html[data-cookie-consent-open="true"] [data-testid="floating-actions"] {
 
 .premium-cta--primary:hover,
 .premium-cta--primary:focus-visible {
-  background: linear-gradient(
+  background: var(--premium-action-hover-fill, linear-gradient(
     180deg,
     color-mix(in oklab, var(--teal-2) 96%, var(--ivory)),
     color-mix(in oklab, var(--teal) 92%, var(--charcoal-deep))
-  );
+  ));
   border-color: var(--gold);
-  box-shadow:
+  box-shadow: var(--premium-action-hover-shadow,
     inset 0 1px 0 color-mix(in oklab, var(--gold-soft) 35%, transparent),
-    0 16px 34px -22px color-mix(in oklab, var(--gold) 48%, transparent);
+    0 16px 34px -22px color-mix(in oklab, var(--gold) 48%, transparent));
 }
 .premium-cta--ghost:hover,
 .premium-cta--ghost:focus-visible {
@@ -6821,6 +6830,7 @@ html[data-cookie-consent-open="true"] [data-testid="floating-actions"] {
 }
 
 .premium-cta__sheen {
+  display: var(--premium-action-sheen-display, block);
   background: linear-gradient(
     112deg,
     transparent 28%,
@@ -8951,7 +8961,8 @@ html.reveal-ready .home-energy #signatures .reveal-stagger .he-image-cinema {
   transform: none;
 }
 
-/* Floating help + scroll-to-top step aside over prices, booking and reviews. */
+/* Floating help and duplicate actions step aside over the opening film,
+   prices, booking and reviews. Existing quiet-zone observer owns visibility. */
 html[data-floating-quiet] [data-testid="whatsapp-support-button"],
 html[data-floating-quiet] [data-testid="floating-actions"] {
   opacity: 0;
@@ -9053,6 +9064,9 @@ html[data-floating-quiet] [data-testid="floating-actions"] {
   min-width: 0;
   white-space: normal;
   padding-block: 0.5rem;
+  font-size: 12px;
+  line-height: 1.35;
+  letter-spacing: 0.14em;
   box-sizing: border-box;
 }
 .hero-cinematic .hero-cta-pair .hero-cta__arrow { flex-shrink: 0; }
@@ -9313,24 +9327,24 @@ html[data-cookie-consent-open="true"] .home-energy > .hero-cinematic {
     }
   }
   .home-energy > .hero-cinematic .hero-cinematic-layout {
-    grid-template-rows: minmax(0, 1fr) auto minmax(12px, .42fr) auto;
+    grid-template-rows: minmax(0, .82fr) auto minmax(12px, 1fr) auto;
     padding-top: max(76px, calc(64px + env(safe-area-inset-top)));
-    padding-bottom: max(24px, calc(env(safe-area-inset-bottom) + 16px));
+    padding-bottom: max(88px, calc(env(safe-area-inset-bottom) + 48px));
   }
   /* Keep the pre-existing consent clearance when the notice is open; unlike
      a margin after the film this space stays inside the cinematic frame. */
   html[data-cookie-consent-open="true"] .home-energy > .hero-cinematic .hero-cinematic-layout {
-    padding-bottom: max(var(--cookie-banner-lift, 136px), calc(env(safe-area-inset-bottom) + 16px));
+    padding-bottom: max(calc(var(--cookie-banner-lift, 136px) + 16px), calc(env(safe-area-inset-bottom) + 16px));
   }
 }
 @media (max-width: 767px) and (max-height: 680px) {
   .home-energy > .hero-cinematic .hero-cinematic-layout {
-    grid-template-rows: minmax(0, 1fr) auto minmax(8px, .18fr) auto;
+    grid-template-rows: minmax(0, .72fr) auto minmax(8px, .65fr) auto;
     padding-top: max(72px, calc(64px + env(safe-area-inset-top)));
-    padding-bottom: max(16px, calc(env(safe-area-inset-bottom) + 8px));
+    padding-bottom: max(64px, calc(env(safe-area-inset-bottom) + 32px));
   }
   html[data-cookie-consent-open="true"] .home-energy > .hero-cinematic .hero-cinematic-layout {
-    padding-bottom: max(var(--cookie-banner-lift, 136px), calc(env(safe-area-inset-bottom) + 8px));
+    padding-bottom: max(calc(var(--cookie-banner-lift, 136px) + 8px), calc(env(safe-area-inset-bottom) + 8px));
   }
   html[data-cookie-consent-open="true"] .home-energy > .hero-cinematic .hero-h1 {
     font-size: clamp(26px, 7.5vw, 32px);

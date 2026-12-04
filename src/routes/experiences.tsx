@@ -237,7 +237,7 @@ function TourCard({
   const highlights = getSignatureCardHighlights(tour.id);
   return (
     <article
-      className="experience-editorial-card scene-item group flex min-w-0 flex-col overflow-hidden rounded-[4px] border border-[color:var(--border)] bg-[color:var(--ivory)] text-left shadow-[var(--shadow-card)]"
+      className="experience-editorial-card scene-item group flex min-w-0 flex-col overflow-hidden rounded-[4px] border border-[color:var(--border)] bg-[color:var(--ivory)] text-left"
       data-experience-position={featured ? "lead" : "collection"}
       aria-label={tour.title}
     >
