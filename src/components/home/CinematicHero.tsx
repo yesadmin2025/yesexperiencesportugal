@@ -1,15 +1,10 @@
 /**
  * Homepage hero — restored "One Breath" composition.
  *
- * The held coastal-road film is the dominant element. Copy lives in
- * separate vertical zones with real negative space between them:
- *   eyebrow  → open sky above the stanza
- *   stanza   → upper-middle, at the historical ~30vh position
- *   support  → its own breathing room below the stanza
- *   CTAs     → anchored low, as in the original composition
- *
- * The descriptor sits with the stanza; the journey link follows the two
- * main actions. Reduced motion and `?hero=last` render the final state.
+ * The held coastal-road film is the dominant element. Two distinct
+ * phrases share a centre axis; the matte action pair is available from
+ * first paint. The canonical opening score lives in styles.css.
+ * Reduced motion presents the settled composition without text animation.
  */
 
 import { useEffect, useRef, useState } from "react";
@@ -247,7 +242,6 @@ export function CinematicHero() {
           data-analytics-placement="hero"
         className="hero-cta hero-cta--primary group inline-flex min-h-[48px] min-w-0 items-center justify-center px-4 text-[12px] uppercase tracking-[0.14em] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--gold)] focus-visible:ring-offset-4 focus-visible:ring-offset-transparent sm:text-[12px]"
         >
-          <span className="hero-cta__sheen" aria-hidden="true" />
           <span className="relative z-10 inline-flex min-w-0 items-center justify-center gap-2.5 text-center">
             {HERO_COPY.primaryCta}
             {ARROW}
@@ -260,7 +254,6 @@ export function CinematicHero() {
           data-analytics-placement="hero"
           className="hero-cta hero-cta--ghost group inline-flex min-h-[48px] min-w-0 items-center justify-center px-4 text-[12px] uppercase tracking-[0.14em] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--gold)] focus-visible:ring-offset-4 focus-visible:ring-offset-transparent sm:text-[12px]"
         >
-          <span className="hero-cta__sheen" aria-hidden="true" />
           <span className="relative z-10 inline-flex min-w-0 items-center justify-center gap-2.5 text-center">{HERO_COPY.secondaryCta}{ARROW}</span>
         </Link>
         </div>

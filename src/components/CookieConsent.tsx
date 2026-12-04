@@ -240,7 +240,7 @@ export function CookieConsent() {
     >
       <div
         ref={cardRef}
-        className="cookie-consent-card pointer-events-auto mx-auto max-w-none overflow-hidden rounded-t-[8px] border-t border-[color:var(--charcoal)]/[0.1] bg-[color:var(--ivory)] shadow-[var(--shadow-elevated)] sm:max-w-[980px] sm:rounded-[6px] sm:border"
+        className="cookie-consent-card pointer-events-auto mx-auto max-w-none overflow-hidden rounded-t-[2px] border-t border-[color:var(--border)] bg-[color:var(--ivory)] shadow-sm sm:max-w-[980px] sm:rounded-[2px] sm:border"
       >
         <div
           data-cookie-card
