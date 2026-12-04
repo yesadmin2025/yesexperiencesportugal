@@ -1,0 +1,55 @@
+name: YES generate lightweight Local Stories index
+on:
+  push:
+    branches:
+      - perf/bundle-audit-20261204
+    paths:
+      - .github/workflows/yes-local-stories-index-once.yml
+permissions:
+  contents: write
+jobs:
+  generate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: b3e3aaba6a5635c77747728212649e89e8697acd
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - name: Project canonical content to an immutable metadata index
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          cat > scripts/generate-local-stories-index.ts <<'TS'
+          import { writeFileSync, readFileSync } from "node:fs";
+          import { LOCAL_STORIES_ARTICLES } from "../src/content/local-stories-articles";
+          const target = new URL("../src/content/local-stories-index.generated.json", import.meta.url);
+          const rows = LOCAL_STORIES_ARTICLES.map(({ slug, title, metaDescription, h1, eyebrow, standfirst, signatureSlug, plannerRegionIds, datePublished, dateModified, heroImage, heroImageAlt, relatedReads, sections }) => ({
+            slug, title, metaDescription, h1, eyebrow, standfirst, signatureSlug, plannerRegionIds, datePublished, dateModified, heroImage, heroImageAlt, relatedReads,
+            sections: sections.map(({ heading }) => ({ heading })),
+          }));
+          if (new Set(rows.map(({ slug }) => slug)).size !== rows.length) throw new Error("Duplicate Local Stories slug");
+          const output = JSON.stringify(rows) + "\n";
+          if (process.argv.includes("--check")) {
+            if (readFileSync(target, "utf8") !== output) throw new Error("Local Stories index stale; run bun scripts/generate-local-stories-index.ts");
+          } else {
+            writeFileSync(target, output);
+          }
+          console.log("YES_LOCAL_STORIES_INDEX", JSON.stringify({ count: rows.length, bytes: Buffer.byteLength(output) }));
+          TS
+          bun scripts/generate-local-stories-index.ts
+          bun scripts/generate-local-stories-index.ts --check
+          python - <<'PY'
+          import base64, hashlib, json, os, pathlib, subprocess
+          for name in ['scripts/generate-local-stories-index.ts','src/content/local-stories-index.generated.json']:
+              data=pathlib.Path(name).read_bytes()
+              sha=hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()
+              payload=json.dumps({'content':base64.b64encode(data).decode(),'encoding':'base64'})
+              response=json.loads(subprocess.check_output(['gh','api','--method','POST','repos/'+os.environ['GH_REPO']+'/git/blobs','--input','-'],input=payload.encode()))
+              assert response['sha']==sha
+              print('YES_INDEX_BLOB '+json.dumps({'path':name,'sha':sha,'bytes':len(data)}),flush=True)
+          PY
