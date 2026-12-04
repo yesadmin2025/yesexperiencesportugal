@@ -10,11 +10,11 @@ permissions:
 jobs:
   visual:
     runs-on: ubuntu-24.04
-    timeout-minutes: 18
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 851ee3d072cb8a52277e9396a290ff51cbbd4aa6
+          ref: 86810731480363ac396374291eba163c51437ed1
           persist-credentials: false
       - uses: oven-sh/setup-bun@v2
         with:
@@ -94,7 +94,56 @@ jobs:
           if(bad.length)process.exitCode=1;
           JS
           node .yes-hero-capture.mjs
-          PLAYWRIGHT_BASE_URL=http://127.0.0.1:8080 bunx playwright test e2e/hero-v4-reveal.spec.ts e2e/hero-cta-parity.spec.ts e2e/hero-cta-parity-tablet.spec.ts e2e/hero-fields-visibility.spec.ts
+          PLAYWRIGHT_BASE_URL=http://127.0.0.1:8080 bunx playwright test e2e/hero-v4-reveal.spec.ts e2e/hero-cta-parity.spec.ts e2e/hero-cta-parity-tablet.spec.ts e2e/hero-fields-visibility.spec.ts e2e/quiet-luxury-editorial.spec.ts
+          cat > .yes-editorial-capture.mjs <<'JS'
+          import { chromium, webkit } from 'playwright';
+          import { writeFileSync } from 'node:fs';
+          const rows=[];
+          const routes=[['home','/'],['experiences','/experiences'],['home-pt','/pt'],['experiences-pt','/pt/experiences'],['designer','/portugal-travel-designer'],['studio','/studio'],['signature','/tours/arrabida-wine-allinclusive']];
+          for(const [engine,launcher] of [['chromium',chromium],['webkit',webkit]]){
+            const browser=await launcher.launch({headless:true});
+            const sizes=engine==='chromium'?[[393,852],[1440,900]]:[[393,852]];
+            for(const [width,height] of sizes){
+              const ctx=await browser.newContext({viewport:{width,height},deviceScaleFactor:1,reducedMotion:'reduce'});
+              for(const [name,path] of routes){
+                const page=await ctx.newPage();
+                try{
+                  const response=await page.goto('http://127.0.0.1:8080'+path,{waitUntil:'domcontentloaded',timeout:60000});
+                  await page.locator('main').first().waitFor({state:'visible'});
+                  await page.evaluate(async()=>{await document.fonts.ready});
+                  const essential=page.getByRole('button',{name:/essential only|apenas essenciais/i}).first();
+                  if(await essential.isVisible())await essential.click();
+                  await page.waitForTimeout(500);
+                  const max=await page.evaluate(()=>document.documentElement.scrollHeight);
+                  for(let y=0;y<max;y+=Math.round(height*.8)){
+                    await page.evaluate(y=>window.scrollTo({top:y,behavior:'instant'}),y);
+                    await page.waitForTimeout(100);
+                  }
+                  await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
+                  await page.waitForTimeout(700);
+                  const data=await page.evaluate(()=>{
+                    const box=e=>{const r=e.getBoundingClientRect();return {w:r.width,h:r.height}};
+                    const cover=document.querySelector('#signatures .he-image-cinema,.experience-card-image');
+                    const primary=[...document.querySelectorAll('main[data-editorial-page] a.premium-cta--primary')].filter(e=>e.getBoundingClientRect().height>0&&!e.closest('form,#book,#reserve,[role=dialog]'));
+                    const photo=cover?.querySelector('img');
+                    const sections=[...document.querySelectorAll('#signatures,#builder,#multi-day')].map(e=>({id:e.id,top:getComputedStyle(e).paddingTop,bottom:getComputedStyle(e).paddingBottom}));
+                    return {documentWidth:document.documentElement.scrollWidth,documentHeight:document.documentElement.scrollHeight,heading:document.querySelector('main h1')?.textContent?.trim(),cover:cover&&box(cover),photoLoaded:photo?photo.complete&&photo.naturalWidth>0:null,actions:primary.length,matte:primary.filter(e=>getComputedStyle(e).backgroundImage==='none').length,sections};
+                  });
+                  rows.push({engine,width,height,name,status:response?.status(),...data});
+                  await page.screenshot({path:'.yes-hero-candidate/editorial-'+engine+'-'+width+'-'+name+'.png',fullPage:true,timeout:60000});
+                }catch(e){rows.push({engine,width,height,name,error:String(e)})}
+                await page.close();
+              }
+              await ctx.close();
+            }
+            await browser.close();
+          }
+          writeFileSync('.yes-hero-candidate/editorial-matrix.json',JSON.stringify(rows,null,2));
+          for(const row of rows)console.log('YES_EDITORIAL_MATRIX '+JSON.stringify(row));
+          const invalid=rows.filter(r=>r.error||r.status!==200||r.documentWidth>r.width+1||r.cover&&Math.abs(r.cover.w/r.cover.h-1.5)>.08||r.photoLoaded===false);
+          if(invalid.length)process.exitCode=1;
+          JS
+          node .yes-editorial-capture.mjs
       - name: Export candidate snapshots for deliberate visual review only
         if: success()
         env:
