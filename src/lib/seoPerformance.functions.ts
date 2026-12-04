@@ -1,6 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import { CONSOLIDATED_LOCAL_STORY_SLUGS } from "@/content/local-stories-articles";
+import { CONSOLIDATED_LOCAL_STORY_SLUGS } from "@/content/local-stories-policy";
 
 /**
  * Search performance + conversion reporting for the admin SEO monitor.

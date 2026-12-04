@@ -28,10 +28,9 @@ import { PLANNER_REGIONS } from "@/content/portugal-planner-map";
 import {
   consolidatedLocalStoryPath,
   consolidatedLocalStoryTarget,
-  getLocalStoryArticle,
   GUIDE_INLINE_BOOKING,
-  type LocalStoryArticle,
-} from "@/content/local-stories-articles";
+} from "@/content/local-stories-policy";
+import type { LocalStoryArticle } from "@/content/local-stories-articles";
 import { localStoryShareImage } from "@/content/local-story-share-images";
 import { ResponsiveEditorialImage } from "@/components/ui/ResponsiveEditorialImage";
 import troiaRuins from "@/assets/tours/troia-comporta/beach.jpg";
@@ -135,13 +134,15 @@ function articleImageUrl(article: LocalStoryArticle): string {
 }
 
 type LoaderData = {
+  article: LocalStoryArticle | null;
   dbPost: PublicJournalPost | null;
 };
 
 export const Route = createFileRoute("/local-stories/$slug")({
   loader: async ({ params }): Promise<LoaderData> => {
+    const { getLocalStoryArticle } = await import("@/content/local-stories-articles");
     const article = getLocalStoryArticle(params.slug);
-    if (article) return { dbPost: null };
+    if (article) return { article, dbPost: null };
 
     let post: PublicJournalPost | null = null;
     try {
@@ -151,11 +152,11 @@ export const Route = createFileRoute("/local-stories/$slug")({
     }
     if (!post) throw notFound();
 
-    return { dbPost: post };
+    return { article: null, dbPost: post };
   },
 
   head: ({ params, loaderData }) => {
-    const article = getLocalStoryArticle(params.slug);
+    const article = loaderData?.article;
 
     if (article) {
       const url = `${BASE}/local-stories/${params.slug}`;
@@ -301,9 +302,8 @@ export const Route = createFileRoute("/local-stories/$slug")({
 
 function Page() {
   useMarketingMotion();
-  const { slug } = Route.useParams();
-  const article = getLocalStoryArticle(slug);
   const loaderData = Route.useLoaderData();
+  const article = loaderData.article;
 
   if (article) return <StaticArticleView article={article} />;
 
