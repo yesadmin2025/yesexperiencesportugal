@@ -38,7 +38,8 @@ describe("homepage approved brand restoration", () => {
   });
 
   it("keeps the restored section within the YES surfaces", () => {
-    expect(fiveWays).toContain("bg-[color:var(--sand)]");
+    // Owner review Dec 4: keep the trust strip on the continuous ivory surface.
+    expect(fiveWays).toMatch(/home-quick-trust bg-\[color:var\(--ivory\)\]/);
     expect(fiveWays).toContain("py-3 md:py-4");
     expect(styles).not.toMatch(/\.five-ways-card[^}]*animation:[^}]*(bounce|pulse)/i);
   });
