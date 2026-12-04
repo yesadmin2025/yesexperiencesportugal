@@ -116,7 +116,7 @@ function ExperiencesPage() {
                   <Link
                     to="/tours/$tourId"
                     params={{ tourId: tour.id }}
-                    className="lift-layer-sm relative block mb-5 shadow-[0_10px_30px_-20px_rgba(46,46,46,0.25)] group-hover:shadow-[0_28px_55px_-22px_rgba(41,91,97,0.3)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--teal)] focus-visible:ring-offset-2"
+                    className="relative block overflow-hidden rounded-[4px] mb-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--teal)] focus-visible:ring-offset-2"
                     aria-label={`Abrir ${cardTitle}`}
                   >
                     <TourImage
@@ -124,13 +124,10 @@ function ExperiencesPage() {
                       alt={`${tour.title} — experiência privada de ${ptTheme(tour.theme).toLowerCase()} em ${tour.region}, Portugal`}
                       ratio="3/2"
                       focal={tour.focal ?? "50% 50%"}
-                      imgClassName="transition-transform duration-500 group-hover:scale-[1.025]"
-                    >
-                      <span className="absolute top-4 left-4 text-[12px] uppercase tracking-[0.16em] bg-[color:var(--ivory)]/90 text-[color:var(--teal)] px-3 py-1.5">
-                        {ptTheme(tour.theme)}
-                      </span>
-                    </TourImage>
+                      imgClassName="transition-transform duration-500 group-hover:scale-[1.02]"
+                    />
                   </Link>
+                  <p className="mb-2 text-[11px] uppercase tracking-[0.12em] font-medium text-[color:var(--teal)]">{ptTheme(tour.theme)}</p>
 
                   <Link
                     to="/tours/$tourId"
@@ -139,12 +136,12 @@ function ExperiencesPage() {
                   >
                     {cardTitle}
                   </Link>
-                  <p className="order-last mt-3 text-[14px] text-[color:var(--charcoal-soft)] leading-relaxed">
+                  <p className="mt-3 text-[14px] text-[color:var(--charcoal-soft)] leading-relaxed">
                      {getSignatureCardPromise(tour.id, "pt")}
                   </p>
 
                   {topHighlights.length > 0 && (
-                    <ul className="order-last mt-4 flex flex-col gap-1.5 text-[13px] leading-[1.55] text-[color:var(--charcoal)]">
+                    <ul className="mt-4 flex flex-col gap-1.5 text-[13px] leading-[1.55] text-[color:var(--charcoal)]">
                       {topHighlights.map((highlight: string) => (
                         <li key={highlight} className="flex items-start gap-2">
                           <span
@@ -172,7 +169,7 @@ function ExperiencesPage() {
                     </span>
                   </div>
 
-                  <div className="mt-4">
+                  <div className="mt-auto pt-5">
                     <p className="font-semibold text-[color:var(--charcoal)]">
                       A partir de <PriceEur amountEur={tour.priceFrom} role="from" /> por pessoa
                     </p>

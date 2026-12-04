@@ -6583,6 +6583,7 @@ html {
    Temporarily remove competing fixed controls rather than stacking them behind
    the dialog or obscuring conversion details. */
 html[data-cookie-consent-open="true"] [data-testid="mobile-reserve-bar"],
+html[data-cookie-consent-open="true"] [data-testid="whatsapp-support-button"],
 html[data-cookie-consent-open="true"] [data-testid="floating-actions"] {
   visibility: hidden;
   pointer-events: none;
@@ -6759,21 +6760,28 @@ html[data-cookie-consent-open="true"] [data-testid="floating-actions"] {
   }
 }
 
-/* Shared public CTA family. Checkout semantics remain unchanged; this only
-   replaces the generic teal-block presentation with the editorial materials
-   used by the cinematic surfaces. */
+/* One matte material for public editorial links. Reserve the existing
+   interactive/workspace and transactional materials for their own controls.
+   The palette, contrast, gold arrow, focus and loading contracts stay intact. */
+:where(main[data-editorial-page], header) a.premium-cta:not(:where(form *, #book *, #reserve *, [role=dialog] *, [data-testid^="studio-v3"] *)) {
+  --premium-action-fill: var(--teal);
+  --premium-action-hover-fill: color-mix(in oklab, var(--teal) 88%, var(--charcoal-deep));
+  --premium-action-shadow: none;
+  --premium-action-hover-shadow: none;
+  --premium-action-sheen-display: none;
+}
 .premium-cta {
   border: 1px solid color-mix(in oklab, var(--gold) 62%, transparent);
-  box-shadow:
+  box-shadow: var(--premium-action-shadow,
     inset 0 1px 0 color-mix(in oklab, var(--gold-soft) 22%, transparent),
-    0 12px 30px -22px color-mix(in oklab, var(--charcoal-deep) 65%, transparent);
+    0 12px 30px -22px color-mix(in oklab, var(--charcoal-deep) 65%, transparent));
 }
 .premium-cta--primary {
-  background: linear-gradient(
+  background: var(--premium-action-fill, linear-gradient(
     180deg,
     color-mix(in oklab, var(--teal-2) 92%, var(--ivory)),
     color-mix(in oklab, var(--teal) 96%, var(--charcoal-deep))
-  );
+  ));
   color: color-mix(in oklab, var(--gold-soft) 58%, var(--ivory));
 }
 .premium-cta--ghost {
@@ -6791,15 +6799,15 @@ html[data-cookie-consent-open="true"] [data-testid="floating-actions"] {
 
 .premium-cta--primary:hover,
 .premium-cta--primary:focus-visible {
-  background: linear-gradient(
+  background: var(--premium-action-hover-fill, linear-gradient(
     180deg,
     color-mix(in oklab, var(--teal-2) 96%, var(--ivory)),
     color-mix(in oklab, var(--teal) 92%, var(--charcoal-deep))
-  );
+  ));
   border-color: var(--gold);
-  box-shadow:
+  box-shadow: var(--premium-action-hover-shadow,
     inset 0 1px 0 color-mix(in oklab, var(--gold-soft) 35%, transparent),
-    0 16px 34px -22px color-mix(in oklab, var(--gold) 48%, transparent);
+    0 16px 34px -22px color-mix(in oklab, var(--gold) 48%, transparent));
 }
 .premium-cta--ghost:hover,
 .premium-cta--ghost:focus-visible {
@@ -6814,6 +6822,7 @@ html[data-cookie-consent-open="true"] [data-testid="floating-actions"] {
 }
 
 .premium-cta__sheen {
+  display: var(--premium-action-sheen-display, block);
   background: linear-gradient(
     112deg,
     transparent 28%,
@@ -8944,7 +8953,8 @@ html.reveal-ready .home-energy #signatures .reveal-stagger .he-image-cinema {
   transform: none;
 }
 
-/* Floating help + scroll-to-top step aside over prices, booking and reviews. */
+/* Floating help and duplicate actions step aside over the opening film,
+   prices, booking and reviews. Existing quiet-zone observer owns visibility. */
 html[data-floating-quiet] [data-testid="whatsapp-support-button"],
 html[data-floating-quiet] [data-testid="floating-actions"] {
   opacity: 0;
@@ -9046,6 +9056,9 @@ html[data-floating-quiet] [data-testid="floating-actions"] {
   min-width: 0;
   white-space: normal;
   padding-block: 0.5rem;
+  font-size: 12px;
+  line-height: 1.35;
+  letter-spacing: 0.14em;
   box-sizing: border-box;
 }
 .hero-cinematic .hero-cta-pair .hero-cta__arrow { flex-shrink: 0; }

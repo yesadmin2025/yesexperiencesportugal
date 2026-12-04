@@ -129,6 +129,7 @@ export function CinematicHero() {
     <section
       data-section="hero"
       data-hero-cinematic="true"
+      data-floating-quiet
       aria-label="YES Experiences Portugal"
       className="hero-cinematic relative w-full overflow-hidden bg-[color:var(--charcoal-deep,#1a1816)] md:mt-[84px] md:min-h-[calc(100svh-84px)] lg:mt-[96px] lg:min-h-[calc(100svh-96px)]"
     >
@@ -240,7 +241,7 @@ export function CinematicHero() {
           pointerEvents: "auto",
         }}
       >
-        <div className="hero-cta-pair grid w-full max-w-[232px] grid-cols-1 gap-3 sm:max-w-[480px] sm:grid-cols-2 sm:gap-4">
+        <div className="hero-cta-pair grid w-full max-w-[280px] grid-cols-1 gap-3 sm:max-w-[576px] sm:grid-cols-2 sm:gap-4">
         <Link
           to="/experiences"
           data-hero-field="primaryCta"

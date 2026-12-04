@@ -195,7 +195,7 @@ function PtHomePage() {
               <Link
                 to="/tours/$tourId"
                 params={{ tourId: t.id }}
-                className="lift-layer-sm relative block mb-5 shadow-[0_10px_30px_-20px_rgba(46,46,46,0.25)] group-hover:shadow-[0_28px_55px_-22px_rgba(41,91,97,0.3)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--teal)] focus-visible:ring-offset-2"
+                className="relative block overflow-hidden rounded-[4px] mb-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--teal)] focus-visible:ring-offset-2"
                 aria-label={`Abrir ${t.title}`}
               >
                 <TourImage
@@ -203,10 +203,10 @@ function PtHomePage() {
                   alt={`${t.title} — experiência privada em ${t.region}, Portugal`}
                   ratio="3/2"
                   focal={t.focal ?? "50% 50%"}
-                  imgClassName="group-hover:scale-105 transition-transform duration-700"
+                  imgClassName="group-hover:scale-[1.02] transition-transform duration-700"
                 />
               </Link>
-              <p className="text-xs uppercase tracking-[0.3em] text-[color:var(--charcoal)]">
+              <p className="text-[11px] uppercase tracking-[0.12em] font-medium text-[color:var(--teal)]">
                 {t.region}
               </p>
               <Link
