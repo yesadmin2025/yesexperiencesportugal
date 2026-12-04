@@ -57,6 +57,9 @@ test.describe("homepage conversion paths", () => {
   });
 
   test("keeps the first screen cinematic and trust handoff free of blank bands", async ({ page }, testInfo) => {
+    // Six full navigations each exercise the intentional 4.2s opening score.
+    // Preserve all geometry and opacity assertions; budget for the full loop.
+    test.setTimeout(90_000);
     await page.emulateMedia({ reducedMotion: "no-preference" });
     for (const [width, height] of [[320,568],[375,812],[390,844],[393,852],[414,896],[393,650]]) {
       await page.setViewportSize({ width, height });
