@@ -1,0 +1,102 @@
+name: YES Local Stories performance comparison
+on:
+  push:
+    branches:
+      - perf/bundle-audit-20261204
+    paths:
+      - .github/workflows/yes-local-stories-performance-once.yml
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: b3e3aaba6a5635c77747728212649e89e8697acd
+          path: before
+      - uses: actions/checkout@v4
+        with:
+          ref: 080f8cdce069ff8e996f928c0664ff9369b2413b
+          path: after
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - name: Install, validate and build identical environments
+        run: |
+          set -euo pipefail
+          for variant in before after; do
+            (
+              cd "$variant"
+              bun install --frozen-lockfile
+              if [ "$variant" = "after" ]; then
+                bun scripts/generate-local-stories-index.ts --check
+                bunx vitest run src/__tests__/local-stories-index-parity.test.ts src/__tests__/local-stories-body-links.test.tsx src/__tests__/local-stories-internal-links.test.ts src/__tests__/seo-meta-and-link-hygiene.test.ts src/__tests__/nationwide-stories-scope.test.ts src/__tests__/local-stories-no-hub-duplicates.test.ts
+              fi
+              bun run build
+            )
+          done
+      - name: Compare production entry and verify article bodies are deferred
+        run: |
+          python - <<'PY'
+          import pathlib,gzip,json
+          result={}
+          for variant in ['before','after']:
+              directory=pathlib.Path(variant)/'.output/public/assets'
+              files=list(directory.glob('*.js'))
+              entry=max(directory.glob('index-*.js'),key=lambda p:p.stat().st_size)
+              data=entry.read_bytes()
+              full='Cellars, not crowds'.encode()
+              result[variant]={'entry':entry.name,'bytes':len(data),'gzip':len(gzip.compress(data,mtime=0)),'chunks':len(files),'article_body_in_entry':b'Wine days are at their best in the cooler months.' in data}
+              print('YES_LOCAL_STORIES_BUNDLE '+json.dumps({variant:result[variant]}))
+          before,after=result['before'],result['after']
+          assert before['article_body_in_entry'], 'Expected full editorial prose in baseline common entry'
+          assert not after['article_body_in_entry'], 'Full prose still in common entry'
+          assert after['bytes'] < before['bytes'], 'No initial bundle reduction'
+          assert after['gzip'] < before['gzip'], 'No gzip reduction'
+          print('YES_LOCAL_STORIES_SAVINGS '+json.dumps({'raw_bytes':before['bytes']-after['bytes'],'gzip_bytes':before['gzip']-after['gzip']}))
+          pathlib.Path('bundle-comparison.json').write_text(json.dumps(result,indent=2))
+          PY
+      - name: Compare initial server-rendered content and redirects
+        run: |
+          set -euo pipefail
+          (cd before; PORT=8181 node .output/server/index.mjs > /tmp/yes-before.log 2>&1) &
+          (cd after; PORT=8182 node .output/server/index.mjs > /tmp/yes-after.log 2>&1) &
+          for port in 8181 8182; do
+            for i in $(seq 1 60); do
+              if curl -fsS --max-time 4 http://127.0.0.1:$port/ -o /dev/null; then break; fi
+              sleep 1
+            done
+          done
+          python - <<'PY'
+          import urllib.request,urllib.error,html,re,json
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*args,**kwargs): return None
+          opener=urllib.request.build_opener(NoRedirect())
+          paths=['/','/experiences','/studio','/local-stories','/local-stories/best-wine-tours-from-lisbon','/local-stories/troia-comporta-guide','/local-stories/best-travel-designer-in-portugal','/local-stories/wine-tours-lisbon','/local-stories/best-day-trips-from-lisbon','/sitemap.xml']
+          def get(port,path):
+              try: r=opener.open('http://127.0.0.1:'+str(port)+path,timeout=60)
+              except urllib.error.HTTPError as e: r=e
+              body=r.read().decode('utf-8')
+              def find(p):
+                  m=re.search(p,body,re.S|re.I)
+                  return html.unescape(re.sub('<[^>]+>','',m.group(1))).strip() if m else None
+              return {'status':r.code,'redirect':r.headers.get('Location'),'title':find(r'<title[^>]*>(.*?)</title>'),'h1':find(r'<h1[^>]*>(.*?)</h1>'),'canonical':find(r'<link[^>]*rel="canonical"[^>]*href="([^"]+)"'),'urls': sorted(re.findall(r'<loc>(.*?)</loc>',body)) if path=='/sitemap.xml' else None},body
+          for path in paths:
+              a,old=get(8181,path); b,new=get(8182,path)
+              print('YES_LOCAL_STORIES_SSR '+json.dumps({'path':path,'before':a,'after':b}))
+              assert a==b, 'SSR metadata/redirect mismatch '+path
+              assert b['status'] in (200,301,308), 'Unexpected status '+path
+              if path.startswith('/local-stories/') and b['status']==200:
+                  assert b['h1'], 'Missing article heading'
+                  assert 'application/ld+json' in new, 'Missing structured data'
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: yes-local-stories-comparison
+          path: |
+            bundle-comparison.json
+            /tmp/yes-before.log
+            /tmp/yes-after.log
