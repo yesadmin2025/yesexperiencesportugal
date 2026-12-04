@@ -1,0 +1,36 @@
+name: Import reviewed owner hero spacing snapshots (one-time)
+on:
+  pull_request:
+    branches: [main]
+    types: [synchronize]
+permissions:
+  actions: read
+  contents: write
+jobs:
+  import-reviewed-blobs:
+    if: github.event.pull_request.number == 114 && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'fix/editorial-consistency-owner-review-20261204'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Download exact reviewed visual artifact
+        run: gh run download 47350234525 --repo "$GITHUB_REPOSITORY" --name snapshot-diffs --dir /tmp/reviewed-hero
+      - name: Verify reviewed files and create immutable blobs only
+        run: |
+          python3 - <<'PY'
+          import base64, hashlib, json, os, pathlib, subprocess
+          expected = {
+              "hero-stanza-desktop-1440-chromium-actual.png": "dde18817f7717446727984673aff8483c5dea3835d79421f0e55bbe5f2edc128",
+              "hero-stanza-desktop-chromium-actual.png": "a8b6e2ed0e419c3f63654501c56bccd1c53fa161e9741ba7970011903c8d6947",
+              "hero-stanza-mobile-chromium-actual.png": "594a3aeaa9de85b0e7333db1e41c0dfd22f206084b5c6c57469fbcce2e5e403f",
+              "hero-stanza-tablet-chromium-actual.png": "9fa311c757d34f30897ddf58b6f695ed85f99d85b0aa67e2af6993096ca64eb6",
+          }
+          for filename, digest in expected.items():
+              files = list(pathlib.Path('/tmp/reviewed-hero').rglob(filename))
+              assert len(files) == 1, filename
+              data = files[0].read_bytes()
+              assert hashlib.sha256(data).hexdigest() == digest, filename
+              result = subprocess.check_output(['gh','api','--method','POST','repos/'+os.environ['GITHUB_REPOSITORY']+'/git/blobs','--input','-'],input=json.dumps({'content':base64.b64encode(data).decode(),'encoding':'base64'}).encode())
+              print('REVIEWED_HERO_BLOB',filename,json.loads(result)['sha'],flush=True)
+          PY
