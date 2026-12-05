@@ -1,0 +1,89 @@
+name: Generate reviewed responsive card candidate
+on:
+  push:
+    branches: [perf/card-images-20261205]
+    paths: ['.github/workflows/generate-card-candidate-once.yml']
+permissions:
+  contents: write
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - name: Generate the single intermediate width from verified originals
+        shell: bash
+        run: |
+          node --input-type=module <<'JS'
+          import { readFile, writeFile } from "node:fs/promises";
+          import { createHash } from "node:crypto";
+          import sharp from "sharp";
+          const manifest = JSON.parse(await readFile("src/content/tour-card-variants.json","utf8"));
+          const hash = b => createHash("sha1").update("blob "+b.length+"\0").update(b).digest("hex");
+          let before = 0, after = 0;
+          for (const source of manifest.sources) {
+            const original = await readFile(source.path);
+            if (hash(original) !== source.sha) throw new Error("Source changed: "+source.path);
+            const stem = "public/tour-card-variants/"+source.id+"-"+source.sha.slice(0,10);
+            const old = await readFile(stem+"-1200.webp");
+            const bytes = await sharp(original).autoOrient().resize({width:1024,withoutEnlargement:true}).webp({quality:82,effort:5}).toBuffer();
+            const meta = await sharp(bytes).metadata();
+            if (meta.format !== "webp" || meta.width !== 1024 || bytes.length >= old.length || bytes.length >= original.length) throw new Error("Invalid candidate: "+source.id);
+            await writeFile(stem+"-1024.webp",bytes);
+            before += old.length; after += bytes.length;
+            console.log("CARD_1024",source.id,hash(bytes),bytes.length,old.length);
+          }
+          console.log("CARD_CANDIDATE_TOTAL",before,after);
+          JS
+          git add public/tour-card-variants/*-1024.webp
+          test "$(git diff --cached --name-only | wc -l)" -eq 11
+          git diff --cached --stat
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Generate verified 1024px WebP card candidates"
+          git push origin HEAD:refs/heads/perf/card-images-20261205
+  live-read-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - run: bunx playwright install --with-deps chromium
+      - name: Public browser smoke without submitting reservations or payments
+        shell: bash
+        run: |
+          node --input-type=module <<'JS'
+          import { chromium } from "@playwright/test";
+          const browser = await chromium.launch({headless:true});
+          const base = "https://yesexperiencesportugal.com";
+          const paths = ["/","/experiences","/studio","/portugal-travel-designer","/tours/arrabida-wine-allinclusive","/tours/arrabida-wine-allinclusive/tailor","/corporate","/proposal-in-portugal","/local-stories","/about","/contact","/trade","/terms","/tours/azeitao-cheese","/pt/day-tours","/pt/experiences"];
+          try {
+            for (const width of [393,1440]) {
+              const context = await browser.newContext({viewport:{width,height:width===393?852:1000},deviceScaleFactor:width===393?2.75:1, reducedMotion:"reduce"});
+              // This probe navigates public pages only. No submit, booking, checkout or payment click.
+              // Prevent non-read HTTP methods from this diagnostic browser.
+              await context.route("**/*",route=>["GET","HEAD","OPTIONS"].includes(route.request().method())?route.continue():route.abort());
+              const page = await context.newPage();
+              for (const path of paths) {
+                const response = await page.goto(base+path,{waitUntil:"domcontentloaded",timeout:45000});
+                if (!response?.ok()) throw Error("HTTP failure "+path+" "+response?.status());
+                const h1 = await page.locator("main h1, h1").first().innerText({timeout:15000});
+                if (!h1.trim()) throw Error("No heading "+path);
+                const result = await page.evaluate(()=>({title:document.title,canonical:document.querySelector('link[rel="canonical"]')?.getAttribute("href"),horizontalOverflow:Math.max(0,document.documentElement.scrollWidth-window.innerWidth),images:[...document.querySelectorAll("main img")].slice(0,5).map(i=>({width:Math.round(i.getBoundingClientRect().width),currentSrc:i.currentSrc}))}));
+                console.log("LIVE_PUBLIC",width,path,JSON.stringify({status:response.status(),h1,...result}));
+              }
+              await page.goto(base+"/experiences",{waitUntil:"domcontentloaded"});
+              const tourLink = page.locator('a[href="/tours/arrabida-wine-allinclusive"]').first();
+              await tourLink.waitFor({state:"visible",timeout:15000});
+              await tourLink.click({timeout:15000});
+              await page.waitForURL(/\/tours\/arrabida-wine-allinclusive(?:[?#].*)?$/);
+              const reserve = page.getByText("Reserve this day",{exact:true}).first();
+              await reserve.waitFor({state:"visible",timeout:20000});
+              console.log("LIVE_BOOKING_ENTRY",width,"visible; no booking or payment submitted");
+              await context.close();
+            }
+          } finally { await browser.close(); }
+          JS
