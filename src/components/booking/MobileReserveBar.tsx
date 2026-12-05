@@ -83,7 +83,7 @@ export function MobileReserveBar({
           <div className="min-w-0 shrink-0 leading-tight">
             <span className="block text-[11px] uppercase tracking-[0.12em] text-[color:var(--charcoal-soft)]">
               From
-            </span>
+            </span>{" "}
             <span className="serif block text-[22px] font-medium text-[color:var(--charcoal)]">
               <PriceEur amountEur={priceFrom} role="from" />
             </span>

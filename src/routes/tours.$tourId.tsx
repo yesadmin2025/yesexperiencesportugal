@@ -509,10 +509,10 @@ function TourHero({
               <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
                 <span className="text-[12px] uppercase tracking-[0.12em] text-[color:var(--charcoal-soft)]">
                   From
-                </span>
+                </span>{" "}
                 <span className="serif text-[24px] sm:text-[28px] leading-none font-semibold text-[color:var(--charcoal)]">
                   <PriceEur amountEur={(tour as { priceFrom: number }).priceFrom} role="from" />
-                </span>
+                </span>{" "}
                 <span className="text-[12px] uppercase tracking-[0.12em] text-[color:var(--charcoal-soft)]">
                   per person <PriceQualifier />
                 </span>

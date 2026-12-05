@@ -6615,8 +6615,8 @@ html[data-cookie-consent-open="true"] [data-testid="floating-actions"] {
    containing H1: multiplying two opacity timelines made mobile feel abrupt.
    The film can play or fall back to its poster without changing this score. */
 @keyframes heroApprovedReveal {
-  from { opacity: 0; transform: translate3d(0, 10px, 0); }
-  to { opacity: 1; transform: translate3d(0, 0, 0); }
+  from { opacity: 0; transform: translate3d(-6px, 0, 0); clip-path: inset(-0.25em 100% -0.25em -0.25em); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); clip-path: inset(-0.25em); }
 }
 .hero-cinematic {
   --hero-phrase-duration: 1400ms;
@@ -6670,16 +6670,19 @@ html[data-cookie-consent-open="true"] [data-testid="floating-actions"] {
 }
 .hero-cinematic .hero-cta-group {
   gap: 12px;
-  animation: heroActionSettle 800ms var(--hero-opening-ease) 4200ms both;
+  /* The action pair enters after the second line settles. Its layout is
+     reserved throughout; the keyboard can reveal it immediately. */
+  animation: heroActionSettle 900ms var(--hero-opening-ease) 4200ms both;
 }
 @keyframes heroActionSettle {
-  from { opacity: .94; }
-  to { opacity: 1; }
+  from { opacity: 0; pointer-events: none; }
+  to { opacity: 1; pointer-events: auto; }
 }
 .hero-cinematic .hero-cta-group:focus-within {
   animation: none;
   opacity: 1;
   transform: none;
+  pointer-events: auto;
 }
 /* Keep the original full-height button silhouette. */
 .hero-cinematic .hero-cta::before {

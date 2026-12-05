@@ -137,7 +137,7 @@ function ExperiencesPage() {
                   >
                     {cardTitle}
                   </Link>
-                  <p className="mt-3 text-[14px] text-[color:var(--charcoal-soft)] leading-relaxed">
+                  <p className="mt-3 editorial-product-card-copy text-[color:var(--charcoal-soft)]">
                      {getSignatureCardPromise(tour.id, "pt")}
                   </p>
 

@@ -152,7 +152,7 @@ function ExperiencesPage() {
           <SectionTitle as="h1" size="anchor" spacing="loose" className="signature-collection-heading [&>span]:block">
             Designed by us. <SectionTitle.Em>Made personal by you.</SectionTitle.Em>
           </SectionTitle>
-          <p className="mt-3 max-w-[52ch] mx-auto sm:min-h-[calc(3*1.65em)] text-[15px] md:text-[16px] leading-[1.65] text-[color:var(--charcoal-soft)]">
+          <p className="mt-[var(--editorial-title-copy-gap)] max-w-[52ch] mx-auto sm:min-h-[calc(3*1.65em)] text-[length:var(--editorial-body-size)] leading-[1.65] text-[color:var(--charcoal-soft)]">
             Our private Signature Experiences are designed locally. Choose the original itinerary or tailor selected details to make it yours.
           </p>
           <div className="mt-4 flex justify-center">
@@ -385,7 +385,7 @@ function CtaStrip() {
               None of these feels{" "}
               <SectionTitle.Em>quite right?</SectionTitle.Em>
             </SectionTitle>
-            <p className="mt-3 text-[15px] md:text-[16px] leading-[1.65] text-[color:var(--charcoal-soft)] max-w-lg">
+            <p className="mt-[var(--editorial-title-copy-gap)] text-[length:var(--editorial-body-size)] leading-[1.65] text-[color:var(--charcoal-soft)] max-w-lg">
               Design your own private day in the YES Experience Studio and confirm it instantly.
             </p>
             <p className="mt-3 text-[13px] leading-relaxed text-[color:var(--charcoal-soft)]">

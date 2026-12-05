@@ -161,7 +161,7 @@ export const SIGNATURE_SEO: Record<string, SignatureSeoEntry> = {
     h1: "Private Alentejo talha wine and Roman heritage tour",
     opening: "Explore São Cucufate's Roman ruins and Alentejo's clay-amphora wine tradition with a family cellar on a private inland day from Lisbon.",
     description:
-      "Rural Alentejo from Lisbon: São Cucufate Roman ruins, clay-amphora talha wine, a family cellar tasting and local lunch. Private day with hotel pickup.",
+      "Private Vinho de Talha tour from Lisbon: São Cucufate Roman ruins, family cellar, clay-amphora wine tastings and traditional local lunch included.",
     ogTitle: "Private Roman Heritage & Alentejo Wine Tour",
     ogDescription:
       "Follow 2,000 years of Alentejo wine through Roman ruins, clay talhas, a family cellar and a whitewashed village.",
