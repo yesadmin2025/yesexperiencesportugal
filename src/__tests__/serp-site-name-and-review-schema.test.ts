@@ -103,10 +103,10 @@ describe("brand-critical SERP snippets", () => {
   it("homepage title and description are locked", () => {
     const home = read("src/routes/index.tsx");
     expect(home).toContain(
-      '"YES Experiences Portugal | Travel Designer & Studio"',
+      '"YES Experiences Portugal | Private Tours & Travel Designer"',
     );
     expect(home).toContain(
-      "Discover private Signature Experiences, YES Experience Studio, Travel Designer journeys, Proposals & Celebrations, and Corporate & Groups across Portugal.",
+      "Private tours in Portugal, Signature Experiences, YES Experience Studio, Travel Designer journeys, Proposals & Celebrations, and Corporate & Groups.",
     );
   });
 
@@ -163,10 +163,10 @@ describe("brand-critical SERP snippets", () => {
 });
 
 describe("brand identity and structured homepage FAQ parity", () => {
-  it("keeps the brand's Experience Studio and Travel Designer visible in metadata", () => {
+  it("keeps private-tour search intent and the brand's Experience Studio and Travel Designer in metadata", () => {
     const home = read("src/routes/index.tsx");
     const about = read("src/routes/about.tsx");
-    expect(home).toContain("YES Experiences Portugal | Travel Designer & Studio");
+    expect(home).toContain("YES Experiences Portugal | Private Tours & Travel Designer");
     expect(home).toContain("YES Experience Studio");
     // Homepage metadata names the three primary ways to buy; secondary paths stay on-page.
     for (const service of ["Signature", "Experience Studio", "Travel Designer"]) {

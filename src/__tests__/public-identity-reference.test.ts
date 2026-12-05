@@ -13,8 +13,19 @@ describe("Public identity reference consistency", () => {
     expect(robots).toContain("Former website domain: yesexperiences.pt");
   });
   it("matches the canonical public identity reference links", () => {
-    for (const url of [SOCIAL.google, SOCIAL.tripadvisor, SOCIAL.visitportugal]) {
+    for (const url of [SOCIAL.google, SOCIAL.tripadvisor, SOCIAL.visitportugal, SOCIAL.trustindex]) {
       expect(llms).toContain(url);
+    }
+  });
+  it("provides direct commercial routes and explains review provenance", () => {
+    expect(llms).toContain("private tours from Lisbon and across Portugal");
+    for (const path of ["/experiences", "/studio", "/portugal-travel-designer", "/lisbon-wine-tours", "/lisbon-private-tours"]) {
+      expect(llms).toContain(`https://yesexperiencesportugal.com${path})`);
+    }
+    expect(llms).toContain("Trustindex is an aggregate collection");
+    for (const path of ["src/routes/reviews.tsx", "src/routes/pt.reviews.tsx"]) {
+      const page = readFileSync(resolve(process.cwd(), path), "utf8");
+      for (const source of ["SOCIAL.google", "SOCIAL.tripadvisor", "SOCIAL.trustindex"]) expect(page).toContain(source);
     }
   });
   it("does not override the shared crawler restrictions", () => {

@@ -62,10 +62,10 @@ const LIVE_REVIEW_FALLBACK_TOURS = [
  * dedicated landing pages own Lisbon and day-trip search intent.
  */
 const HOME_SEO_TITLE =
-  "YES Experiences Portugal | Travel Designer & Studio";
+  "YES Experiences Portugal | Private Tours & Travel Designer";
 const HOME_SEO_SOCIAL_TITLE = HOME_SEO_TITLE;
 const HOME_SEO_DESCRIPTION =
-  "Discover private Signature Experiences, YES Experience Studio, Travel Designer journeys, Proposals & Celebrations, and Corporate & Groups across Portugal.";
+  "Private tours in Portugal, Signature Experiences, YES Experience Studio, Travel Designer journeys, Proposals & Celebrations, and Corporate & Groups.";
 
 
 /** Homepage Journal row — three evergreen Local Stories guides.

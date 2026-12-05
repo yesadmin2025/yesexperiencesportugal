@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { SOCIAL } from "../src/config/business-nap";
 
 const canonicalHref = (path: string) => `https://yesexperiencesportugal.com${path}`;
 
@@ -59,6 +60,8 @@ test.describe("SEO conversion and index-quality guardrails", () => {
       await expect(page.locator("h1")).toContainText("YES Experiences Portugal");
       await expect(page).toHaveTitle(/YES Experiences Portugal/);
       const sources = page.getByTestId("review-source-context");
+      await expect(sources.getByRole("link", { name: "Tripadvisor", exact: true })).toHaveAttribute("href", SOCIAL.tripadvisor);
+      await expect(sources.getByRole("link", { name: "Google", exact: true })).toHaveAttribute("href", SOCIAL.google);
       await expect(sources.getByRole("link", { name: "Trustindex" })).toHaveAttribute("href", "https://www.trustindex.io/reviews/yesexperiencesportugal.com");
       await expect(sources.getByRole("link", { name: "VisitPortugal" })).toHaveAttribute("href", "https://www.visitportugal.com/en/content/yesexperiences-portugal");
       await expect(sources.locator('a[href="' + (path.startsWith("/pt") ? "/pt/about" : "/about") + '"]')).toBeVisible();

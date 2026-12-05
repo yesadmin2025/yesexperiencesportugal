@@ -131,8 +131,9 @@ function ReviewsPage() {
               </p>
             )}
             <p className="page-header-secondary mt-4 font-sans text-[12.5px] text-[color:var(--charcoal-soft)]" data-testid="review-source-context">
-              Consulte opiniões selecionadas por experiência e a coleção mais abrangente de avaliações no{" "}
-              <a href={SOCIAL.trustindex} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 text-[color:var(--teal)]">Trustindex</a>.
+              Consulte opiniões selecionadas por experiência. Para as classificações e totais atuais de cada plataforma, visite os perfis originais no{" "}
+              <a href={SOCIAL.tripadvisor} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 text-[color:var(--teal)]">Tripadvisor</a>{" "}e no{" "}<a href={SOCIAL.google} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 text-[color:var(--teal)]">Google</a>{" "}, ou a coleção mais abrangente no{" "}
+              <a href={SOCIAL.trustindex} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 text-[color:var(--teal)]">Trustindex</a>. As coleções podem incluir as mesmas avaliações.
               {" "}Conheça <Link to="/pt/about" className="underline underline-offset-4 text-[color:var(--teal)]">a nossa equipa local</Link> e a ficha turística no{" "}
               <a href={SOCIAL.visitportugal} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 text-[color:var(--teal)]">VisitPortugal</a>.
             </p>

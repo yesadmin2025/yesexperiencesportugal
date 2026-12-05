@@ -174,8 +174,9 @@ function ReviewsPage() {
               </p>
             </Scene>
             <p className="mt-4 text-sm leading-relaxed text-[color:var(--charcoal-soft)]" data-testid="review-source-context">
-              Explore selected guest feedback by experience, or read the wider review collection on{" "}
-              <a href={SOCIAL.trustindex} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 text-[color:var(--teal)]">Trustindex</a>.
+              Explore selected guest feedback by experience. For current platform-specific ratings and totals, visit the original{" "}
+              <a href={SOCIAL.tripadvisor} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 text-[color:var(--teal)]">Tripadvisor</a>{" "}and{" "}<a href={SOCIAL.google} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 text-[color:var(--teal)]">Google</a>{" "}review profiles, or browse the wider collection on{" "}
+              <a href={SOCIAL.trustindex} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 text-[color:var(--teal)]">Trustindex</a>. The collections can overlap.
               {" "}Learn more <Link to="/about" className="underline underline-offset-4 text-[color:var(--teal)]">about our local team</Link> and find our tourism listing on{" "}
               <a href={SOCIAL.visitportugal} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 text-[color:var(--teal)]">VisitPortugal</a>.
             </p>
