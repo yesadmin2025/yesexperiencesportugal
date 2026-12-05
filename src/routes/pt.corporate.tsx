@@ -192,7 +192,7 @@ function CorporatePage() {
                 <dt className="font-display font-semibold text-[1.05rem] md:text-[1.15rem] text-[color:var(--charcoal)] mb-3">
                   {f.q}
                 </dt>
-                <dd className="text-[15px] md:text-[16px] text-[color:var(--charcoal-soft)] leading-[1.75]">
+                <dd className="text-[length:var(--editorial-body-size)] text-[color:var(--charcoal-soft)] leading-[1.75]">
                   {f.a}
                 </dd>
               </div>

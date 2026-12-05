@@ -879,7 +879,7 @@ export const signatureTours: SignatureTour[] = [
       "Culture lovers who hate tourist queues",
       "Travelers with limited time who want depth, not a rush",
     ],
-    notes: ["Palace interior tickets are optional — your guide books them on request."],
+    notes: ["Choose one palace ticket with the Colares wine visit and tasting, or two palace tickets per person. Palace choice depends on availability."],
     img: imgSintraCascaisHero,
     focal: "50% 45%",
     gallery: [imgSintraEstates, imgSintraCabo, imgSintraCascais2, imgSintraExtra],
@@ -1379,7 +1379,7 @@ export const signatureTours: SignatureTour[] = [
       "History travelers chasing the Roman wine story",
     ],
     notes: [
-      "It's a long day (10–12h) — Vidigueira is ~2h south of Lisbon. The drive is the price of the silence at the other end.",
+      "Allow time for the journey into the Alentejo; Vidigueira is around two hours from Lisbon by road.",
       "The river-beach stop is seasonal — your guide swaps it for an extra winery in winter.",
     ],
     img: imgRomanHero,

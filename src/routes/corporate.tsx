@@ -170,7 +170,7 @@ function FormatCard({ format }: { format: (typeof FORMATS)[number] }) {
         aria-hidden="true"
         className="text-[color:var(--gold-deep,var(--gold))]"
       />
-       <h3 className="serif mt-4 text-[24px] leading-[1.08] text-[color:var(--charcoal)] md:text-[26px]">
+       <h3 className="font-serif mt-4 text-[length:var(--editorial-card-heading-size)] leading-[var(--editorial-card-heading-leading)] font-medium text-[color:var(--charcoal)]">
         {format.title}
       </h3>
       <p className="mt-3 text-[15px] md:text-[16px] leading-[1.75] text-[color:var(--charcoal-soft)]">
@@ -275,7 +275,7 @@ function CorporatePage() {
               An executive off-site and a 100-person incentive should never feel like the same
               program enlarged or reduced.
             </p>
-            <p className="mt-5 text-[15px] md:text-[16px] leading-[1.8] text-[color:var(--charcoal-soft)]">
+            <p className="mt-5 text-[length:var(--editorial-body-size)] leading-[1.75] text-[color:var(--charcoal-soft)]">
               Team-building days, incentives, retreats, executive off-sites, client hosting and
               company celebrations, each designed around the people, objective and pace of the
               group, with real timings and suitable venues.
@@ -304,11 +304,11 @@ function CorporatePage() {
             <SectionTitle size="compact" spacing="loose">
               Local knowledge, <SectionTitle.Em>across the country.</SectionTitle.Em>
             </SectionTitle>
-            <p className="mt-5 text-[15px] md:text-[16px] leading-[1.8] text-[color:var(--charcoal-soft)]">
+            <p className="mt-5 text-[length:var(--editorial-body-size)] leading-[1.75] text-[color:var(--charcoal-soft)]">
               We operate across Portugal, balancing well-known highlights with the producers,
               landscapes and traditions that give each region its character.
             </p>
-            <p className="mt-5 text-[15px] md:text-[16px] leading-[1.8] text-[color:var(--charcoal-soft)]">
+            <p className="mt-5 text-[length:var(--editorial-body-size)] leading-[1.75] text-[color:var(--charcoal-soft)]">
               Wine estates, coastal settings, historic towns, boats, workshops, gastronomy, outdoor
               challenges and private venues are selected according to the group, not taken from a
               fixed corporate catalog. Many draw on the same ground as our{" "}
@@ -465,7 +465,7 @@ function CorporatePage() {
             <SectionTitle size="compact" spacing="loose">
               Tell us about <SectionTitle.Em>your group.</SectionTitle.Em>
             </SectionTitle>
-            <p className="mt-5 text-[15px] md:text-[16px] leading-[1.8] text-[color:var(--charcoal-soft)]">
+            <p className="mt-5 text-[length:var(--editorial-body-size)] leading-[1.75] text-[color:var(--charcoal-soft)]">
               Share the group size, dates, objectives and the kind of experience you want to create.
               We will shape a realistic proposal around the people, purpose and place.
             </p>

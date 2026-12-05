@@ -133,3 +133,20 @@ describe("Wine intent split contract", () => {
     expect(guideText).not.toMatch(/guaranteed wineries|wineries are guaranteed|guaranteed winery/i);
   });
 });
+
+
+describe("Signature editorial accuracy and intent", () => {
+  it("keeps the Sintra ticket package and Roman day notes consistent with the canonical product", () => {
+    const sintra = signatureTours.find((tour) => tour.id === "sintra-cascais");
+    const roman = signatureTours.find((tour) => tour.id === "roman-heritage-alentejo");
+    expect(sintra?.notes?.join(" ")).toContain("or two palace tickets per person");
+    expect(sintra?.notes?.join(" ")).not.toContain("tickets are optional");
+    expect(roman?.durationHours).toBe("8–9h");
+    expect(roman?.notes?.join(" ")).not.toContain("10–12h");
+  });
+  it("exposes the distinctive Talha wine intent and links the wine-focused Signature", () => {
+    expect(SIGNATURE_SEO["roman-heritage-alentejo"].description).toContain("Private Vinho de Talha");
+    const source = readFileSync("src/components/tours/TourContextLinks.tsx", "utf8");
+    expect(source.match(/const WINE_TOUR_IDS = new Set\(\[([^\]]+)\]\)/)?.[1]).toContain('"roman-heritage-alentejo"');
+  });
+});

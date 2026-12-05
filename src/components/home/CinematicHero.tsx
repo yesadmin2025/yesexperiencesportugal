@@ -230,7 +230,8 @@ export function CinematicHero() {
         data-hero-composed="true"
         style={{
           opacity: 1,
-          // Actions remain interactive throughout the cinematic reveal.
+          // Default action state; the opening score reveals the pair and
+          // focus-within makes it immediately available to keyboard users.
           pointerEvents: "auto",
         }}
       >

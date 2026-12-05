@@ -161,7 +161,7 @@ function Page() {
               The Portugal <SectionTitle.Em>we travel ourselves</SectionTitle.Em>
             </SectionTitle>
           </div>
-          <p className="page-header-support scene-body mt-6 max-w-xl mx-auto text-[15px] md:text-[17px] text-[color:var(--charcoal-soft)]">
+          <p className="page-header-support scene-body mt-[var(--editorial-title-copy-gap)] max-w-xl mx-auto text-[length:var(--editorial-body-size)] text-[color:var(--charcoal-soft)]">
             Notes from the road — written by the locals who design our private experiences.
           </p>
         </div>

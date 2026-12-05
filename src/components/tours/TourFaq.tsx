@@ -4,7 +4,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { Eyebrow } from "@/components/ui/Eyebrow";
+import { SectionTitle } from "@/components/ui/SectionTitle";
 import { getFaqForTour } from "@/content/seo-faq";
 
 /**
@@ -28,15 +28,9 @@ export function TourFaq({ tourId }: { tourId: string }) {
     >
       <div className="container-x max-w-3xl">
         <div className="text-center">
-          <Eyebrow flank>Before you book</Eyebrow>
-          <h2
-            id="tour-faq-title"
-            className="serif mt-4 text-[1.6rem] sm:text-[1.9rem] md:text-[2.2rem] leading-[1.1] tracking-[-0.018em] text-[color:var(--charcoal)] font-medium"
-          >
-            A few things,{" "}
-            <span className="italic font-normal text-[color:var(--teal)]">before you decide.</span>
-          </h2>
-          <div className="gold-divider mt-6 mx-auto w-20" />
+          <SectionTitle id="tour-faq-title" className="mt-0">
+            A few things before you decide.
+          </SectionTitle>
         </div>
 
         <Accordion
@@ -51,10 +45,10 @@ export function TourFaq({ tourId }: { tourId: string }) {
               value={`item-${i}`}
               className="group relative border border-[color:var(--border)] hover:border-[color:var(--teal)]/40 bg-[color:var(--ivory)]/80 transition-colors duration-200 [&[data-state=open]]:border-[color:var(--teal)]/55 [&[data-state=open]]:shadow-[var(--shadow-card)]"
             >
-              <AccordionTrigger className="px-5 md:px-6 py-4 md:py-5 text-left text-[15px] md:text-[17px] serif text-[color:var(--charcoal)] hover:no-underline hover:text-[color:var(--teal)] transition-colors duration-200 [&[data-state=open]]:text-[color:var(--teal)]">
+              <AccordionTrigger className="px-5 md:px-6 py-4 md:py-5 text-left min-h-[48px] font-sans font-medium text-[length:var(--editorial-faq-size)] text-[color:var(--charcoal)] hover:no-underline hover:text-[color:var(--teal)] transition-colors duration-200 [&[data-state=open]]:text-[color:var(--teal)]">
                 {item.q}
               </AccordionTrigger>
-              <AccordionContent className="px-5 md:px-6 pb-5 md:pb-6 pt-0 text-[14.5px] md:text-[15px] leading-[1.65] text-[color:var(--charcoal)]">
+              <AccordionContent className="px-5 md:px-6 pb-5 md:pb-6 pt-0 editorial-faq-answer text-[length:var(--editorial-faq-size)] leading-[1.65] text-[color:var(--charcoal)]">
                 {item.a}
               </AccordionContent>
             </AccordionItem>

@@ -170,7 +170,7 @@ export function ProposalInPortugalPage() {
                   <p className="mt-4 font-serif italic text-[1.1rem] md:text-[1.2rem] text-[color:var(--teal)] leading-snug">
                     {b.emotional}
                   </p>
-                  <p className="mt-4 text-[15px] md:text-[16px] text-[color:var(--charcoal-soft)] leading-[1.65]">
+                  <p className="mt-4 text-[length:var(--editorial-body-size)] text-[color:var(--charcoal-soft)] leading-[1.65]">
                     {b.practical}
                   </p>
                   <div className="mt-5 pl-4 border-l-2 border-[color:var(--border)] text-sm text-[color:var(--charcoal-soft)] leading-relaxed">
@@ -232,7 +232,7 @@ export function ProposalInPortugalPage() {
                  <dt className="font-display mb-3 text-[24px] font-medium leading-[1.08] text-[color:var(--charcoal)] md:text-[26px]">
                   {f.q}
                 </dt>
-                <dd className="text-[15px] md:text-[16px] text-[color:var(--charcoal-soft)] leading-[1.75]">
+                <dd className="text-[length:var(--editorial-body-size)] text-[color:var(--charcoal-soft)] leading-[1.75]">
                   {f.a}
                 </dd>
               </div>
