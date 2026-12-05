@@ -98,8 +98,9 @@ export function useImportedTourImages() {
     return (
       tour: (typeof signatureTours)[number],
       size: CardSize = "md",
+      sizes: string = SIZES[size],
     ): { src: string; srcSet?: string; sizes?: string } => {
-      const bundled = bundledTourCardImage(tour.img, SIZES[size]);
+      const bundled = bundledTourCardImage(tour.img, sizes);
       // Committed, versioned WebP assets are stable in both server and
       // client builds. Prefer them from the initial HTML; retain the
       // hydration guard for remote/imported images without local variants.
@@ -114,7 +115,7 @@ export function useImportedTourImages() {
       return {
         src: proxied(live, scaleForQuality(CARD_WIDTHS[size], quality)),
         srcSet,
-        sizes: SIZES[size],
+        sizes,
       };
     };
   }, [byUrl, quality, hydrated]);

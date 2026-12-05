@@ -223,7 +223,7 @@ test("all committed Signature cover variants are valid and served as WebP", asyn
     sources: Array<{ id: string; path: string; sha: string }>;
   };
   expect(manifest.sources).toHaveLength(11);
-  expect(manifest.widths).toEqual([480, 800, 1200]);
+  expect(manifest.widths).toEqual([480, 800, 1024, 1200]);
   for (const source of manifest.sources) {
     const original = readFileSync(source.path);
     const hash = createHash("sha1").update("blob " + original.length + "\0").update(original).digest("hex");
@@ -253,5 +253,26 @@ for (const path of ["/", "/experiences"]) {
       img.complete && img.naturalWidth > 0 && !img.currentSrc.includes("/tour-card-variants/") &&
       img.currentSrc === img.src
     ), { timeout: 15_000 }).toBe(true);
+  });
+}
+
+
+// Keep actual card slots and responsive hints aligned, with fresh browser
+// contexts so a cached large image cannot hide a candidate-selection issue.
+for (const path of ["/experiences", "/pt/experiences"]) {
+  test("intermediate WebP matches the mobile collection slot: " + path, async ({ browser, baseURL }) => {
+    test.setTimeout(60_000);
+    const context = await browser.newContext({ baseURL, viewport: { width: 393, height: 852 }, deviceScaleFactor: 2.75, reducedMotion: "reduce" });
+    try {
+      const page = await context.newPage();
+      await page.goto(path, { waitUntil: "domcontentloaded" });
+      const cover = page.locator('main img[srcset*="/tour-card-variants/"]').first();
+      await cover.scrollIntoViewIfNeeded();
+      await expect.poll(() => cover.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0), { timeout: 15_000 }).toBe(true);
+      const info = await cover.evaluate((img: HTMLImageElement) => ({ width: img.getBoundingClientRect().width, url: img.currentSrc, dpr: devicePixelRatio }));
+      expect(info.width * info.dpr).toBeGreaterThan(800);
+      expect(info.width * info.dpr).toBeLessThanOrEqual(1024);
+      expect(info.url).toMatch(/-1024\.webp$/);
+    } finally { await context.close(); }
   });
 }
