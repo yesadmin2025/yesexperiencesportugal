@@ -9,6 +9,7 @@ import { SiteBreadcrumbs } from "@/components/SiteBreadcrumbs";
 import { signatureTours, publicSignatureTours, type SignatureTour } from "@/data/signatureTours";
 import { getTourContent, signatureDurationLabel } from "@/lib/tourContent";
 import { useImportedTourImages } from "@/hooks/use-imported-tour-images";
+import { SIGNATURE_EN_SIZES } from "@/content/tour-card-images";
 import { TourImage } from "@/components/tours/TourImage";
 import ogImg from "@/assets/og-experiences.jpg";
 import { Eyebrow } from "@/components/ui/Eyebrow";
@@ -249,7 +250,7 @@ function TourCard({
         aria-label={`Open ${tour.title}`}
       >
         <TourImage
-          {...resolveImg(tour, featured ? "lg" : "md")}
+          {...resolveImg(tour, featured ? "lg" : "md", SIGNATURE_EN_SIZES)}
           alt={`${tour.title} — private ${tour.theme.toLowerCase()} experience in ${tour.region}, Portugal`}
           ratio="3/2"
           priority={priorityImage}

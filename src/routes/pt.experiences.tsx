@@ -9,6 +9,7 @@ import { VIATOR_META } from "@/data/signatureToursViator";
 import { signatureDurationLabel } from "@/lib/tourContent";
 import { getSignatureCardHighlights, getSignatureCardPromise, getSignaturePickupLabel } from "@/lib/signatureCardHighlights";
 import { useImportedTourImages } from "@/hooks/use-imported-tour-images";
+import { SIGNATURE_PT_SIZES } from "@/content/tour-card-images";
 import { TourImage } from "@/components/tours/TourImage";
 import ogImg from "@/assets/hero-coast.jpg";
 
@@ -121,7 +122,7 @@ function ExperiencesPage() {
                     aria-label={`Abrir ${cardTitle}`}
                   >
                     <TourImage
-                      {...resolveImg(tour, "lg")}
+                      {...resolveImg(tour, "lg", SIGNATURE_PT_SIZES)}
                       alt={`${tour.title} — experiência privada de ${ptTheme(tour.theme).toLowerCase()} em ${tour.region}, Portugal`}
                       ratio="3/2"
                       focal={tour.focal ?? "50% 50%"}

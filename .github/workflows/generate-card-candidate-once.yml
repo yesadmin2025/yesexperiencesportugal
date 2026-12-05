@@ -1,49 +1,13 @@
-name: Generate reviewed responsive card candidate
+name: Public browser smoke (read only)
 on:
   push:
     branches: [perf/card-images-20261205]
     paths: ['.github/workflows/generate-card-candidate-once.yml']
 permissions:
-  contents: write
+  contents: read
 jobs:
-  generate:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v4
-      - uses: oven-sh/setup-bun@v2
-      - run: bun install --frozen-lockfile
-      - name: Generate the single intermediate width from verified originals
-        shell: bash
-        run: |
-          node --input-type=module <<'JS'
-          import { readFile, writeFile } from "node:fs/promises";
-          import { createHash } from "node:crypto";
-          import sharp from "sharp";
-          const manifest = JSON.parse(await readFile("src/content/tour-card-variants.json","utf8"));
-          const hash = b => createHash("sha1").update("blob "+b.length+"\0").update(b).digest("hex");
-          let before = 0, after = 0;
-          for (const source of manifest.sources) {
-            const original = await readFile(source.path);
-            if (hash(original) !== source.sha) throw new Error("Source changed: "+source.path);
-            const stem = "public/tour-card-variants/"+source.id+"-"+source.sha.slice(0,10);
-            const old = await readFile(stem+"-1200.webp");
-            const bytes = await sharp(original).autoOrient().resize({width:1024,withoutEnlargement:true}).webp({quality:82,effort:5}).toBuffer();
-            const meta = await sharp(bytes).metadata();
-            if (meta.format !== "webp" || meta.width !== 1024 || bytes.length >= old.length || bytes.length >= original.length) throw new Error("Invalid candidate: "+source.id);
-            await writeFile(stem+"-1024.webp",bytes);
-            before += old.length; after += bytes.length;
-            console.log("CARD_1024",source.id,hash(bytes),bytes.length,old.length);
-          }
-          console.log("CARD_CANDIDATE_TOTAL",before,after);
-          JS
-          git add public/tour-card-variants/*-1024.webp
-          test "$(git diff --cached --name-only | wc -l)" -eq 11
-          git diff --cached --stat
-          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Generate verified 1024px WebP card candidates"
-          git push origin HEAD:refs/heads/perf/card-images-20261205
   live-read-only:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
       contents: read
