@@ -12,6 +12,11 @@ describe("resolveClickCta", () => {
     expect(resolveClickCta("x", "/tours/a", "/tours/b/tailor")).toBe("signature");
     expect(resolveClickCta("x", "https://yesexperiencesportugal.com/tours/a/tailor", "/")).toBe("tailor");
   });
+  it("counts the main catalogue CTA in both supported locales", () => {
+    expect(resolveClickCta("EXPLORE EXPERIENCES", "/experiences", "/")).toBe("signature");
+    expect(resolveClickCta("Explorar experiências", "/pt/experiences", "/pt")).toBe("signature");
+    expect(resolveClickCta("Design your day", "/studio", "/")).toBe("studio");
+  });
   it("date/price/checkbox buttons do not count", () => {
     for (const t of ["15", "Next month", "€366", "Remove stop", ""])
       expect(resolveClickCta(t, "", "/tours/a/tailor")).toBeNull();
