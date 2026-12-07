@@ -209,6 +209,28 @@ for (const vp of VIEWPORTS) {
       }
     });
 
+    test("restores the responsive still if video fails after playing", async ({ page }) => {
+      await page.goto("/");
+      await waitForVideoMetadata(page);
+      const video = page.locator(VIDEO_SELECTOR);
+      await expect(video).toHaveClass(/opacity-100/, { timeout: 15_000 });
+      const poster = page.locator(".hero-story-stage .hero-film-fallback");
+      // Simulate a media error after the real playback path has started.
+      // Pause first to keep subsequent playing events from racing the probe.
+      await video.evaluate((v: HTMLVideoElement) => {
+        v.pause();
+        v.dispatchEvent(new Event("error"));
+      });
+      await expect(video).toHaveClass(/opacity-0/);
+      await expect(poster).toHaveClass(/hero-film-fallback--active/);
+      await expect(poster).toBeVisible();
+      await expect.poll(() => poster.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
+      // A subsequent playing event may restore the film on genuine recovery.
+      await video.dispatchEvent("playing");
+      await expect(video).toHaveClass(/opacity-100/);
+      await expect(poster).not.toHaveClass(/hero-film-fallback--active/);
+    });
+
     test("hero film source is 30fps (catches re-encode regressions)", async ({ page }) => {
       // We can't read fps directly from HTMLVideoElement, but we can
       // approximate it: getVideoPlaybackQuality counts decoded frames,
