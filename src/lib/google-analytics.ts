@@ -1,3 +1,5 @@
+import { isTrackingDisabled } from "@/lib/analytics-exclusions";
+
 declare global {
   interface Window {
     dataLayer?: unknown[];
@@ -9,7 +11,8 @@ let initialized = false;
 
 /** Initializes the linked GA4 property without sending a pre-consent page view. */
 export function initializeGoogleAnalytics(): void {
-  if (initialized || typeof window === "undefined") return;
+  // Respect the same traffic exclusions as the analytics event helpers.
+  if (initialized || isTrackingDisabled()) return;
 
   const measurementId = import.meta.env.VITE_LOVABLE_CONNECTOR_GOOGLE_ANALYTICS_API_KEY;
   if (!measurementId) return;
