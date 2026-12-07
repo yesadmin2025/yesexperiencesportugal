@@ -1,4 +1,5 @@
 // Anonymous page-view / CTA beacon for the live site only (no cookies, no PII).
+import { isInternalTelemetryDisabled, isExcludedPath } from "@/lib/analytics-exclusions";
 const LIVE_HOSTS = ["yesexperiencesportugal.com", "www.yesexperiencesportugal.com"];
 const KEY = "yes_vid";
 
@@ -24,6 +25,7 @@ function visitorId(): string | null {
 }
 
 function send(path: string, event: VisitEvent, cta?: Cta) {
+  if (isInternalTelemetryDisabled() || isExcludedPath(path)) return;
   const id = visitorId();
   if (!id) return;
   const body = JSON.stringify({
@@ -62,6 +64,8 @@ export function trackVisit(path: string, event: "view" | "booking_start" = "view
     }
     return;
   }
+  // Excluded visits must not consume the first public landing or dedupe keys.
+  if (isInternalTelemetryDisabled() || isExcludedPath(path)) return;
   if (event === "view") {
     if (path === lastPath) return;
     lastPath = path;
@@ -83,6 +87,8 @@ export function classifyCta(text: string, href: string): Cta | null {
   const h = href.toLowerCase().replace(/^https?:\/\/[^/]+/, "").split(/[?#]/)[0];
   if (/^\/tours\/[^/]+\/tailor\/?$/.test(h)) return "tailor";
   if (/^\/tours\/[^/]+\/?$/.test(h)) return "signature";
+  // The primary homepage CTA leads to the Signature catalogue, not a detail URL.
+  if (/^\/(?:pt\/)?experiences\/?$/.test(h)) return "signature";
   if (t.includes("tailor this day") || t.includes("refine this day") || h.includes("tailor")) return "tailor";
   if (t.includes("design your day") || t.includes("love this day") || h.startsWith("/studio")) return "studio";
   if (
@@ -129,6 +135,7 @@ export function installCtaTracking() {
  * session, flow and path; no PII, no cookies.
  */
 export function trackBookingStart(flow: "signature" | "tailor" | "studio", path: string) {
+  if (!isLive() || isInternalTelemetryDisabled() || isExcludedPath(path)) return;
   const key = `yes_bs:${flow}:${path}`;
   try {
     if (sessionStorage.getItem(key)) return;
