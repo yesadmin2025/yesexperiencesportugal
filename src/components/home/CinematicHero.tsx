@@ -79,6 +79,9 @@ export function CinematicHero() {
     else window.addEventListener("load", scheduleFilm, { once: true });
 
     const markPlaying = () => setVideoStarted(true);
+    // A media failure can occur after playback has already started.
+    // Restore the responsive still rather than leave a failed video above it.
+    const restoreStill = () => setVideoStarted(false);
     const kick = () => {
       if (!v.getAttribute("src")) return;
       const attempt = v.play();
@@ -95,6 +98,7 @@ export function CinematicHero() {
 
     kick();
     v.addEventListener("playing", markPlaying);
+    v.addEventListener("error", restoreStill);
     v.addEventListener("loadeddata", kick);
     v.addEventListener("canplay", kick);
     window.addEventListener("pointerdown", retryOnIntent, { passive: true, once: true });
@@ -110,6 +114,7 @@ export function CinematicHero() {
         else window.clearTimeout(idleHandle);
       }
       v.removeEventListener("playing", markPlaying);
+      v.removeEventListener("error", restoreStill);
       v.removeEventListener("loadeddata", kick);
       v.removeEventListener("canplay", kick);
       window.removeEventListener("pointerdown", retryOnIntent);
