@@ -1,7 +1,7 @@
 // @vitest-environment-options { "url": "https://yesexperiencesportugal.com/tours/x" }
 import { readFileSync } from "node:fs";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { trackBookingStart } from "../site-visit-beacon";
+import { trackBookingStart, trackVisit } from "../site-visit-beacon";
 
 const fetchMock = vi.fn().mockResolvedValue(new Response(null, { status: 204 }));
 const starts = () =>
@@ -20,6 +20,25 @@ describe("booking_start beacon", () => {
     trackBookingStart(flow, "/tours/x");
     trackBookingStart(flow, "/tours/x");
     expect(starts()).toHaveLength(1);
+  });
+  it("does not record automated sessions, even with the marketing QA override", () => {
+    const original = Object.getOwnPropertyDescriptor(navigator, "webdriver");
+    Object.defineProperty(navigator, "webdriver", { value: true, configurable: true });
+    try {
+      localStorage.setItem("YES_ANALYTICS_FORCE", "1");
+      trackVisit("/experiences");
+      trackBookingStart("signature", "/tours/x");
+      expect(fetchMock).not.toHaveBeenCalled();
+    } finally {
+      if (original) Object.defineProperty(navigator, "webdriver", original);
+      else Reflect.deleteProperty(navigator, "webdriver");
+    }
+  });
+  it("does not emit telemetry for localized internal and auth paths", () => {
+    trackVisit("/pt/admin");
+    trackVisit("/pt/auth");
+    trackVisit("/auth");
+    expect(fetchMock).not.toHaveBeenCalled();
   });
   it("separate flows each count once", () => {
     trackBookingStart("signature", "/tours/x");
