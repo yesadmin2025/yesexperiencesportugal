@@ -225,9 +225,9 @@ function trackKeepalive(input: TrackInput): void {
 export function trackStep(input: TrackInput): void {
   if (!isBrowser() || isTest() || isInternalTelemetryDisabled()) return;
 
-  // The browser may navigate immediately after payment success. Persist this
-  // terminal event with keepalive rather than relying on a cancellable request.
-  if (input.event === "secure_confirm") {
+  // Page exits and payment-success navigation may cancel normal requests.
+  // Use the existing navigation-safe transport for both event types.
+  if (input.event === "secure_confirm" || input.event === "abandon") {
     trackKeepalive(input);
     return;
   }
