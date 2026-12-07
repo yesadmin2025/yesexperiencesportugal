@@ -1847,8 +1847,11 @@ export function StudioV3() {
 
   useEffect(() => {
     if (typeof window === "undefined") return;
-    const onHide = () => {
-      if (document.visibilityState !== "hidden") return;
+    // Browsers often dispatch both visibilitychange and pagehide for
+    // one departure. Report once until the document becomes visible again.
+    let reported = false;
+    const reportAbandon = () => {
+      if (reported) return;
       if (
         state.phase === "intro" ||
         state.phase === "storyboard" ||
@@ -1857,17 +1860,22 @@ export function StudioV3() {
         state.phase === "checkoutSummary"
       )
         return;
+      reported = true;
       trackStep({
         stepNumber: stepOf(state.phase),
         stepKey: state.phase,
         event: "abandon",
       });
     };
-    window.addEventListener("visibilitychange", onHide);
-    window.addEventListener("pagehide", onHide);
+    const onVisibilityChange = () => {
+      if (document.visibilityState === "hidden") reportAbandon();
+      else reported = false;
+    };
+    document.addEventListener("visibilitychange", onVisibilityChange);
+    window.addEventListener("pagehide", reportAbandon);
     return () => {
-      window.removeEventListener("visibilitychange", onHide);
-      window.removeEventListener("pagehide", onHide);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+      window.removeEventListener("pagehide", reportAbandon);
     };
   }, [state.phase]);
 
