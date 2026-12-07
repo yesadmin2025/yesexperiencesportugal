@@ -1,4 +1,5 @@
 // Anonymous page-view / CTA beacon for the live site only (no cookies, no PII).
+import { isInternalTelemetryDisabled, isExcludedPath } from "@/lib/analytics-exclusions";
 const LIVE_HOSTS = ["yesexperiencesportugal.com", "www.yesexperiencesportugal.com"];
 const KEY = "yes_vid";
 
@@ -24,6 +25,7 @@ function visitorId(): string | null {
 }
 
 function send(path: string, event: VisitEvent, cta?: Cta) {
+  if (isInternalTelemetryDisabled() || isExcludedPath(path)) return;
   const id = visitorId();
   if (!id) return;
   const body = JSON.stringify({
@@ -83,6 +85,8 @@ export function classifyCta(text: string, href: string): Cta | null {
   const h = href.toLowerCase().replace(/^https?:\/\/[^/]+/, "").split(/[?#]/)[0];
   if (/^\/tours\/[^/]+\/tailor\/?$/.test(h)) return "tailor";
   if (/^\/tours\/[^/]+\/?$/.test(h)) return "signature";
+  // The primary homepage CTA leads to the Signature catalogue, not a detail URL.
+  if (/^\/(?:pt\/)?experiences\/?$/.test(h)) return "signature";
   if (t.includes("tailor this day") || t.includes("refine this day") || h.includes("tailor")) return "tailor";
   if (t.includes("design your day") || t.includes("love this day") || h.startsWith("/studio")) return "studio";
   if (
