@@ -64,6 +64,8 @@ export function trackVisit(path: string, event: "view" | "booking_start" = "view
     }
     return;
   }
+  // Excluded visits must not consume the first public landing or dedupe keys.
+  if (isInternalTelemetryDisabled() || isExcludedPath(path)) return;
   if (event === "view") {
     if (path === lastPath) return;
     lastPath = path;
@@ -133,6 +135,7 @@ export function installCtaTracking() {
  * session, flow and path; no PII, no cookies.
  */
 export function trackBookingStart(flow: "signature" | "tailor" | "studio", path: string) {
+  if (!isLive() || isInternalTelemetryDisabled() || isExcludedPath(path)) return;
   const key = `yes_bs:${flow}:${path}`;
   try {
     if (sessionStorage.getItem(key)) return;
