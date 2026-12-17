@@ -2263,28 +2263,28 @@ export function StudioV3() {
     value: StudioV3State[K],
     next: StudioV3Phase,
     reactionInit?: Omit<Reaction, "nextPhase">,
+    selectionBase: StudioV3State = state,
     delay = 420,
   ) => {
-    setState((s) => {
-      trackStep({
-        stepNumber: stepOf(s.phase),
-        stepKey: s.phase,
-        event: "select",
-        value: { field: String(key), selection: value as unknown },
-      });
-      const nextState = { ...s, [key]: value } as StudioV3State;
-      // GA4 studio_step — fire per configurator step selection.
-      try {
-        gaStudioStep({
-          stepNumber: stepOf(s.phase),
-          stepKey: s.phase,
-          qualityScore: computeQualityScore(nextState)?.score ?? null,
-        });
-      } catch {
-        /* silent */
-      }
-      return nextState;
+    // React may replay functional state updaters. Keep the updater pure and
+    // emit selection telemetry once per handler invocation, not per replay.
+    setState((s) => ({ ...s, [key]: value }));
+    const nextState = { ...selectionBase, [key]: value } as StudioV3State;
+    trackStep({
+      stepNumber: stepOf(selectionBase.phase),
+      stepKey: selectionBase.phase,
+      event: "select",
+      value: { field: String(key), selection: value as unknown },
     });
+    try {
+      gaStudioStep({
+        stepNumber: stepOf(selectionBase.phase),
+        stepKey: selectionBase.phase,
+        qualityScore: computeQualityScore(nextState)?.score ?? null,
+      });
+    } catch {
+      /* silent */
+    }
     if (reactionInit) {
       window.setTimeout(() => playReaction({ ...reactionInit, nextPhase: next }), delay);
     } else {
@@ -2323,7 +2323,7 @@ export function StudioV3() {
       holdMs: 4400,
       bgImage: FEELING_IMAGE[id],
       bgVideo: videoForFeeling(id),
-    });
+    }, forward);
   };
   const onDestination = (id: DestinationIntent) => {
     const forward: StudioV3State = { ...state, destinationIntent: id };
@@ -2512,7 +2512,7 @@ export function StudioV3() {
         originCoord: pickupOriginCoord(id),
         regionKey: pickupRegionKey(id) ?? undefined,
         holdMs: 5800,
-      });
+      }, forwardState);
       return;
     }
     pickAndAdvance("pickup", id, nextAfterPickup, {
@@ -2527,7 +2527,7 @@ export function StudioV3() {
       holdMs: 4800,
       bgImage: state.feeling ? FEELING_IMAGE[state.feeling] : undefined,
       bgVideo: videoForFeeling(state.feeling),
-    });
+    }, forwardState);
   };
   /** Phase 3 — adult count from the stepper (1–14). Manual change always
    *  clears the inferred flag and refreshes the private-event flag. Keeps
@@ -2678,7 +2678,7 @@ export function StudioV3() {
             pickupRegionKey(state.pickup) ??
             undefined,
           holdMs: 6200,
-        });
+        }, forward);
 
         return;
       }
@@ -2695,7 +2695,7 @@ export function StudioV3() {
       rhythmBucket: id,
       postcardSubline: "The route keeps forming.",
       holdMs: 4200,
-    });
+    }, forward);
   };
   // BUILD 2 / Pass 4 — the LIVE Director decides whether a question exists,
   // which one, and the exact ordered options. `resolveAdaptiveQuestion` is
@@ -3085,7 +3085,7 @@ export function StudioV3() {
       // logistics screen underneath is reachable almost immediately.
       hidePanel: true,
       holdMs: 1600,
-    });
+    }, forward);
   };
 
 
