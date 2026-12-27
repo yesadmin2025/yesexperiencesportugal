@@ -50,8 +50,9 @@ export function useTourPriceTiers() {
     queryFn: fetchTourPriceTiers,
     staleTime: 5 * 60_000,
     gcTime: 30 * 60_000,
-    // Seed with code defaults so the first render matches today's behaviour.
+    // Defaults are a fallback, never a fresh database read. Refresh on mount.
     initialData: codeTierDefaults,
+    initialDataUpdatedAt: 0,
     retry: 1,
   });
 }

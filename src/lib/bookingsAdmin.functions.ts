@@ -362,7 +362,7 @@ export const updateAdminBooking = createServerFn({ method: "POST" })
       customer_phone?: string | null;
       preferred_date?: string | null;
       notes?: string | null;
-      metadata?: Json;
+      metadata?: NonNullable<Json>;
     } = {};
     const changes: Record<string, { from: string | null; to: string | null }> = {};
     const apply = (key: "customer_name" | "customer_phone" | "preferred_date" | "notes", to: unknown) => {
@@ -395,7 +395,7 @@ export const updateAdminBooking = createServerFn({ method: "POST" })
         ...priorEdits,
         { at: new Date().toISOString(), by: context.userId, changes },
       ],
-    }) as Json;
+    }) as NonNullable<Json>;
 
     const { error: updateError } = await supabaseAdmin
       .from("bookings")

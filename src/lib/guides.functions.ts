@@ -313,7 +313,7 @@ export const sendGuideBrief = createServerFn({ method: "POST" })
       await supabaseAdmin
         .from("bookings")
         .update({
-          metadata: { ...previous, guide_dispatches: [...prior, entry] } as Json,
+          metadata: { ...previous, guide_dispatches: [...prior, entry] } as NonNullable<Json>,
         })
         .eq("id", row.id);
     }

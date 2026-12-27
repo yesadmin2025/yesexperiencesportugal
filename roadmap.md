@@ -1,3 +1,9 @@
+## Arrábida direct website pricing — December 27 (not published)
+- [x] Re-read approved direct tiers and unchanged platform tiers; production browser uses the configured Lovable Cloud instance.
+- [x] Correct only Arrábida fallback/from-price and SSR price hydration; fallback query refreshes immediately; existing grouping separates 7 and 8.
+- [x] Verify SSR/share/schema and mobile/desktop totals 478/1323/1432 without checkout; 200 tests passed, build OK. Pre-existing JSON typing blockers corrected with type-only assertions; operational runtime unchanged.
+- [x] Prepare scoped patch; no publication, database write, booking or charge.
+
 # Phase 1 optimization
 
 ## Selected security fixes — November 23 (no publication)

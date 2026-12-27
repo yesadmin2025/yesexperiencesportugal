@@ -347,7 +347,7 @@ export const saveOpsBriefDraft = createServerFn({ method: "POST" })
           guide_brief_draft: data.draft,
           guide_brief_draft_at: new Date().toISOString(),
           guide_brief_draft_by: context.userId,
-        } as Json,
+        } as NonNullable<Json>,
       })
       .eq("id", data.id);
     if (error) throw new Error(error.message);
@@ -639,7 +639,7 @@ export const runOpsEmailIngestion = createServerFn({ method: "POST" })
         last_run_at: new Date().toISOString(),
         last_status: "ok",
         last_error: null,
-        detail: { scanned, summary, days: data.days, by: context.userId } as unknown as Json,
+        detail: { scanned, summary, days: data.days, by: context.userId } as unknown as NonNullable<Json>,
       });
     }
 

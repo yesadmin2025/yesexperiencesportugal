@@ -70,6 +70,10 @@ import { TourEditorialNote } from "@/components/tours/TourEditorialNote";
 import { getPublishedExperienceContent } from "@/lib/experienceContent.functions";
 import { getSignatureSeo } from "@/content/signature-seo";
 import { withFirstPartyReviews } from "@/lib/first-party-review-schema";
+import { getArrabidaDirectTiers } from "@/lib/tourPriceTiers.functions";
+import { TOUR_PRICE_TIERS_QUERY_KEY } from "@/hooks/use-tour-price-tiers";
+import type { TourPriceTiersMap } from "@/hooks/use-tour-price-tiers";
+import { dehydrate, HydrationBoundary, QueryClient } from "@tanstack/react-query";
 
 
 export const Route = createFileRoute("/tours/$tourId")({
@@ -102,6 +106,25 @@ export const Route = createFileRoute("/tours/$tourId")({
       ...base,
       highlights: verifiedHighlights.length > 0 ? verifiedHighlights : base.highlights,
     };
+    let priceState: ReturnType<typeof dehydrate> | null = null;
+    if (params.tourId === "arrabida-wine-allinclusive") {
+      try {
+        const tiers = await getArrabidaDirectTiers();
+        if (tiers && Object.keys(tiers).length > 0) {
+          const priceFrom = Math.min(...Object.values(tiers).filter((n): n is number => n != null));
+          tour = {
+            ...tour,
+            priceFrom,
+            contextParagraph: tour.contextParagraph?.replace(`€${base.priceFrom}`, `€${priceFrom}`),
+          };
+          const prices = new QueryClient();
+          prices.setQueryData<TourPriceTiersMap>(TOUR_PRICE_TIERS_QUERY_KEY, { [base.id]: tiers });
+          priceState = dehydrate(prices);
+        }
+      } catch {
+        // Network failure keeps this tour's approved direct-price fallback.
+      }
+    }
     try {
       const override = await getPublishedExperienceContent({ data: { tourId: params.tourId } });
       if (override) {
@@ -124,7 +147,7 @@ export const Route = createFileRoute("/tours/$tourId")({
     } catch {
       /* Guest reviews must never block the booking page. */
     }
-    return { tour, firstPartyReviews };
+    return { tour, firstPartyReviews, priceState };
   },
 
   head: ({ params, loaderData }) => {
@@ -293,8 +316,13 @@ export const Route = createFileRoute("/tours/$tourId")({
       </section>
     </SiteLayout>
   ),
-  component: TourDetailPage,
+  component: TourDetailWithPrices,
 });
+
+function TourDetailWithPrices() {
+  const { priceState } = Route.useLoaderData();
+  return <HydrationBoundary state={priceState}><TourDetailPage /></HydrationBoundary>;
+}
 
 function TourDetailPage() {
   useMarketingMotion();

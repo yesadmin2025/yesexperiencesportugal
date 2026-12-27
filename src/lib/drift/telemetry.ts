@@ -104,7 +104,7 @@ export async function recordDriftBehaviorEvent(
         predicted_tonal_register: cap(opts.predictedTonalRegister, 32),
         predicted_intensity: cap(opts.predictedIntensity, 32),
         reveal_confidence: opts.revealConfidence ?? null,
-        meta: opts.meta ? (JSON.parse(JSON.stringify(opts.meta)) as Json) : {},
+        meta: opts.meta ? (JSON.parse(JSON.stringify(opts.meta)) as NonNullable<Json>) : {},
       },
     ]);
   } catch {

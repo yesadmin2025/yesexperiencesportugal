@@ -121,7 +121,7 @@ export const recoverPaidBooking = createServerFn({ method: "POST" })
       status: "paid",
       stripe_session_id: session.id,
       stripe_payment_intent_id: paymentIntentId,
-      metadata: { ...metadata, stripe_env: "live", recovered_by_admin: true } as Json,
+      metadata: { ...metadata, stripe_env: "live", recovered_by_admin: true } as NonNullable<Json>,
       booking_details: {
         ...existingDetails,
         composition: {

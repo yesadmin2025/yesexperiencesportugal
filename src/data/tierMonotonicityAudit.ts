@@ -85,7 +85,7 @@ export const ACKNOWLEDGED_NON_MONOTONIC_STEPS: Readonly<
   Record<string, readonly number[]>
 > = {
   "arrabida-boat": [5],
-  "arrabida-wine-allinclusive": [6],
+  // Arrábida wine's approved December 2026 direct tiers no longer have a drop.
   "azeitao-cheese": [4, 7],
   "evora-alentejo": [4],
   "southwest-vicentine-coast": [6],

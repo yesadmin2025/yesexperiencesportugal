@@ -228,10 +228,8 @@ export const VIATOR_META: Record<string, ViatorMeta> = {
       "/__l5e/assets-v1/53848967-19ae-4833-b412-4764662290e0/yes-tour-ba2452dc5fb6.webp",
       "/__l5e/assets-v1/d2084a1d-3b62-4452-9ed7-c779bb01ec58/yes-tour-169b24606d3d.webp",
     ],
-    // Source: supplier.viator.com — Wine & Tile Painting / Sesimbra & Traditions (TG1).
-    // Platform per-pax EUR: 1→€279, 2-3→€215, 4-6→€189, 7-8→€159.
-    // Direct = platform − 15% (see src/config/pricing.ts).
-    priceTiersEUR: { 1: 237, 2: 183, 3: 183, 4: 161, 5: 161, 6: 161, 7: 135, 8: 135 },
+    // Owner-approved direct website fallback (2026-12-27), not OTA rates.
+    priceTiersEUR: { 2: 239, 3: 239, 4: 209, 5: 209, 6: 209, 7: 189, 8: 179 },
     // Editorial chapters now derived from src/data/tailorBlueprints.ts
     // via toEditorialChapters() — single source of truth. Do not re-add.
   },

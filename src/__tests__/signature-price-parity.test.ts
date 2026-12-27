@@ -18,7 +18,7 @@ import { signatureTours } from "@/data/signatureTours";
 const TIER_8: Record<string, number> = {
   "p23-artisan-pottery-cork": 203,
   "arrabida-boat": 135,
-  "arrabida-wine-allinclusive": 135,
+  "arrabida-wine-allinclusive": 179,
   "azeitao-cheese": 101,
   "evora-alentejo": 169,
   "fatima-nazare-obidos": 135,
