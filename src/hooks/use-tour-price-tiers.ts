@@ -32,14 +32,21 @@ export function codeTierDefaults(): TourPriceTiersMap {
   return map;
 }
 
-export async function fetchTourPriceTiers(): Promise<TourPriceTiersMap> {
-  const { data, error } = await supabase.from("tour_price_tiers").select("tour_id, tiers");
-  if (error) throw error;
+export type TourPriceTierRow = { tour_id: string; tiers: unknown };
+
+/** Normalize public rows identically for client fetches and SSR hydration. */
+export function normaliseTourPriceTierRows(rows: readonly TourPriceTierRow[]): TourPriceTiersMap {
   const map: TourPriceTiersMap = {};
-  for (const row of data ?? []) {
+  for (const row of rows) {
     map[row.tour_id] = normaliseTiers(row.tiers);
   }
   return map;
+}
+
+export async function fetchTourPriceTiers(): Promise<TourPriceTiersMap> {
+  const { data, error } = await supabase.from("tour_price_tiers").select("tour_id, tiers");
+  if (error) throw error;
+  return normaliseTourPriceTierRows(data ?? []);
 }
 
 export const TOUR_PRICE_TIERS_QUERY_KEY = ["tour_price_tiers"] as const;

@@ -70,8 +70,8 @@ import { TourEditorialNote } from "@/components/tours/TourEditorialNote";
 import { getPublishedExperienceContent } from "@/lib/experienceContent.functions";
 import { getSignatureSeo } from "@/content/signature-seo";
 import { withFirstPartyReviews } from "@/lib/first-party-review-schema";
-import { getArrabidaDirectTiers } from "@/lib/tourPriceTiers.functions";
-import { TOUR_PRICE_TIERS_QUERY_KEY } from "@/hooks/use-tour-price-tiers";
+import { getPublicTourPriceTierRows } from "@/lib/tourPriceTiers.functions";
+import { normaliseTourPriceTierRows, TOUR_PRICE_TIERS_QUERY_KEY } from "@/hooks/use-tour-price-tiers";
 import type { TourPriceTiersMap } from "@/hooks/use-tour-price-tiers";
 import { dehydrate, HydrationBoundary, QueryClient } from "@tanstack/react-query";
 
@@ -109,7 +109,9 @@ export const Route = createFileRoute("/tours/$tourId")({
     let priceState: ReturnType<typeof dehydrate> | null = null;
     if (params.tourId === "arrabida-wine-allinclusive") {
       try {
-        const tiers = await getArrabidaDirectTiers();
+        const rows = await getPublicTourPriceTierRows();
+        const overrides = normaliseTourPriceTierRows(rows);
+        const tiers = overrides[base.id];
         if (tiers && Object.keys(tiers).length > 0) {
           const priceFrom = Math.min(...Object.values(tiers).filter((n): n is number => n != null));
           tour = {
@@ -118,7 +120,7 @@ export const Route = createFileRoute("/tours/$tourId")({
             contextParagraph: tour.contextParagraph?.replace(`€${base.priceFrom}`, `€${priceFrom}`),
           };
           const prices = new QueryClient();
-          prices.setQueryData<TourPriceTiersMap>(TOUR_PRICE_TIERS_QUERY_KEY, { [base.id]: tiers });
+          prices.setQueryData<TourPriceTiersMap>(TOUR_PRICE_TIERS_QUERY_KEY, overrides);
           priceState = dehydrate(prices);
         }
       } catch {

@@ -5,7 +5,7 @@ import { findTour } from "@/data/signatureTours";
 import { VIATOR_META } from "@/data/signatureToursViator";
 import { resolveJourneyPricing } from "@/data/signatureTourPricing";
 import { GroupSizePriceRow } from "@/components/tours/GroupSizePriceRow";
-import { TOUR_PRICE_TIERS_QUERY_KEY, useTourPriceTiers } from "@/hooks/use-tour-price-tiers";
+import { normaliseTourPriceTierRows, TOUR_PRICE_TIERS_QUERY_KEY, useTourPriceTiers } from "@/hooks/use-tour-price-tiers";
 
 const { select } = vi.hoisted(() => ({ select: vi.fn() }));
 vi.mock("@/integrations/supabase/client", () => ({ supabase: { from: () => ({ select }) } }));
@@ -40,7 +40,7 @@ describe("Approved Arrábida direct website prices", () => {
   });
   it("uses loader prices on first render and separates 7 and 8 travelers", () => {
     const server = new QueryClient();
-    server.setQueryData(TOUR_PRICE_TIERS_QUERY_KEY, { [id]: tiers });
+    server.setQueryData(TOUR_PRICE_TIERS_QUERY_KEY, normaliseTourPriceTierRows([{ tour_id: id, tiers }]));
     const client = new QueryClient();
     render(<QueryClientProvider client={client}><HydrationBoundary state={dehydrate(server)}><GroupSizePriceRow tour={tour} /></HydrationBoundary></QueryClientProvider>);
     const row = screen.getByTestId("group-size-price-row");
@@ -49,6 +49,35 @@ describe("Approved Arrábida direct website prices", () => {
     expect(row.textContent).toContain("7 travelers · €189");
     expect(row.textContent).toContain("8 travelers · €179");
     expect(row.textContent).not.toContain("7–8");
+    expect(select).not.toHaveBeenCalled();
+    server.clear(); client.clear();
+  });
+  it("keeps another tour's database tiers when navigating from Arrábida", async () => {
+    const otherId = "sintra-cascais";
+    const otherTour = findTour(otherId)!;
+    const otherDefault = VIATOR_META[otherId]?.priceTiersEUR;
+    const otherDbRate = (otherDefault?.[2] ?? 100) + 1;
+    const otherDbTiers = { ...(otherDefault ?? {}), 2: otherDbRate };
+    const server = new QueryClient();
+    server.setQueryData(
+      TOUR_PRICE_TIERS_QUERY_KEY,
+      normaliseTourPriceTierRows([
+        { tour_id: id, tiers },
+        { tour_id: otherId, tiers: otherDbTiers },
+      ]),
+    );
+    const client = new QueryClient();
+    const state = dehydrate(server);
+    const renderTour = (t: typeof tour) => (
+      <QueryClientProvider client={client}>
+        <HydrationBoundary state={state}><GroupSizePriceRow tour={t} /></HydrationBoundary>
+      </QueryClientProvider>
+    );
+    const view = render(renderTour(tour));
+    expect(screen.getByTestId("group-size-price-row").textContent).toContain("2–3 travelers · €239");
+    view.rerender(renderTour(otherTour));
+    await waitFor(() => expect(screen.getByTestId("group-size-price-row").textContent).toContain(`2 travelers · €${otherDbRate}`));
+    expect(otherDbRate).not.toBe(otherDefault?.[2]);
     expect(select).not.toHaveBeenCalled();
     server.clear(); client.clear();
   });
