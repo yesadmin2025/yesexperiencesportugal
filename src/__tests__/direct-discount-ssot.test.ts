@@ -11,7 +11,7 @@
  *      "From €X" anchor on cards matches what checkout will actually charge
  *      a full group.
  *
- * If a tier moves, update PLATFORM_TIERS below (the true supplier rate) and
+ * If a tier moves, update PLATFORM_TIERS below (verified reference rates) and
  * the discounted DIRECT_TIERS falls out automatically — mismatches then
  * either point at a stale DB row (fix the DB) or a VIATOR_META tier that
  * wasn't re-discounted (fix the code).
@@ -21,11 +21,12 @@ import { signatureTours } from "@/data/signatureTours";
 import { VIATOR_META } from "@/data/signatureToursViator";
 import { DIRECT_DISCOUNT_PCT } from "@/config/pricing";
 
-// Snapshot of the current Viator/platform per-pax EUR by group size for
-// every tour we sell directly. Source: supplier.viator.com (see each
-// VIATOR_META entry's inline comment).
+// Reference per-pax EUR by supported direct group size. The Arrábida row is
+// the internally calculated 29 Dec reference paired with the owner-approved
+// direct tiers; it is not evidence that a marketplace has published those rates.
+// Other rows retain the historical supplier reference snapshots.
 const PLATFORM_TIERS: Record<string, Partial<Record<1 | 2 | 3 | 4 | 5 | 6 | 7 | 8, number>>> = {
-  "arrabida-wine-allinclusive": { 1: 279, 2: 215, 3: 215, 4: 189, 5: 189, 6: 189, 7: 159, 8: 159 },
+  "arrabida-wine-allinclusive": { 2: 281, 3: 281, 4: 246, 5: 246, 6: 246, 7: 222, 8: 211 },
   "wild-beaches-picnic": { 2: 159, 3: 159, 4: 159, 5: 159, 6: 159, 7: 139, 8: 139 },
   "arrabida-boat": { 2: 209, 3: 209, 4: 199, 5: 199, 6: 159, 7: 159, 8: 159 },
   "azeitao-cheese": { 2: 239, 3: 189, 4: 189, 5: 149, 6: 149, 7: 149, 8: 119 },
@@ -45,6 +46,10 @@ function directOf(platform: number): number {
 describe("Direct-booking discount — 15% off platform on every tier", () => {
   it("DIRECT_DISCOUNT_PCT is exactly 0.15", () => {
     expect(DIRECT_DISCOUNT_PCT).toBe(0.15);
+  });
+
+  it("Arrábida has exactly the approved direct group-size prices and no solo tier", () => {
+    expect(VIATOR_META["arrabida-wine-allinclusive"].priceTiersEUR).toEqual({ 2: 239, 3: 239, 4: 209, 5: 209, 6: 209, 7: 189, 8: 179 });
   });
 
   for (const [tourId, platform] of Object.entries(PLATFORM_TIERS)) {
