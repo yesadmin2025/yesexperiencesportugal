@@ -76,6 +76,8 @@ const listInput = z.object({
   search: z.string().max(200).optional(),
   dateFrom: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
   dateTo: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
+  undatedOnly: z.boolean().optional(),
+  operationsOnly: z.boolean().optional(),
   channels: z.array(z.enum(OPS_CHANNELS)).optional(),
   status: z.enum(["pending", "paid", "cancelled", "refunded", "failed", "all"]).default("all"),
   paymentStatus: z.enum(["PAID", "PENDING_PAYMENT", "REFUNDED", "UNKNOWN", "all"]).default("all"),
@@ -118,6 +120,7 @@ export const listOpsBookings = createServerFn({ method: "POST" })
     if (data.paymentStatus !== "all") query = query.eq("payment_status", data.paymentStatus);
     if (data.dateFrom) query = query.gte("preferred_date", data.dateFrom);
     if (data.dateTo) query = query.lte("preferred_date", data.dateTo);
+    if (data.undatedOnly) query = query.is("preferred_date", null);
     if (data.channels && data.channels.length > 0) query = query.in("source_channel", data.channels);
     if (data.reviewOnly) query = query.eq("review_required", true);
     if (data.tour) {
@@ -130,6 +133,7 @@ export const listOpsBookings = createServerFn({ method: "POST" })
       if (safe) {
         query = query.or(
           [
+            ...(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(safe) ? [`id.eq.${safe}`] : []),
             `customer_name.ilike.%${safe}%`,
             `customer_email.ilike.%${safe}%`,
             `customer_phone.ilike.%${safe}%`,
@@ -143,7 +147,7 @@ export const listOpsBookings = createServerFn({ method: "POST" })
       }
     }
 
-    const postFilter = (data.guide && data.guide !== "all") || data.paymentState !== "all" || data.completenessState !== "all";
+    const postFilter = data.operationsOnly || (data.guide && data.guide !== "all") || data.paymentState !== "all" || data.completenessState !== "all";
     const list: RawBooking[] = [];
     let count = 0;
     if (postFilter) {
@@ -162,6 +166,7 @@ export const listOpsBookings = createServerFn({ method: "POST" })
     // Guide truth = active tour_assignments (never the mirror column).
     const assignments = await loadActiveAssignments(supabaseAdmin, list.map((r) => r.id));
     let rows = canonicalizeAll(list, assignments).map((r) => ({ ...r, ...listRowExtras(r.booking_details) }));
+    if (data.operationsOnly) rows = rows.filter((r) => r.status !== "cancelled" && r.status !== "refunded" && r.status !== "failed" && r.completeness.state !== "package_payment");
     if (data.guide && data.guide !== "all") {
       rows = rows.filter((r) => (data.guide === "unassigned" ? r.guide_id === null : r.guide_id === data.guide));
     }
