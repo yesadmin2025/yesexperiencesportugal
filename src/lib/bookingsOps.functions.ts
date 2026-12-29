@@ -114,7 +114,8 @@ export const listOpsBookings = createServerFn({ method: "POST" })
     let query = supabaseAdmin
       .from("bookings")
       .select(LIST_COLUMNS, { count: "exact" })
-      .order("preferred_date", { ascending: true, nullsFirst: false });
+      .order("preferred_date", { ascending: true, nullsFirst: false })
+      .order("id", { ascending: true });
 
     if (data.status !== "all") query = query.eq("status", data.status);
     if (data.paymentStatus !== "all") query = query.eq("payment_status", data.paymentStatus);

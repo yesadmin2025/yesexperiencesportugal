@@ -3,6 +3,7 @@ import { GuestPortalResponsePanel } from "@/components/admin/GuestPortalResponse
 import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useState } from "react";
 import { AdminShell } from "@/components/admin/AdminShell";
+import { bookingMoneyDisplay } from "@/lib/ops/admin-money-display";
 import { BookingPaymentsPanel } from "@/components/admin/BookingPaymentsPanel";
 import { Button } from "@/components/ui/button";
 import { getOpsBooking, updateOpsBooking } from "@/lib/bookingsOps.functions";
@@ -42,6 +43,7 @@ function BookingDetail() {
   };
   useEffect(() => { let live = true; Promise.all([load({ data: { id } }), loadPurchase({ data: { id } })]).then(([a, p]) => { if (!live) return; setData(a); setPurchase(p); if (a.booking) { setPickup(a.booking.pickup_location ?? ""); setDate(a.booking.preferred_date ?? ""); setStart(a.booking.start_time ?? ""); setGuide(a.booking.guide_id ?? ""); } }).catch((e) => { if (live) setError(e instanceof Error ? e.message : "Could not load booking."); }); return () => { live = false; }; }, [id, load, loadPurchase]);
   const b = data?.booking;
+  const money = b ? bookingMoneyDisplay(b) : null;
   const snap = purchase?.snapshot && typeof purchase.snapshot === "object" && !Array.isArray(purchase.snapshot) ? purchase.snapshot as Record<string, unknown> : null;
   const preview = buildSnapshotEmailPreview(snap);
   const metadata = b?.metadata && typeof b.metadata === "object" && !Array.isArray(b.metadata) ? b.metadata as Record<string, unknown> : {};
@@ -54,7 +56,8 @@ function BookingDetail() {
     {!data && !error ? <p className="text-sm">Loading booking…</p> : null}
     {data && !b ? <p>Booking not found.</p> : null}
     {b ? <div className="mt-5 space-y-8">
-      <p className="text-sm">Payment: {b.payment_label} · Booking details: {b.completeness_label}</p>
+      <p className="text-sm">Booking: {text(b.status)} · Payment: {money?.refund ?? b.payment_label} · Details: {b.completeness_label}</p>
+      <Section title="Booking amounts"><dl><Line label="Total" value={money?.total ?? "Not recorded"} /><Line label="Recorded paid" value={money?.paid ?? "Not recorded"} />{money?.balance ? <Line label="Balance due" value={money.balance} /> : null}<Line label="Refund evidence" value={money?.refund ?? "No refund status recorded here"} /></dl><p className="mt-2 text-xs text-muted-foreground">Booking amounts are recorded values, not a live payment or payout check.</p></Section>
       <Section title="Tour"><dl>
         <Line label="Date" value={text(b.preferred_date)} /><Line label="Pickup time" value={text(b.start_time)} />
         <Line label="Experience" value={text(b.tour_title ?? b.source_tour_id)} /><Line label="Pickup" value={text(b.pickup_location)} /><Line label="Drop-off" value={text(b.dropoff_location)} />
@@ -73,7 +76,7 @@ function BookingDetail() {
           <div className="sm:col-span-2"><Button variant="outline" disabled={busy || !note.trim()} onClick={() => void run(async () => { await update({ data: { id, appendOperationalNote: note.trim() } }); setNote(""); }, "Note added.")}>Add note</Button></div>
         </div></details>
       </Section>
-      <BookingPaymentsPanel bookingId={id} paymentLabel={b.payment_label} />
+      <BookingPaymentsPanel bookingId={id} paymentLabel={money?.refund ?? b.payment_label} />
       <Section title="Guest portal"><GuestPortalResponsePanel bookingId={id} /></Section>
       <Section title="Guide notes"><AdminGuideTourNotes bookingId={id} /></Section>
       <Section title="History"><dl><Line label="Created" value={new Date(b.created_at).toLocaleString("en-GB")} /><Line label="Booking status" value={text(b.status)} /></dl>{history.length ? <ul className="mt-3 divide-y divide-border text-sm">{history.slice().reverse().map((h, i) => <li key={i} className="py-2">{typeof h.at === "string" ? new Date(h.at).toLocaleString("en-GB") : "Change recorded"} · {h.changes && typeof h.changes === "object" ? Object.keys(h.changes).map((k) => k.replaceAll("_", " ")).join(", ") : "Operations updated"}</li>)}</ul> : <p className="mt-2 text-sm text-muted-foreground">No changes recorded.</p>}{b.status === "paid" ? <div className="mt-5 border-t border-border pt-4"><p className="text-sm text-muted-foreground">Cancellation submits a full refund and emails the guest.</p><Button className="mt-3" variant="destructive" disabled={busy} onClick={() => { if (window.confirm("Cancel this booking and submit a full refund? This cannot be undone.")) void run(() => refund({ data: { id } }), "Cancellation and refund submitted."); }}>Cancel and refund booking</Button></div> : null}</Section>

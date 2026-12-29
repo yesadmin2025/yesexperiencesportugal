@@ -34,8 +34,8 @@ function OperationsPage() {
     setErrors([]);
     // A payment-service outage must not hide today's scheduled tours.
     Promise.allSettled([
-      load({ data: { status: "all", dateFrom: today, limit: 500 } }),
-      load({ data: { status: "paid", undatedOnly: true, limit: 500 } }),
+      load({ data: { status: "all", dateFrom: today, operationsOnly: true, limit: 500 } }),
+      load({ data: { status: "paid", undatedOnly: true, operationsOnly: true, limit: 500 } }),
       loadPayments(),
     ]).then(([dated, missing, payments]) => {
       if (!live) return;
