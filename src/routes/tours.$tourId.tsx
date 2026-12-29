@@ -107,25 +107,24 @@ export const Route = createFileRoute("/tours/$tourId")({
       highlights: verifiedHighlights.length > 0 ? verifiedHighlights : base.highlights,
     };
     let priceState: ReturnType<typeof dehydrate> | null = null;
-    if (params.tourId === "arrabida-wine-allinclusive") {
-      try {
-        const rows = await getPublicTourPriceTierRows();
-        const overrides = normaliseTourPriceTierRows(rows);
-        const tiers = overrides[base.id];
-        if (tiers && Object.keys(tiers).length > 0) {
-          const priceFrom = Math.min(...Object.values(tiers).filter((n): n is number => n != null));
-          tour = {
-            ...tour,
-            priceFrom,
-            contextParagraph: tour.contextParagraph?.replace(`€${base.priceFrom}`, `€${priceFrom}`),
-          };
-          const prices = new QueryClient();
-          prices.setQueryData<TourPriceTiersMap>(TOUR_PRICE_TIERS_QUERY_KEY, overrides);
-          priceState = dehydrate(prices);
-        }
-      } catch {
-        // Network failure keeps this tour's approved direct-price fallback.
+    // Use the same read-only public pricing source for every released Signature.
+    // The full-group anchor and checkout tier data are hydrated together.
+    try {
+      const rows = await getPublicTourPriceTierRows();
+      const overrides = normaliseTourPriceTierRows(rows);
+      const fullGroupRate = overrides[base.id]?.[8];
+      if (typeof fullGroupRate === "number" && Number.isFinite(fullGroupRate) && fullGroupRate > 0) {
+        tour = {
+          ...tour,
+          priceFrom: fullGroupRate,
+          contextParagraph: tour.contextParagraph?.replace(`€${base.priceFrom}`, `€${fullGroupRate}`),
+        };
+        const prices = new QueryClient();
+        prices.setQueryData<TourPriceTiersMap>(TOUR_PRICE_TIERS_QUERY_KEY, overrides);
+        priceState = dehydrate(prices);
       }
+    } catch {
+      // Network failure keeps this tour's approved direct-price fallback.
     }
     try {
       const override = await getPublishedExperienceContent({ data: { tourId: params.tourId } });

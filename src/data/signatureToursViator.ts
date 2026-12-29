@@ -84,8 +84,8 @@ export type ViatorMeta = {
    */
   editorialChapters?: EditorialChapter[];
   /**
-   * OPTIONAL — real per-pax EUR price by group size, scraped from the
-   * Viator product page. Populate per tour as data is verified. When
+   * OPTIONAL — direct website per-pax EUR fallback by group size, synced
+   * to the verified tour_price_tiers.tiers snapshot. Not live OTA pricing. When
    * absent, the UI shows the `priceFrom` (8+) anchor with a clear "from"
    * label. Never invent values.
    */
@@ -94,7 +94,7 @@ export type ViatorMeta = {
 
 export const VIATOR_META: Record<string, ViatorMeta> = {
   // P23: public Viator listing and owner's supplier pricing screenshot (14 Jul 2026).
-  // Direct adult price = rounded Viator adult band × 0.85; minors use the site's approved age bands.
+  // Original reference: rounded Viator adult band × 0.85. Direct fallback is the verified DB snapshot below; minors use approved age bands.
   "p23-artisan-pottery-cork": {
     viatorUrl: "https://www.viator.com/tours/Lisbon/Bokun-Free-Product-June-2026/d538-349639P23",
     priceFromUSD: null,
@@ -111,7 +111,8 @@ export const VIATOR_META: Record<string, ViatorMeta> = {
     ],
     topReviews: [],
     gallery: [],
-    priceTiersEUR: { 2: 288, 3: 254, 4: 254, 5: 254, 6: 203, 7: 203, 8: 203 },
+    // Direct website tiers (DB snapshot 29 Dec 2026; not current OTA quotes).
+    priceTiersEUR: { 2: 288, 3: 254, 4: 254, 5: 229, 6: 203, 7: 203, 8: 203 },
   },
   "arrabida-wine-allinclusive": {
     viatorUrl:
@@ -339,8 +340,9 @@ export const VIATOR_META: Record<string, ViatorMeta> = {
       "/__l5e/assets-v1/2c89b5cf-0313-452c-9429-47dde8122817/yes-tour-e3ae2f33a7c4.webp",
     ],
     // Source: supplier.viator.com — Wild Beaches and Picnic Experience (TG1).
-    // Platform per-pax EUR: 2-6→€159, 7-8→€139. Direct = platform − 15%.
-    priceTiersEUR: { 2: 135, 3: 135, 4: 135, 5: 135, 6: 135, 7: 118, 8: 118 },
+    // Historical reference (not current): Platform per-pax EUR: 2-6→€159, 7-8→€139. Original policy: direct = platform − 15%.
+    // Direct website tiers (DB snapshot 29 Dec 2026; not current OTA quotes).
+    priceTiersEUR: { 2: 155, 3: 135, 4: 135, 5: 135, 6: 135, 7: 118, 8: 118 },
   },
   "arrabida-boat": {
     viatorUrl:
@@ -410,8 +412,9 @@ export const VIATOR_META: Record<string, ViatorMeta> = {
       "/__l5e/assets-v1/1177b9f6-a59c-4061-a129-f301a28895e0/yes-tour-b818b66db338.webp",
       "/__l5e/assets-v1/d2084a1d-3b62-4452-9ed7-c779bb01ec58/yes-tour-169b24606d3d.webp",
     ],
-    // Platform per-pax EUR: 2-3→€209, 4-5→€199, 6-8→€159. Direct = platform − 15%.
-    priceTiersEUR: { 2: 178, 3: 178, 4: 169, 5: 169, 6: 135, 7: 135, 8: 135 },
+    // Historical reference (not current): Platform per-pax EUR: 2-3→€209, 4-5→€199, 6-8→€159. Original policy: direct = platform − 15%.
+    // Direct website tiers (DB snapshot 29 Dec 2026; not current OTA quotes).
+    priceTiersEUR: { 2: 178, 3: 178, 4: 169, 5: 169, 6: 145, 7: 135, 8: 135 },
   },
   "tiles-workshop": {
     viatorUrl:
@@ -433,8 +436,9 @@ export const VIATOR_META: Record<string, ViatorMeta> = {
       "All entrances",
       "Cheese tasting",
     ],
-    // Platform per-pax EUR (Viator): 1→€279, 2-3→€215, 4-6→€189, 7-8→€159. Direct = platform − 15%.
-    priceTiersEUR: { 1: 237, 2: 183, 3: 183, 4: 161, 5: 161, 6: 161, 7: 135, 8: 135 },
+    // Historical reference (not current): Platform per-pax EUR (Viator): 1→€279, 2-3→€215, 4-6→€189, 7-8→€159. Original policy: direct = platform − 15%.
+    // Direct website tiers (DB snapshot 29 Dec 2026; not current OTA quotes).
+    priceTiersEUR: { 1: 237, 2: 183, 3: 183, 4: 161, 5: 161, 6: 161, 7: 145, 8: 135 },
     stops: [
       {
         name: "Mercado do Livramento",
@@ -499,8 +503,9 @@ export const VIATOR_META: Record<string, ViatorMeta> = {
     reviewCount: 22,
     rating: 5,
     recommendedPct: null,
-    // Platform per-pax EUR: 2→€239, 3-4→€189, 5-7→€149, 8→€119. Direct = platform − 15%.
-    priceTiersEUR: { 2: 203, 3: 161, 4: 161, 5: 127, 6: 127, 7: 127, 8: 101 },
+    // Historical reference (not current): Platform per-pax EUR: 2→€239, 3-4→€189, 5-7→€149, 8→€119. Original policy: direct = platform − 15%.
+    // Direct website tiers (DB snapshot 29 Dec 2026; not current OTA quotes).
+    priceTiersEUR: { 2: 203, 3: 161, 4: 161, 5: 139, 6: 127, 7: 127, 8: 127 },
     overview:
       "Make exploring beyond Lisbon city limits seamless—and enjoy multiple Portuguese culinary and cultural experiences in just one trip—on this private day tour. With your guide in the lead, visit the top-ranked Livramento Market in Setúbal, drive through Arrábida Natural Park, and make your very own cheese during a hands-on workshop in Azeitão. Finally, cap off your day out with a winery visit and tasting in the coastal village of Sesimbra.",
     included: [
@@ -738,8 +743,9 @@ export const VIATOR_META: Record<string, ViatorMeta> = {
     reviewCount: 51,
     rating: 5,
     recommendedPct: 94,
-    // Platform per-pax EUR: 2→€279, 3-4→€249, 5-8→€199. Direct = platform − 15%.
-    priceTiersEUR: { 2: 237, 3: 212, 4: 212, 5: 169, 6: 169, 7: 169, 8: 169 },
+    // Historical reference (not current): Platform per-pax EUR: 2→€279, 3-4→€249, 5-8→€199. Original policy: direct = platform − 15%.
+    // Direct website tiers (DB snapshot 29 Dec 2026; not current OTA quotes).
+    priceTiersEUR: { 2: 237, 3: 212, 4: 199, 5: 169, 6: 169, 7: 169, 8: 169 },
     overview:
       "Portugal’s Alentejo region is famous for its history and wine, but it can be difficult to access with public transportation. Skip the rental cars and book a private day trip from Lisbon to Evora, the capital of Alentejo. With your guide, visit local wineries for guided tastings and explore the highlights of the city, including the eerie Chapel of Bones.",
     included: [
@@ -843,8 +849,9 @@ export const VIATOR_META: Record<string, ViatorMeta> = {
     reviewCount: 26,
     rating: 5,
     recommendedPct: null,
-    // Platform per-pax EUR: 2→€318, 3-7→€189, 8→€179. Direct = platform − 15%.
-    priceTiersEUR: { 2: 270, 3: 161, 4: 161, 5: 161, 6: 161, 7: 161, 8: 152 },
+    // Historical reference (not current): Platform per-pax EUR: 2→€318, 3-7→€189, 8→€179. Original policy: direct = platform − 15%.
+    // Direct website tiers (DB snapshot 29 Dec 2026; not current OTA quotes).
+    priceTiersEUR: { 2: 270, 3: 199, 4: 161, 5: 161, 6: 161, 7: 161, 8: 152 },
     overview:
       "Discover Portugal’s historic heartlands on this private full‑day tour to Tomar—home to the medieval Templar fortress—and the scholarly city of Coimbra, with its ancient university and rich traditions. With a dedicated driver and guide, enjoy a relaxed pace, insightful stories, and a seamless route through two of Portugal’s most culturally significant cities.",
     included: [
@@ -1096,8 +1103,9 @@ export const VIATOR_META: Record<string, ViatorMeta> = {
       },
     ],
     // Source: supplier.viator.com — TG1, Jun 18 2026 – no end date.
-    // Platform per-pax EUR: 2-3→€359, 4-6→€299, 7-8→€239. Direct = platform − 15%.
-    priceTiersEUR: { 2: 305, 3: 305, 4: 254, 5: 254, 6: 254, 7: 203, 8: 203 },
+    // Historical reference (not current): Platform per-pax EUR: 2-3→€359, 4-6→€299, 7-8→€239. Original policy: direct = platform − 15%.
+    // Direct website tiers (DB snapshot 29 Dec 2026; not current OTA quotes).
+    priceTiersEUR: { 2: 305, 3: 305, 4: 254, 5: 254, 6: 229, 7: 203, 8: 203 },
   },
 };
 

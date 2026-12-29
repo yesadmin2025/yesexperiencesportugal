@@ -24,7 +24,7 @@ const PATH = "/lisbon-wine-tour-prices-and-inclusions";
 const PAGE_URL = `${WEBSITE_URL}${PATH}`;
 const TITLE = "Lisbon Wine Tour Prices — What's Included, Per Person";
 const DESCRIPTION =
-  "See private wine tour prices from Lisbon and what’s included: tastings, lunch, private transport and local host, with per-person pricing and online booking.";
+  "See private wine tour prices from Lisbon and what’s included: tastings, private transport, local host and lunch on the all-inclusive day, with per-person pricing and online booking.";
 
 const crumbs = [
   { name: "Home", path: "/" },
@@ -47,7 +47,7 @@ const BOOKABLE_IDS = PRICED_IDS;
 const FAQS = [
   {
     q: "How much is a wine tour from Lisbon?",
-    a: "Per person, from €101 for the Azeitão cheese-and-wine day, from €135 for the all-inclusive Arrábida wine tour and from €169 for the Évora and Alentejo day. The price you see on the tour page is the price you pay — private vehicle, host and tastings included.",
+    a: `Per person for a group of eight: ${DAYS.map((day) => `from €${day.priceFrom} for ${day.title}`).join("; ")}. Choose your group size for the exact price. Private vehicle, host and tastings are included; lunch is included on the all-inclusive Arrábida wine day.`,
   },
   {
     q: "Are wine tastings included in the price?",

@@ -1,11 +1,11 @@
 // Real per-pax price resolver — Studio V3 + Reveal.
 //
 // Truth model:
-//   1. signatureTours[id].priceFrom is the EUR "from" anchor (= Viator
+//   1. signatureTours[id].priceFrom is the EUR direct website "from" anchor (=
 //      8+ pax tier, the lowest per-person rate).
 //   2. VIATOR_META[id].priceTiersEUR (optional) carries the REAL per-pax
-//      EUR rate for each smaller group size, scraped from the live Viator
-//      product page. When present, we display the exact per-pax rate for
+//      EUR fallback for each smaller group size, synced to the verified
+//      direct DB tier snapshot. When present, we display the exact per-pax rate for
 //      the traveler's chosen guest count.
 //   3. When tier data is absent, we NEVER invent it — we fall back to the
 //      "from" anchor and the UI labels it as such.
@@ -16,7 +16,7 @@ import type { SignatureTour } from "./signatureTours";
 export type PerPaxResolution = {
   /** EUR per person — either real (tier-matched) or the "from" anchor. */
   eurPerPax: number;
-  /** True when the value came from real Viator tier data for THIS group size. */
+  /** True when the value came from direct website tier data for THIS group size. */
   real: boolean;
   /** Group size we resolved against (clamped to 1..8). */
   tier: number;
