@@ -75,7 +75,7 @@ export function auditSignatureTierMonotonicity(): TourMonotonicityFinding[] {
 
 /**
  * Owner-acknowledged non-monotonic steps present in the currently APPROVED
- * tier data (2026-08 audit). Listed as `tourId` -> smaller party size.
+ * tier data (29 Dec 2026 verified direct snapshot). Listed as `tourId` -> smaller party size.
  *
  * These are reported, not fixed: correcting them changes approved amounts and
  * needs an owner decision. The regression test fails if a NEW drop appears,
@@ -83,14 +83,4 @@ export function auditSignatureTierMonotonicity(): TourMonotonicityFinding[] {
  */
 export const ACKNOWLEDGED_NON_MONOTONIC_STEPS: Readonly<
   Record<string, readonly number[]>
-> = {
-  "arrabida-boat": [5],
-  // Arrábida wine's approved December 2026 direct tiers no longer have a drop.
-  "azeitao-cheese": [4, 7],
-  "evora-alentejo": [4],
-  "southwest-vicentine-coast": [6],
-  "tiles-workshop": [6],
-  "tomar-coimbra": [2],
-  // Pending owner review: P23 direct price bands (5 → 6 guests total drops).
-  "p23-artisan-pottery-cork": [5],
-};
+> = {};

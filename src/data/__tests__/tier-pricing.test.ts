@@ -61,13 +61,13 @@ describe("Signature ↔ Viator meta ↔ Studio v2 blueprint — southwest-vicent
     expect(blueprint.pricePerGuestFrom).toBe(203);
   });
 
-  it("has the expected discounted per-tier rate ladder (platform − 15%)", () => {
+  it("matches the verified direct per-tier rate ladder (29 December 2026)", () => {
     expect(meta.priceTiersEUR).toEqual({
       2: 305,
       3: 305,
       4: 254,
       5: 254,
-      6: 254,
+      6: 229,
       7: 203,
       8: 203,
     });
@@ -81,7 +81,8 @@ describe("resolvePerPaxEur — auto-picks correct tier from guest count", () => 
     [2, 305, true],
     [3, 305, true],
     [4, 254, true],
-    [6, 254, true],
+    [5, 254, true],
+    [6, 229, true],
     [7, 203, true],
     [8, 203, true],
     [10, 203, true], // clamps up to tier 8

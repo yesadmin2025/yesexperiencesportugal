@@ -11,7 +11,7 @@ import { signatureTours } from "@/data/signatureTours";
  * 8-guest tier — the lowest per-person price a guest can ever be charged.
  *
  * TIER_8 below mirrors `tour_price_tiers.tiers->>'8'` as verified against
- * the live table on 2026-07-28. If a tier changes in the database, this
+ * the live table on 2026-12-29. If a tier changes in the database, this
  * table AND `priceFrom` must be updated in the same change — otherwise a
  * card advertises a price Stripe will never charge.
  */
@@ -19,7 +19,7 @@ const TIER_8: Record<string, number> = {
   "p23-artisan-pottery-cork": 203,
   "arrabida-boat": 135,
   "arrabida-wine-allinclusive": 179,
-  "azeitao-cheese": 101,
+  "azeitao-cheese": 127,
   "evora-alentejo": 169,
   "fatima-nazare-obidos": 135,
   "roman-heritage-alentejo": 254,

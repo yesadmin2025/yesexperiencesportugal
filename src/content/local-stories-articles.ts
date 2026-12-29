@@ -2428,11 +2428,11 @@ export const LOCAL_STORIES_ARTICLES: LocalStoryArticle[] = [
     standfirst:
       "No vague 'contact us for pricing' — here are real numbers from the days we run, and what drives them.",
     directAnswer:
-      "Private full-day tours in Portugal typically cost between €101 and €254 per person, depending on the day and the group size — the per-person price falls as the group grows. On YES Experiences wine days, tastings, lunch, private transport and hotel pickup are included in the price shown.",
+      "Our private full-day experiences from Lisbon start between €118 and €254 per person for eight guests, depending on the experience. The exact rate varies by group size. Private transport, hotel pickup and the listed tastings are included on our wine days; lunch is included on the all-inclusive Arrábida day.",
     sections: [
       {
         heading: "The honest range.",
-        body: "Our private full-day experiences from Lisbon start between €101 and €254 per person, depending on the day and the group size. Wine days in Arrábida start around €135 per person; longer or more remote days — the Vicentine Coast, deep Alentejo — sit higher because the drive is longer and the day runs 9 to 12 hours.",
+        body: "Our private full-day experiences from Lisbon start between €118 and €254 per person for eight guests, depending on the experience. The all-inclusive Arrábida wine day starts from €179 per person for eight guests; longer or more remote days — the Vicentine Coast, deep Alentejo — sit higher because the drive is longer and the day runs 9 to 12 hours.",
       },
       {
         heading: "The price per person moves with the group.",
@@ -2440,7 +2440,7 @@ export const LOCAL_STORIES_ARTICLES: LocalStoryArticle[] = [
       },
       {
         heading: "What is included matters more than the headline.",
-        body: "On our wine days, tastings at family wineries, a traditional lunch, private transport and hotel pickup are included in the price. When you compare offers, check whether tastings, lunch and entrances are inside the number or added on the day — that is where 'cheaper' tours catch up.",
+        body: "On our wine days, the listed tastings, private transport and hotel pickup are included. A traditional lunch is included on the all-inclusive Arrábida wine day; on Azeitão and Évora wine days lunch is at your own expense. When you compare offers, check whether tastings, lunch and entrances are inside the number or added on the day — that is where 'cheaper' tours catch up.",
       },
       {
         heading: "Private versus group, in money terms.",
@@ -2464,7 +2464,7 @@ export const LOCAL_STORIES_ARTICLES: LocalStoryArticle[] = [
     faq: [
       {
         q: "How much is a private wine tour from Lisbon?",
-        a: "Our Arrábida wine day starts from €135 per person, with tastings, lunch, private transport and hotel pickup included. The per-person price varies with group size.",
+        a: "Our all-inclusive Arrábida wine day starts from €179 per person for eight guests, with tastings, lunch, private transport and hotel pickup included. The per-person price varies with group size.",
       },
       {
         q: "Are there hidden extras?",

@@ -58,7 +58,7 @@ export const Route = createFileRoute("/book")({
       {
         name: "description",
         content:
-          `Private day trips from Lisbon from €101 per person, hotel pickup, licensed local team. Confirm instantly by card, or call ${PHONE_DISPLAY}.`,
+          `Private day trips from Lisbon from €${Math.min(...publicSignatureTours.map((tour) => tour.priceFrom))} per person for eight guests, hotel pickup, licensed local team. Confirm instantly by card, or call ${PHONE_DISPLAY}.`,
       },
       { property: "og:title", content: "Book a Private Day Trip in Portugal — Prices & Contact" },
       {

@@ -700,7 +700,7 @@ export const signatureTours: SignatureTour[] = [
     region: "Azeitão · Sesimbra",
     duration: "Full Day",
     durationHours: "8–9h",
-    priceFrom: 101,
+    priceFrom: 127,
     theme: "Gastronomy",
     blurb:
       "Hands-on cheese making in Azeitão, a selected winery tasting nearby, then sea air and the castle above Sesimbra.",
