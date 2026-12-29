@@ -834,7 +834,7 @@ export const LOCAL_STORIES_ARTICLES: LocalStoryArticle[] = [
     h1: "Private Sintra Day Tour from Lisbon — without the queues",
     eyebrow: "Lisbon · Private Sintra Day",
     standfirst:
-      "Quieter palaces and forest paths, Cabo da Roca and Cascais, finishing with a small private wine tasting.",
+      "Choose two Sintra palaces, or one palace and a Colares wine visit; then follow the Atlantic coast from Cabo da Roca to Cascais.",
     directAnswer:
       "A private Sintra day tour from Lisbon lasts about 8–10 hours, from €161, with pickup at your Lisbon address. It covers Sintra's palaces and gardens, Cabo da Roca and Cascais, and confirms instantly online.",
     sections: [
@@ -845,7 +845,7 @@ export const LOCAL_STORIES_ARTICLES: LocalStoryArticle[] = [
       },
       {
         heading: "A working winery, not just the postcard list.",
-        body: "Most Sintra day tours stop at the palaces and leave. We add a quiet tasting at Adega Regional de Colares — vines planted in Atlantic sand — and a lunch break above the cliffs at Azenhas do Mar. The mood matters as much as the monuments.",
+        body: "For travelers who prefer a taste of the region alongside its palaces, choose one palace and a visit with wine tasting in Colares, where vineyards grow in Atlantic sand. Alternatively, choose two palaces. Both options follow the coast toward Cascais, and there's time for lunch at your own expense.",
       },
       {
         heading: "The train takes you to the town. We take you to the day.",
@@ -871,7 +871,7 @@ export const LOCAL_STORIES_ARTICLES: LocalStoryArticle[] = [
     faq: [
       {
         q: "How long is a Sintra day tour from Lisbon?",
-        a: "A full private day is about 8 hours door-to-door, with hotel pickup in Lisbon, two palaces or estates in Sintra, Cabo da Roca and a stop in Cascais before returning. We can shorten it to a half-day (~5 hours) on request.",
+        a: "A full private day lasts about 8–10 hours, including private pickup, your choice of two palaces or one palace and a Colares wine visit, Cabo da Roca and Cascais. Ask us about a shorter tailor-made itinerary if you have less time.",
       },
       {
         q: "Is a private Sintra tour worth it vs the train?",
@@ -879,11 +879,11 @@ export const LOCAL_STORIES_ARTICLES: LocalStoryArticle[] = [
       },
       {
         q: "Which palaces are included on the Sintra day tour?",
-        a: "We typically visit two of: Pena Palace, Quinta da Regaleira, Monserrate and the National Palace of Sintra. The pair is chosen on the day based on opening times and crowds — your guide picks the calmest combination.",
+        a: "Choose two palace tickets, or one palace ticket with a Colares wine visit and tasting. Options may include Pena Palace, Quinta da Regaleira, Monserrate and the National Palace of Sintra, depending on opening times, timed-entry availability and your preferences.",
       },
       {
         q: "Do you include Cabo da Roca and Cascais?",
-        a: "Yes. After Sintra we drive west to Cabo da Roca — the westernmost point of mainland Europe — then down the Atlantic road to Cascais for late afternoon. A small private wine tasting at Adega Regional de Colares can be added on request.",
+        a: "Yes. After Sintra we drive west to Cabo da Roca — the westernmost point of mainland Europe — then down the Atlantic road to Cascais. The Colares wine visit and tasting are included when you choose the one-palace-and-wine option.",
       },
       {
         q: "Where does the Sintra tour start and end?",
@@ -2098,7 +2098,7 @@ export const LOCAL_STORIES_ARTICLES: LocalStoryArticle[] = [
       },
     ],
     ctaLead:
-      "Private to your party, with the atelier, tasting, lunch and tile shipping already arranged.",
+      "Private to your party, with the tile workshop, regional winery tasting and tile shipping included. There is time for lunch in Sesimbra at your own expense.",
     ctaLabel: "See dates & reserve",
     signatureSlug: "tiles-workshop",
     relatedSignatures: [
@@ -2121,7 +2121,7 @@ export const LOCAL_STORIES_ARTICLES: LocalStoryArticle[] = [
       },
       {
         q: "How long is the day?",
-        a: "Eight to nine hours door to door from your Lisbon accommodation, including the workshop, a winery tasting, lunch and time in Sesimbra.",
+        a: "Eight to nine hours door to door from your Lisbon accommodation, including the workshop, a winery tasting and time in Sesimbra, with a lunch break at your own expense.",
       },
       {
         q: "Is it suitable for children?",
