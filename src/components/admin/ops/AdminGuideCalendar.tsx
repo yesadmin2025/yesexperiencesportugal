@@ -6,7 +6,7 @@
  */
 import { Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 import { MonthCalendar, type CalendarDayTone } from "@/components/calendar/MonthCalendar";
 import { Button } from "@/components/ui/button";
@@ -18,7 +18,6 @@ type Row = List["bookings"][number] & { guests?: number | null; start_time?: str
 type Guide = { id: string; name: string | null; active?: boolean | null };
 
 const lisbonToday = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Lisbon" }).format(new Date());
-const inactive = (b: Row) => b.status === "cancelled" || b.status === "refunded" || b.status === "failed";
 
 export function AdminGuideCalendar() {
   const load = useServerFn(listOpsBookings);
@@ -26,19 +25,24 @@ export function AdminGuideCalendar() {
   const [month, setMonth] = useState(today.slice(0, 7));
   const [selected, setSelected] = useState(today);
   const [list, setList] = useState<List | null>(null);
+  const [loadError, setLoadError] = useState(false);
+  const request = useRef(0);
   const [guideFilter, setGuideFilter] = useState("all");
 
   const refresh = useCallback(() => {
     const first = new Date(`${month}-01T12:00:00Z`);
     const last = new Date(Date.UTC(first.getUTCFullYear(), first.getUTCMonth() + 1, 0)).toISOString().slice(0, 10);
-    load({ data: { status: "all", dateFrom: `${month}-01`, dateTo: last, limit: 500 } })
-      .then(setList)
-      .catch((e) => toast.error(e instanceof Error ? e.message : "Could not load the calendar."));
+    const current = ++request.current;
+    setList(null);
+    setLoadError(false);
+    load({ data: { status: "all", dateFrom: `${month}-01`, dateTo: last, operationsOnly: true, limit: 500 } })
+      .then((result) => { if (request.current === current) setList(result); })
+      .catch((e) => { if (request.current !== current) return; setLoadError(true); toast.error(e instanceof Error ? e.message : "Could not load the calendar."); });
   }, [load, month]);
   useEffect(refresh, [refresh]);
 
   const guides = (list?.guides ?? []) as Guide[];
-  const rows = ((list?.bookings ?? []) as Row[]).filter((b) => !inactive(b) && (guideFilter === "all" || (guideFilter === "none" ? !b.guide_id : b.guide_id === guideFilter)));
+  const rows = ((list?.bookings ?? []) as Row[]).filter((b) => (guideFilter === "all" || (guideFilter === "none" ? !b.guide_id : b.guide_id === guideFilter)));
 
   const days = useMemo(() => {
     const first = new Date(`${month}-01T12:00:00Z`);
@@ -68,6 +72,7 @@ export function AdminGuideCalendar() {
 
   return (
     <div className="space-y-5">
+      {loadError ? <p role="alert" className="text-sm text-destructive">Calendar could not load. <button type="button" className="underline" onClick={refresh}>Retry</button></p> : !list ? <p role="status" className="text-sm text-muted-foreground">Loading calendar…</p> : list.total > 500 ? <p role="status" className="text-sm text-muted-foreground">Showing the first 500 tours. Check all bookings for the complete list.</p> : null}
       <label className="block text-xs text-muted-foreground">
         Guide
         <select value={guideFilter} onChange={(e) => setGuideFilter(e.target.value)} className="mt-1 block h-11 w-full border border-border bg-background px-3 text-sm text-foreground sm:w-64">

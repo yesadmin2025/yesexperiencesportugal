@@ -8,6 +8,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { isOperationalTour } from "@/lib/ops/operational-visibility";
 import type { Json } from "@/integrations/supabase/types";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -510,7 +511,7 @@ export const listAdminBookingCalendar = createServerFn({ method: "POST" })
     const { data: rows, error } = await supabaseAdmin
       .from("bookings")
       .select(
-        "id, preferred_date, source_tour_id, booking_type, guests, customer_name, customer_email, status, booking_details",
+        "id, preferred_date, source_tour_id, booking_type, guests, customer_name, customer_email, status, booking_details, stripe_session_id, metadata",
       )
       .in("status", ["paid", "pending"])
       .gte("preferred_date", data.from)
@@ -519,5 +520,5 @@ export const listAdminBookingCalendar = createServerFn({ method: "POST" })
       .limit(500);
 
     if (error) throw new Error(error.message);
-    return { bookings: rows ?? [] };
+    return { bookings: (rows ?? []).filter(isOperationalTour).map(({ stripe_session_id: _session, metadata: _metadata, ...booking }) => booking) };
   });

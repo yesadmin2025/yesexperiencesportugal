@@ -11,6 +11,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import type { Json } from "@/integrations/supabase/types";
+import { isOperationalTour } from "@/lib/ops/operational-visibility";
 import { canonicalize, canonicalizeAll, type ActiveAssignment, type RawBooking } from "@/lib/ops/booking-read-model";
 import { buildBookingBriefSections, briefSectionsToText, type BriefBookingRow } from "@/lib/ops/booking-brief";
 import { normalizeSnapshotItinerary } from "@/lib/booking-snapshot-contract";
@@ -167,7 +168,7 @@ export const listOpsBookings = createServerFn({ method: "POST" })
     // Guide truth = active tour_assignments (never the mirror column).
     const assignments = await loadActiveAssignments(supabaseAdmin, list.map((r) => r.id));
     let rows = canonicalizeAll(list, assignments).map((r) => ({ ...r, ...listRowExtras(r.booking_details) }));
-    if (data.operationsOnly) rows = rows.filter((r) => r.status !== "cancelled" && r.status !== "refunded" && r.status !== "failed" && r.completeness.state !== "package_payment");
+    if (data.operationsOnly) rows = rows.filter(isOperationalTour);
     if (data.guide && data.guide !== "all") {
       rows = rows.filter((r) => (data.guide === "unassigned" ? r.guide_id === null : r.guide_id === data.guide));
     }
