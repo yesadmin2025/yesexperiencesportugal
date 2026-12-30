@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { hashConfig, logAiUsage } from "@/lib/aiAuditLog.server";
+import { safeGatewayError } from "@/lib/aiAuditHelpers";
 import { rateLimit } from "@/lib/rateLimit.server";
 import {
   STUDIO_INTENT_MODEL,
@@ -101,6 +102,7 @@ export const adviseStudioIntent = createServerFn({ method: "POST" })
       feature: "studio_intent_advisor",
       prompt: STUDIO_INTENT_PROMPT_VERSION,
       schema: STUDIO_INTENT_SCHEMA_VERSION,
+      request: "2026-12-30.v2",
       state: input,
     });
     const startedAt = Date.now();
@@ -120,7 +122,7 @@ export const adviseStudioIntent = createServerFn({ method: "POST" })
           // Function tools on gpt-5.6-luna via /v1/chat/completions must not use reasoning.
           // The gateway otherwise defaults to a reasoning effort and OpenAI rejects the request.
           reasoning_effort: "none",
-          temperature: 0.1,
+          // Omit optional sampling controls for compatibility with the gateway.
           messages: [
             {
               role: "system",
@@ -159,7 +161,7 @@ export const adviseStudioIntent = createServerFn({ method: "POST" })
                     suggestedRefineIntentIds: {
                       type: "array",
                       maxItems: 2,
-                      uniqueItems: true,
+                      // The local validator already removes repeated IDs.
                       items: { type: "string", enum: [...refineIds] },
                     },
                     rationaleCode: {
@@ -194,10 +196,10 @@ export const adviseStudioIntent = createServerFn({ method: "POST" })
           tool_choice: { type: "function", function: { name: "classify_studio_intent" } },
         }),
       });
-      clearTimeout(timeout);
       const latencyMs = Date.now() - startedAt;
 
       if (!response.ok) {
+        const body: unknown = await response.json().catch(() => null);
         await logAiUsage({
           provider: "lovable_ai",
           model: STUDIO_INTENT_MODEL,
@@ -206,6 +208,7 @@ export const adviseStudioIntent = createServerFn({ method: "POST" })
           latencyMs,
           configHash,
           errorCode: String(response.status),
+          errorMessage: safeGatewayError(response.status, body),
         });
         return fallback();
       }
@@ -253,7 +256,6 @@ export const adviseStudioIntent = createServerFn({ method: "POST" })
       });
       return { interpretation, source: "ai" };
     } catch (error) {
-      clearTimeout(timeout);
       await logAiUsage({
         provider: "lovable_ai",
         model: STUDIO_INTENT_MODEL,
@@ -264,5 +266,7 @@ export const adviseStudioIntent = createServerFn({ method: "POST" })
         errorCode: error instanceof Error && error.name === "AbortError" ? "timeout" : "exception",
       });
       return fallback();
+    } finally {
+      clearTimeout(timeout);
     }
   });

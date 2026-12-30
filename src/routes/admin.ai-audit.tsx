@@ -3,6 +3,7 @@ import { zodValidator, fallback } from "@tanstack/zod-adapter";
 import { z } from "zod";
 import { useEffect, useMemo, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { AI_AUDIT_PAGE_SIZE as PAGE_SIZE, AI_AUDIT_STATS_LIMIT, auditPageBounds } from "@/lib/aiAuditHelpers";
 
 interface UsageRow {
   id: string;
@@ -20,13 +21,13 @@ interface Stats {
   total: number;
   success: number;
   failures: number;
+  fallbacks: number;
   lastSuccessAt: string | null;
   lastFailureAt: string | null;
   avgLatency: number | null;
   byProvider: Record<string, number>;
 }
 
-const PAGE_SIZE = 50;
 const STATUS_OPTIONS = ["all", "success", "failure", "rate_limited", "fallback"] as const;
 const PROVIDER_OPTIONS = ["all", "openai", "lovable_ai", "none"] as const;
 
@@ -47,44 +48,71 @@ function AuditPage() {
   const { page, status, provider } = Route.useSearch();
 
   const [allRows, setAllRows] = useState<UsageRow[] | null>(null);
+  const [pageRows, setPageRows] = useState<UsageRow[] | null>(null);
+  const [totalCount, setTotalCount] = useState(0);
+  const [refresh, setRefresh] = useState(0);
   const [error, setError] = useState<string | null>(null);
   const [allowed, setAllowed] = useState<boolean | null>(null);
 
   useEffect(() => {
     let active = true;
+    setError(null);
+    setAllRows(null);
+    setPageRows(null);
+    setTotalCount(0);
     (async () => {
-      const { data: userData } = await supabase.auth.getUser();
-      if (!userData.user) {
-        if (active) setAllowed(false);
-        return;
+      try {
+        const { data: userData, error: authError } = await supabase.auth.getUser();
+        if (!active) return;
+        if (authError || !userData.user) {
+          setAllowed(false);
+          return;
+        }
+        const { data: isAdmin, error: roleError } = await supabase.rpc("has_role", {
+          _user_id: userData.user.id,
+          _role: "admin",
+        });
+        if (!active) return;
+        if (roleError || isAdmin !== true) {
+          setAllowed(false);
+          return;
+        }
+        setAllowed(true);
+        const queryRows = () => {
+          let query = supabase
+            .from("ai_usage_logs")
+            .select("id,created_at,provider,model,feature,status,latency_ms,error_code,error_message", { count: "exact" })
+            .order("created_at", { ascending: false })
+            .order("id", { ascending: false });
+          if (status !== "all") query = query.eq("status", status);
+          if (provider !== "all") query = query.eq("provider", provider);
+          return query;
+        };
+        // Full-history count and page; detailed summary from a bounded sample.
+        const { data: sample, count, error: sampleError } = await queryRows().limit(AI_AUDIT_STATS_LIMIT);
+        if (!active) return;
+        if (sampleError || count === null) {
+          setError("Could not load AI audit statistics. Please retry.");
+          return;
+        }
+        const bounds = auditPageBounds(page, count);
+        const { data: rows, error: pageError } = await queryRows().range(bounds.from, bounds.to);
+        if (!active) return;
+        if (pageError) {
+          setError("Could not load AI audit records. Please retry.");
+          return;
+        }
+        setTotalCount(count);
+        setAllRows((sample ?? []) as UsageRow[]);
+        setPageRows((rows ?? []) as UsageRow[]);
+      } catch {
+        if (active) setError("Could not load AI audit. Please retry.");
       }
-      const { data, error } = await supabase
-        .from("ai_usage_logs")
-        .select("id,created_at,provider,model,feature,status,latency_ms,error_code,error_message")
-        .order("created_at", { ascending: false })
-        .limit(1000);
-      if (!active) return;
-      if (error) {
-        setAllowed(false);
-        setError(error.message);
-        return;
-      }
-      setAllowed(true);
-      setAllRows((data ?? []) as UsageRow[]);
     })();
-    return () => {
-      active = false;
-    };
-  }, []);
+    return () => { active = false; };
+  }, [page, status, provider, refresh]);
 
-  const filtered = useMemo(() => {
-    if (!allRows) return null;
-    return allRows.filter((r) => {
-      if (status !== "all" && r.status !== status) return false;
-      if (provider !== "all" && r.provider !== provider) return false;
-      return true;
-    });
-  }, [allRows, status, provider]);
+  const filtered = allRows;
 
   const stats: Stats | null = useMemo(() => {
     if (!filtered) return null;
@@ -99,6 +127,7 @@ function AuditPage() {
       total: filtered.length,
       success: success.length,
       failures: failures.length,
+      fallbacks: filtered.filter((r) => r.status === "fallback").length,
       lastSuccessAt: success[0]?.created_at ?? null,
       lastFailureAt: failures[0]?.created_at ?? null,
       avgLatency: latencies.length
@@ -108,11 +137,7 @@ function AuditPage() {
     };
   }, [filtered]);
 
-  const totalPages = filtered ? Math.max(1, Math.ceil(filtered.length / PAGE_SIZE)) : 1;
-  const safePage = Math.min(page, totalPages);
-  const pageRows = filtered
-    ? filtered.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE)
-    : null;
+  const { pages: totalPages, safePage } = auditPageBounds(page, totalCount);
 
   if (allowed === false) {
     return (
@@ -141,11 +166,12 @@ function AuditPage() {
           </Link>
         </div>
         <p className="mt-2 max-w-2xl text-sm text-[color:var(--charcoal)]/70">
-          Every narrative generation call is logged here. The API key value is never stored.
+          Recorded AI activity across Studio and Builder. The API key value is never stored.
         </p>
 
         {/* Filters */}
         <div className="mt-6 flex flex-wrap items-center gap-3">
+          <button type="button" onClick={() => setRefresh((n) => n + 1)} className="rounded-md border border-[color:var(--charcoal)]/15 bg-white px-3 py-1 text-xs">Refresh</button>
           <FilterSelect label="Status" value={status} options={STATUS_OPTIONS} paramKey="status" />
           <FilterSelect
             label="Provider"
@@ -169,13 +195,17 @@ function AuditPage() {
           )}
         </div>
 
+        {error && <p role="alert" className="mt-4 rounded-lg bg-rose-50 p-3 text-sm text-rose-800">{error}</p>}
         {stats && (
-          <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
-            <Stat label="Total calls" value={String(stats.total)} />
-            <Stat label="Successful" value={String(stats.success)} />
-            <Stat label="Failures" value={String(stats.failures)} />
+          <>
+          <p className="mt-6 text-xs text-[color:var(--charcoal)]/70">Summary of {stats.total.toLocaleString()} most recent matching records; {totalCount.toLocaleString()} matching records in full history.</p>
+          <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <Stat label="Matching history" value={totalCount.toLocaleString()} />
+            <Stat label="Successful (sample)" value={String(stats.success)} />
+            <Stat label="Failures / rate limits (sample)" value={String(stats.failures)} />
+            <Stat label="Fallbacks (sample)" value={String(stats.fallbacks)} />
             <Stat
-              label="Avg latency"
+              label="Avg latency (sample)"
               value={stats.avgLatency !== null ? `${stats.avgLatency} ms` : "—"}
             />
             <Stat
@@ -195,13 +225,15 @@ function AuditPage() {
               }
             />
           </div>
+          </>
         )}
 
         <div className="mt-8 overflow-x-auto rounded-2xl border border-[color:var(--charcoal)]/10 bg-white">
-          <table className="w-full min-w-[640px] text-left text-sm">
+          <table className="w-full min-w-[860px] text-left text-sm">
             <thead className="bg-[color:var(--ivory)] text-xs uppercase tracking-wider text-[color:var(--charcoal)]/60">
               <tr>
                 <th className="px-4 py-3">When</th>
+                <th className="px-4 py-3">Feature</th>
                 <th className="px-4 py-3">Provider</th>
                 <th className="px-4 py-3">Model</th>
                 <th className="px-4 py-3">Status</th>
@@ -210,15 +242,17 @@ function AuditPage() {
               </tr>
             </thead>
             <tbody>
-              {pageRows === null ? (
+              {error ? (
+                <tr><td colSpan={7} className="px-4 py-8 text-center text-sm">Unable to load records.</td></tr>
+              ) : pageRows === null ? (
                 <tr>
-                  <td colSpan={6} className="px-4 py-8 text-center text-[color:var(--charcoal)]/50">
+                  <td colSpan={7} className="px-4 py-8 text-center text-[color:var(--charcoal)]/50">
                     Loading…
                   </td>
                 </tr>
               ) : pageRows.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="px-4 py-8 text-center text-[color:var(--charcoal)]/50">
+                  <td colSpan={7} className="px-4 py-8 text-center text-[color:var(--charcoal)]/50">
                     No calls match these filters.
                   </td>
                 </tr>
@@ -228,6 +262,7 @@ function AuditPage() {
                     <td className="px-4 py-3 text-[color:var(--charcoal)]/80">
                       {new Date(r.created_at).toLocaleString()}
                     </td>
+                    <td className="px-4 py-3 text-xs">{r.feature}</td>
                     <td className="px-4 py-3">{r.provider}</td>
                     <td className="px-4 py-3 text-[color:var(--charcoal)]/70">{r.model ?? "—"}</td>
                     <td className="px-4 py-3">
@@ -251,11 +286,11 @@ function AuditPage() {
         </div>
 
         {/* Pagination */}
-        {filtered && filtered.length > 0 && (
+        {pageRows && totalCount > 0 && (
           <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
             <div className="text-xs text-[color:var(--charcoal)]/60">
               Showing {(safePage - 1) * PAGE_SIZE + 1}–
-              {Math.min(safePage * PAGE_SIZE, filtered.length)} of {filtered.length}
+              {Math.min(safePage * PAGE_SIZE, totalCount)} of {totalCount}
             </div>
             <div className="flex items-center gap-2">
               <PageLink page={safePage - 1} disabled={safePage <= 1}>
