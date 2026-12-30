@@ -1,6 +1,7 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { AdminSectionTitle, AdminShell } from "@/components/admin/AdminShell";
+import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/admin/studio-proposals")({
@@ -32,28 +33,38 @@ interface Row {
 function StudioProposalsPage() {
   const [rows, setRows] = useState<Row[] | null>(null);
   const [error, setError] = useState<string | null>(null);
-  useEffect(() => {
+  const [query, setQuery] = useState("");
+  const [loading, setLoading] = useState(true);
+  const refresh = useCallback(() => {
+    setLoading(true);
+    setError(null);
     supabase
       .from("studio_proposals")
       .select("id, created_at, title, duration, per_pax_eur, guests, date_label, pickup")
       .order("created_at", { ascending: false })
       .limit(300)
       .then(({ data, error }) => {
-        if (error) setError(error.message);
+        if (error) { setRows(null); setError("Could not load proposals. Tap Refresh to retry."); }
         else setRows((data ?? []) as Row[]);
+        setLoading(false);
       });
   }, []);
+  useEffect(refresh, [refresh]);
+  const term = query.trim().toLowerCase();
+  const visible = (rows ?? []).filter((r) => !term || [r.title, r.date_label, r.pickup].some((value) => value?.toLowerCase().includes(term)));
 
   return (
-    <AdminShell title="Studio proposals" eyebrow="Guests & bookings">
-      <AdminSectionTitle count={rows?.length}>Every day revealed in Studio</AdminSectionTitle>
+    <AdminShell title="Studio proposals" eyebrow="Guests & bookings" actions={<Button variant="outline" size="sm" disabled={loading} onClick={refresh}>Refresh</Button>}>
+      <label className="mb-5 block text-xs text-muted-foreground">Search proposals<input type="search" className="mt-1 min-h-11 w-full rounded-md border border-border bg-background px-3 text-sm text-foreground" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Experience, trip date or pickup" /></label>
+      {rows && rows.length === 300 ? <p className="mb-3 text-xs text-muted-foreground">Searching the latest 300 proposals.</p> : null}
+      <AdminSectionTitle count={rows ? visible.length : undefined}>Every day revealed in Studio</AdminSectionTitle>
       {error ? <p className="mt-4 text-sm text-destructive">{error}</p> : null}
-      {!rows && !error ? <p className="mt-4 text-sm text-muted-foreground">Loading…</p> : null}
-      {rows && rows.length === 0 ? (
-        <p className="mt-4 text-sm text-muted-foreground">No proposals yet.</p>
+      {loading ? <p className="mt-4 text-sm text-muted-foreground">Loading…</p> : null}
+      {rows && visible.length === 0 && !loading ? (
+        <p className="mt-4 text-sm text-muted-foreground">{query.trim() ? "No matching proposals." : "No proposals yet."}</p>
       ) : null}
       <ul className="mt-6 divide-y divide-border">
-        {rows?.map((r) => (
+        {visible.map((r) => (
           <li key={r.id} className="py-4">
             <p className="font-medium text-foreground">{r.title}</p>
             <p className="mt-1 text-sm text-muted-foreground">

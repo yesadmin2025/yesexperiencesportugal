@@ -28,7 +28,7 @@ export function BookingPaymentsPanel({ bookingId, paymentLabel }: { bookingId: s
   }, [load, bookingId]);
 
   const own = data?.own ?? [];
-  const currency = own[0]?.currency ?? null;
+  const recordedByCurrency = [...new Set(own.filter((p) => p.environment !== "sandbox" && p.kind !== "refund" && p.amount != null && p.currency).map((p) => p.currency!.toUpperCase()))].map((currency) => ({ currency, amount: totalPaid(own.filter((p) => p.environment !== "sandbox" && p.kind !== "refund" && p.currency?.toUpperCase() === currency)) }));
   const row = (p: P, via: boolean) => (
     <li key={`${via ? "v" : "o"}-${p.id}`} className="flex items-start justify-between gap-3 py-2.5">
       <span className="min-w-0">
@@ -36,6 +36,7 @@ export function BookingPaymentsPanel({ bookingId, paymentLabel }: { bookingId: s
           {PROVIDER[p.provider] ?? p.provider}
           {p.environment === "sandbox" ? " · Test" : ""}
           {via ? " · via package" : ""}
+          {p.kind === "refund" ? " · Refund record (not proof of settlement)" : ""}
         </span>
         <span className="block break-all text-[12px] text-[color:var(--charcoal-soft)]">
           {p.event_at ? new Date(p.event_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "No date"}
@@ -64,10 +65,12 @@ export function BookingPaymentsPanel({ bookingId, paymentLabel }: { bookingId: s
         {own.map((p) => row(p, false))}
         {data?.viaParent.map((p) => row(p, true))}
       </ul>
-      {own.length > 0 ? (
-        <p className="mt-2 text-[13px] text-[color:var(--charcoal)]">
-          Recorded on this booking · <span className="tabular-nums">{money(totalPaid(own), currency)}</span>
-        </p>
+      {recordedByCurrency.length > 0 ? (
+        <div className="mt-2 text-[13px] text-[color:var(--charcoal)]">
+          <p>Recorded non-refund entries (excludes test and package payments):</p>
+          {recordedByCurrency.map(({ currency, amount }) => <p key={currency} className="tabular-nums">{money(amount, currency)}</p>)}
+          <p className="mt-1 text-xs text-muted-foreground">These are ledger entries, not a confirmed payout or refund balance.</p>
+        </div>
       ) : null}
       {data?.history.length ? (
         <details className="mt-3">

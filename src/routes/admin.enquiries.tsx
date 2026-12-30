@@ -59,11 +59,14 @@ function formatDate(value: string): string {
 
 function AdminEnquiriesPage() {
   const [rows, setRows] = useState<EnquiryRow[] | null>(null);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<"all" | (typeof STATUSES)[number]>("all");
 
   const load = useCallback(async () => {
     setLoading(true);
+    setError(null);
     const { data, error } = await supabase
       .from("booking_requests")
       .select(
@@ -71,8 +74,8 @@ function AdminEnquiriesPage() {
       )
       .order("created_at", { ascending: false })
       .limit(200);
-    if (error) toast.error("Could not load enquiries.");
-    setRows((data ?? []) as EnquiryRow[]);
+    if (error) { setError("Could not load enquiries. Tap Refresh to retry."); setRows(null); }
+    else setRows((data ?? []) as EnquiryRow[]);
     setLoading(false);
   }, []);
 
@@ -99,8 +102,8 @@ function AdminEnquiriesPage() {
   };
 
   const visible = useMemo(
-    () => (rows ?? []).filter((r) => filter === "all" || r.status === filter),
-    [rows, filter],
+    () => { const term = query.trim().toLowerCase(); return (rows ?? []).filter((r) => (filter === "all" || r.status === filter) && (!term || [r.name, r.email, r.tour_id, r.tour_id ? findTour(r.tour_id)?.title : null, r.preferred_date, r.source].some((value) => value?.toLowerCase().includes(term)))); },
+    [rows, filter, query],
   );
 
   return (
@@ -111,6 +114,7 @@ function AdminEnquiriesPage() {
         <button
           type="button"
           onClick={() => load()}
+          disabled={loading}
           className="inline-flex min-h-11 items-center gap-2 rounded-md border border-[color:var(--charcoal)]/15 bg-[color:var(--ivory)] px-3 font-sans text-[12px] uppercase tracking-[0.12em] font-semibold text-[color:var(--charcoal-soft)] transition-colors hover:border-[color:var(--gold)] hover:text-[color:var(--charcoal)]"
         >
           {loading ? (
@@ -129,7 +133,10 @@ function AdminEnquiriesPage() {
             alongside the notification email. Newest first.
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3">
+          <label className="mt-5 block text-xs text-muted-foreground">Search enquiries<input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Guest, email, tour, date or source" className="mt-1 min-h-11 w-full rounded-md border border-border bg-background px-3 text-sm text-foreground" /></label>
+          {rows && rows.length === 200 ? <p className="mt-2 text-xs text-muted-foreground">Searching the latest 200 requests; older enquiries may not appear.</p> : null}
+          {error ? <p role="alert" className="mt-2 text-sm text-destructive">{error}</p> : null}
+          <div className="mt-5 flex flex-wrap items-center gap-3">
             {(["all", ...STATUSES] as const).map((s) => (
               <button
                 key={s}
@@ -148,13 +155,13 @@ function AdminEnquiriesPage() {
         </div>
 
         <div className="space-y-4">
-          <AdminSectionTitle count={visible.length}>
+          <AdminSectionTitle count={rows ? visible.length : undefined}>
             {filter === "all" ? "All requests" : `${filter} requests`}
           </AdminSectionTitle>
 
           {visible.length === 0 ? (
             <p className="py-8 text-[14px] text-[color:var(--charcoal-soft)]">
-              {loading ? "Loading…" : "No enquiries here yet."}
+              {loading ? "Loading…" : error ? "Enquiry list unavailable." : query.trim() ? "No matching enquiries." : "No enquiries here yet."}
             </p>
           ) : (
             <ul className="grid gap-5" data-testid="admin-enquiries-list">
